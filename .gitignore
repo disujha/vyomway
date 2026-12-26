@@ -7,6 +7,9 @@
 /.next/
 /out/
 
+# Vercel
+/.vercel
+
 # Production
 /build
 
@@ -30,3 +33,4 @@ firebase-debug.log*
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts
+.vercel
