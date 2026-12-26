@@ -4,73 +4,81 @@ import Link from "next/link";
 import {
   ArrowRight,
   TrainFront,
-  Users,
   Footprints,
-  Accessibility,
-  Building,
+  Waypoints,
+  Layers,
   Compass,
 } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Reveal } from "@/components/Reveal";
 import { CtaBand } from "@/components/CtaBand";
-import { MetroToTownshipDiagram } from "@/components/diagrams/TechnicalDiagrams";
+import {
+  MetroToTownshipDiagram,
+  StakeholderEcosystemDiagram,
+} from "@/components/diagrams/TechnicalDiagrams";
 
 export const metadata: Metadata = {
-  title: "For Developers",
+  title: "For Developers — Township & Commercial Connectivity Solutions",
   description:
-    "Integrated metro and urban connectivity infrastructure for large residential townships, commercial campuses, and mixed-use real-estate developments.",
+    "Make urban transit connectivity part of your residential township, commercial property, or mixed-use development strategy with problem-first infrastructure planning.",
   alternates: { canonical: "/developers" },
 };
 
-const DEVELOPER_BENEFITS = [
+const FIVE_BENEFITS = [
   {
     icon: TrainFront,
-    title: "Better metro access",
-    body: "Transform physical proximity to an adjacent metro corridor into a genuinely usable, everyday commuter connection.",
-  },
-  {
-    icon: Users,
-    title: "Improved resident convenience",
-    body: "Reduce dependence on short feeder vehicles and simplify daily journeys to work, schools, and transit hubs.",
+    title: "Better Access to Public Transport",
+    body: "Explore infrastructure that can create more convenient connections to metro stations and transport hubs.",
   },
   {
     icon: Footprints,
-    title: "Better pedestrian connectivity",
-    body: "Provide sheltered, grade-separated walking routes separated from congested arterial roads and weather extremes.",
+    title: "Improved Pedestrian Experience",
+    body: "Evaluate safe, accessible and weather-protected routes between important destinations.",
   },
   {
-    icon: Accessibility,
-    title: "Improved accessibility",
-    body: "Incorporate lifts, escalators, and barrier-free transitions so senior citizens, families, and all residents travel comfortably.",
+    icon: Waypoints,
+    title: "Stronger Development Connectivity",
+    body: "Address physical barriers and disconnected access routes around large developments.",
   },
   {
-    icon: Building,
-    title: "Stronger development proposition",
-    body: "Differentiate large residential townships and commercial properties through visible, practical urban infrastructure.",
+    icon: Layers,
+    title: "Integrated Project Planning",
+    body: "Consider connectivity infrastructure alongside the broader development and surrounding transport network.",
   },
   {
     icon: Compass,
-    title: "Future-ready infrastructure planning",
-    body: "Align arrival terminals, podium interfaces, and phased masterplans early for long-term urban growth.",
+    title: "Future-Ready Infrastructure",
+    body: "Explore solutions that can respond to changing mobility requirements and long-term urban development.",
   },
+];
+
+const POTENTIAL_SITUATIONS = [
+  "Residential township near an operational or planned metro station",
+  "Commercial development separated from transit by a major road",
+  "Large development requiring improved pedestrian access",
+  "Township with fragmented access to surrounding transport infrastructure",
+  "Mixed-use development requiring integrated pedestrian movement",
 ];
 
 const DEVELOPMENT_TYPOLOGIES = [
   {
+    code: "01",
     title: "Large Residential Townships",
     description:
-      "Multi-tower master-planned communities situated within walking or short transit distance of elevated metro lines where arterial roads or indirect access presently separate residents from stations.",
+      "Multi-phase communities where an arterial highway, service corridor, or fragmented footpath separates thousands of households from nearby rapid transit stations.",
   },
   {
-    title: "Commercial & Business Districts",
+    code: "02",
+    title: "Commercial & Corporate Developments",
     description:
-      "IT parks, corporate campuses, and office complexes seeking smooth, sheltered peak-hour commuter dispersion between transit stations and building lobbies.",
+      "Business districts, IT campuses, and Grade-A office parks seeking sheltered, high-efficiency commuter movement between metro concourses and workplace lobbies.",
   },
   {
+    code: "03",
     title: "Mixed-Use Urban Destinations",
     description:
-      "Integrated retail, hospitality, residential, and civic developments where seamless pedestrian circulation strengthens day-long visitor accessibility.",
+      "Retail, hospitality, residential, and civic developments where direct pedestrian integration supports comfortable, all-weather access throughout the day.",
   },
 ];
 
@@ -79,53 +87,71 @@ export default function DevelopersPage() {
     <>
       <PageHero
         eyebrow="For Real-Estate & Township Developers"
-        headline="Make Connectivity Part of the Development Advantage."
-        description="For large residential townships, commercial campuses, and mixed-use developments, proximity to metro infrastructure achieves its full potential only when the final connection is safe, sheltered, and effortless."
+        headline="Make Connectivity Part of Your Development Strategy."
+        description="A well-connected development is not defined only by what exists within its boundaries, but also by how easily people can reach it."
         imageSrc="/images/township-connectivity.webp"
-        imageAlt="Aerial architectural view of a contemporary Indian residential township connected by an elevated walkway to an adjacent metro station"
+        imageAlt="Aerial architectural visualisation of a large Indian residential township connected to a metro station by an elevated pedestrian walkway"
         ctaLabel="Explore a Connectivity Opportunity"
-        ctaHref="/contact?category=developer"
-        secondaryLabel="View Infrastructure Solutions"
+        ctaHref="/contact?orgType=real_estate_developer&requirement=metro_connectivity"
+        secondaryLabel="Compare Solutions"
         secondaryHref="/solutions"
       />
 
-      {/* Strategic Context & Typologies */}
+      {/* Strategic Positioning & Potential Project Situations */}
       <section className="bg-white py-20 lg:py-28">
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10">
           <Reveal>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-              <div className="lg:col-span-5">
+              <div className="lg:col-span-6">
                 <SectionHeading
-                  eyebrow="Development Context"
-                  title="Turning Transit Proximity Into Practical Daily Access."
+                  eyebrow="Connected Urban Context"
+                  title="Your Development. Its Surrounding City. One Connected Experience."
                   accentDot
                 />
                 <p className="mt-6 text-[16px] leading-[1.78] text-graphite">
-                  Many well-located developments sit only a few hundred metres
-                  from an existing or upcoming metro station — yet remain
-                  effectively separated by wide highways, service roads,
-                  intersections, or fragmented footpaths.
+                  Large developments do not operate in isolation. Their
+                  accessibility is shaped by the surrounding road network,
+                  public transport infrastructure and pedestrian connections.
                 </p>
                 <p className="mt-4 text-[16px] leading-[1.78] text-graphite">
-                  VYOMWAY works alongside developer leadership, project
-                  directors, and masterplan architects to evaluate feasible
-                  elevated walkways, integrated access terminals, and corridor
-                  connectivity tailored to each property&apos;s site geometry
-                  and phasing.
+                  VYOMWAY works with developers to explore connectivity
+                  opportunities between their developments and the wider urban
+                  transport network — assessing site geometry, physical
+                  barriers, approvals, and specialist execution early.
                 </p>
+
+                <div className="mt-8 border-t border-border-grey pt-6">
+                  <h3 className="font-heading text-[12.5px] font-bold uppercase tracking-[0.14em] text-infra-blue">
+                    Potential Project Situations
+                  </h3>
+                  <ul className="mt-4 space-y-3">
+                    {POTENTIAL_SITUATIONS.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-3 text-[15px] font-medium text-navy"
+                      >
+                        <span
+                          className="h-1.5 w-1.5 bg-energy-orange shrink-0 mt-2.5"
+                          aria-hidden="true"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
 
-              <div className="lg:col-span-7 space-y-6">
-                {DEVELOPMENT_TYPOLOGIES.map((item, idx) => (
+              <div className="lg:col-span-6 space-y-5">
+                {DEVELOPMENT_TYPOLOGIES.map((item) => (
                   <div
-                    key={item.title}
-                    className="border border-border-grey bg-light-grey p-7 sm:p-8 flex gap-5"
+                    key={item.code}
+                    className="border border-border-grey bg-light-grey p-7 flex gap-5"
                   >
                     <span className="font-mono text-[13px] font-bold text-infra-blue shrink-0 mt-1">
-                      0{idx + 1}
+                      {item.code}
                     </span>
                     <div>
-                      <h3 className="font-heading text-[21px] font-bold text-navy">
+                      <h3 className="font-heading text-[20px] font-bold text-navy">
                         {item.title}
                       </h3>
                       <p className="mt-2.5 text-[15px] leading-[1.7] text-graphite">
@@ -140,14 +166,14 @@ export default function DevelopersPage() {
         </div>
       </section>
 
-      {/* Large Architectural Illustration: Metro -> Elevated Connection -> Access Terminal -> Residential Community */}
+      {/* Architectural Diagram 01 */}
       <section className="bg-light-grey border-y border-border-grey py-20 lg:py-28">
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10">
           <Reveal>
             <SectionHeading
-              eyebrow="System Architecture"
-              title="Metro Station to Township: A Continuous Connected Journey."
-              description="An illustrative architectural sequence showing how a metro station concourse links across an urban roadway to a dedicated township access terminal and directly into the residential community."
+              eyebrow="Connectivity Architecture"
+              title="Linking Metro Stations to Township and Commercial Arrival Plazas."
+              description="An illustrative elevation showing how a grade-separated corridor and integrated vertical access terminal connect rapid transit directly to a development boundary."
             />
           </Reveal>
           <Reveal delayMs={80}>
@@ -158,26 +184,29 @@ export default function DevelopersPage() {
         </div>
       </section>
 
-      {/* Potential Benefits Grid */}
+      {/* Five Strategic Developer Benefits */}
       <section className="bg-white py-20 lg:py-28">
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10">
           <Reveal>
             <SectionHeading
-              eyebrow="Potential Development Benefits"
-              title="Why Leading Developments Evaluate Dedicated Transit Connectivity."
+              eyebrow="Strategic Value"
+              title="Five Practical Reasons Developers Evaluate Dedicated Connectivity."
             />
           </Reveal>
 
           <Reveal delayMs={80}>
             <div className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {DEVELOPER_BENEFITS.map((benefit) => {
+              {FIVE_BENEFITS.map((benefit) => {
                 const Icon = benefit.icon;
                 return (
                   <div
                     key={benefit.title}
                     className="border-t-2 border-navy pt-6"
                   >
-                    <Icon className="h-6 w-6 text-infra-blue" aria-hidden="true" />
+                    <Icon
+                      className="h-6 w-6 text-infra-blue"
+                      aria-hidden="true"
+                    />
                     <h3 className="mt-4 font-heading text-[20px] font-bold text-navy">
                       {benefit.title}
                     </h3>
@@ -192,54 +221,60 @@ export default function DevelopersPage() {
         </div>
       </section>
 
-      {/* Editorial Visual Split */}
-      <section className="bg-light-grey border-t border-border-grey">
-        <div className="grid grid-cols-1 lg:grid-cols-12">
-          <div className="lg:col-span-6 relative min-h-[360px] lg:min-h-[480px]">
-            <Image
-              src="/images/integrated-access-terminal.webp"
-              alt="Modern passenger access terminal with lifts, escalators, and covered pedestrian corridor"
-              fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
-            />
-          </div>
-          <div className="lg:col-span-6 flex items-center px-6 sm:px-10 lg:px-16 py-14 lg:py-20">
-            <div className="max-w-xl">
-              <p className="text-[12px] font-bold uppercase tracking-[0.16em] text-infra-blue">
-                Structured Developer Collaboration
-              </p>
-              <h2 className="mt-4 font-heading text-[28px] sm:text-[34px] font-bold leading-[1.18] text-navy">
-                From Early Masterplan Screening to Coordinated Delivery.
-              </h2>
-              <p className="mt-5 text-[15.5px] leading-[1.75] text-graphite">
-                Whether your township is in early land planning, active
-                construction, or seeking to upgrade access for existing phases,
-                early technical evaluation clarifies structural feasibility,
-                statutory interfaces, capital phasing, and long-term maintenance
-                planning before major design commitments are locked in.
-              </p>
-              <div className="mt-8">
-                <Link
-                  href="/contact?category=developer"
-                  className="inline-flex items-center gap-2.5 bg-navy px-7 py-4 text-[14.5px] font-semibold text-white transition-colors hover:bg-infra-blue"
-                >
-                  Explore a Connectivity Opportunity
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
+      {/* Visual Split + Stakeholder Diagram */}
+      <section className="bg-light-grey border-t border-border-grey py-20 lg:py-28">
+        <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10 space-y-16">
+          <Reveal>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-white border border-border-grey">
+              <div className="lg:col-span-6 relative min-h-[320px] lg:min-h-[420px]">
+                <Image
+                  src="/images/integrated-access-terminal.webp"
+                  alt="Modern passenger access terminal with lifts, escalators, and covered pedestrian corridor"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
+                />
+              </div>
+              <div className="lg:col-span-6 p-8 sm:p-12">
+                <p className="text-[12px] font-bold uppercase tracking-[0.16em] text-infra-blue">
+                  Coordinated Execution
+                </p>
+                <h2 className="mt-3 font-heading text-[26px] sm:text-[32px] font-bold leading-[1.18] text-navy">
+                  Navigating Land, Authority, and Engineering Interfaces Together.
+                </h2>
+                <p className="mt-4 text-[15.5px] leading-[1.75] text-graphite">
+                  Because external connectivity extends beyond a private plot
+                  boundary, early planning must account for municipal right-of-way,
+                  transit agency station interfaces, specialist engineering, and
+                  long-term upkeep. VYOMWAY helps structure these interfaces into
+                  an orderly development path.
+                </p>
+                <div className="mt-7">
+                  <Link
+                    href="/contact?orgType=real_estate_developer&requirement=metro_connectivity"
+                    className="inline-flex items-center gap-2.5 bg-navy px-7 py-4 text-[14.5px] font-semibold text-white transition-colors hover:bg-infra-blue"
+                  >
+                    Discuss Your Development
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </div>
               </div>
             </div>
-          </div>
+          </Reveal>
+
+          <Reveal delayMs={80}>
+            <StakeholderEcosystemDiagram />
+          </Reveal>
         </div>
       </section>
 
       <CtaBand
-        eyebrow="Developer Desk"
-        headline="Evaluating Connectivity for an Upcoming or Existing Development?"
-        description="Connect with our project team to review site geometry, station proximity, and feasible infrastructure pathways."
-        primaryLabel="Explore a Connectivity Opportunity"
-        primaryHref="/contact?category=developer"
-        secondaryLabel="Review Our Approach"
+        eyebrow="Developer Enquiries"
+        headline="Exploring Connectivity for a Planned or Existing Development?"
+        description="Initiate a confidential technical discussion around site alignment, transit interfaces, and feasible infrastructure options."
+        primaryLabel="Discuss Your Development"
+        primaryHref="/contact?orgType=real_estate_developer&requirement=metro_connectivity"
+        secondaryLabel="Our Approach"
         secondaryHref="/approach"
       />
     </>

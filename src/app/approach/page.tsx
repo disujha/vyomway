@@ -5,89 +5,84 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { Reveal } from "@/components/Reveal";
 import { CtaBand } from "@/components/CtaBand";
 import {
-  ConnectivityAssessmentDiagram,
-  ProjectDevelopmentDiagram,
+  ConnectivityAssessmentFlowDiagram,
+  StakeholderEcosystemDiagram,
   EngineeringDisciplinesDiagram,
 } from "@/components/diagrams/TechnicalDiagrams";
 
 export const metadata: Metadata = {
-  title: "Our Approach",
+  title: "Our Approach — Problem-First Infrastructure Project Development",
   description:
-    "VYOMWAY starts with the connectivity problem — assessing site constraints, passenger demand, engineering feasibility, and lifecycle operations before recommending infrastructure.",
+    "How VYOMWAY moves from connectivity challenge to implementable urban infrastructure through six disciplined stages, stakeholder coordination, and multidisciplinary engineering integration.",
   alternates: { canonical: "/approach" },
 };
 
-const EIGHT_FACTORS = [
+const SIX_STAGES_DETAILED = [
   {
-    code: "01",
-    title: "Passenger Demand",
-    detail:
-      "Daily directional movement patterns, peak commuting windows, residential vs. office trip profiles, and future occupancy growth.",
+    stage: "STAGE 01",
+    title: "Discovery",
+    summary:
+      "Understand the development, connectivity gap, project objectives and stakeholder requirements.",
+    deliverables: [
+      "Clarify development scale, occupancy phasing, and surrounding transit corridors",
+      "Identify key origin–destination pain points and user groups",
+      "Align project sponsor priorities and decision milestones",
+    ],
   },
   {
-    code: "02",
-    title: "Distance",
-    detail:
-      "Actual station-to-destination walking length and whether assisted horizontal movement or alternative mobility should be assessed.",
+    stage: "STAGE 02",
+    title: "Site & Connectivity Assessment",
+    summary:
+      "Evaluate site conditions, possible routes, surrounding infrastructure, pedestrian access and physical constraints.",
+    deliverables: [
+      "Review intervening arterial roads, railway corridors, drains, and urban blocks",
+      "Inspect existing metro station entry points, elevations, and clearances",
+      "Map preliminary alignment corridors and land interface boundaries",
+    ],
   },
   {
-    code: "03",
-    title: "Land Availability",
-    detail:
-      "Right-of-way boundaries, pier placement corridors, terminal footprints, and integration within private or municipal land parcels.",
+    stage: "STAGE 03",
+    title: "Solution Feasibility",
+    summary:
+      "Assess suitable infrastructure options, including technical feasibility, passenger requirements, indicative cost and implementation considerations.",
+    deliverables: [
+      "Benchmark elevated walkways, integrated access, hybrid, or guided concepts",
+      "Evaluate indicative capital, operating, and long-term maintenance implications",
+      "Compare risk profiles, staging feasibility, and realistic implementation timelines",
+    ],
   },
   {
-    code: "04",
-    title: "Elevation & Grade",
-    detail:
-      "Metro concourse heights, arterial road vertical clearances, existing flyovers, terrain slopes, and podium entry levels.",
+    stage: "STAGE 04",
+    title: "Engineering Coordination",
+    summary:
+      "Coordinate relevant structural, architectural, civil, mechanical, electrical and specialist engineering inputs.",
+    deliverables: [
+      "Integrate structural spans, foundations, vertical transport, and urban architecture",
+      "Coordinate safety, fire egress, accessibility, and utility interface studies",
+      "Align specialist engineering consultants into a unified technical brief",
+    ],
   },
   {
-    code: "05",
-    title: "Surrounding Infrastructure",
-    detail:
-      "Underground utilities, stormwater drains, overhead power lines, traffic geometry, and planned civic corridor expansions.",
+    stage: "STAGE 05",
+    title: "Approvals & Implementation Planning",
+    summary:
+      "Identify relevant landowners, authorities, statutory requirements, approval dependencies, specialist contractors and delivery arrangements.",
+    deliverables: [
+      "Map statutory clearances, land easements, and transit interface permissions",
+      "Structure technical packages for qualified engineering, OEM, and EPC bidders",
+      "Define maintenance, operations, and governance responsibilities early",
+    ],
   },
   {
-    code: "06",
-    title: "Accessibility",
-    detail:
-      "Barrier-free design for senior citizens, families with strollers, persons with reduced mobility, and comfortable all-weather transit.",
-  },
-  {
-    code: "07",
-    title: "Capital Cost",
-    detail:
-      "Realistic structural, electromechanical, land interface, and phasing budgets calibrated against long-term development value.",
-  },
-  {
-    code: "08",
-    title: "Operations & Maintenance",
-    detail:
-      "Long-term upkeep of lifts, escalators, glazing, lighting, security, housekeeping, and institutional ownership clarity.",
-  },
-];
-
-const FOUR_STAGES = [
-  {
-    step: "Stage 01",
-    title: "Understand the connectivity problem",
-    body: "Clarify how residents, office commuters, and visitors currently move — and where physical barriers, road crossings, or weather exposure break the journey.",
-  },
-  {
-    step: "Stage 02",
-    title: "Evaluate the site",
-    body: "Inspect physical, structural, utility, and interface realities across the transit hub, intervening road corridors, and development perimeter.",
-  },
-  {
-    step: "Stage 03",
-    title: "Identify the appropriate infrastructure",
-    body: "Benchmark elevated walkways, integrated access terminals, moving walkways, or conceptual guided systems without technology bias.",
-  },
-  {
-    step: "Stage 04",
-    title: "Coordinate engineering and implementation",
-    body: "Align specialist consultants, architects, regulatory workflows, and EPC contractors so the concept translates into a buildable asset.",
+    stage: "STAGE 06",
+    title: "Project Implementation",
+    summary:
+      "Coordinate with qualified engineering, technology and EPC partners to support project delivery.",
+    deliverables: [
+      "Support technical coordination across fabrication, site erection, and systems integration",
+      "Track multidisciplinary interfaces between civil structures and M&E access systems",
+      "Facilitate structured testing, commissioning, and operational readiness handover",
+    ],
   },
 ];
 
@@ -95,47 +90,55 @@ export default function ApproachPage() {
   return (
     <>
       <PageHero
-        eyebrow="Our Methodology"
-        headline="We Don't Start With a Product. We Start With the Connectivity Problem."
-        description="Every urban corridor presents distinct physical, operational, and institutional realities. VYOMWAY applies disciplined engineering assessment and technology-neutral evaluation before recommending infrastructure."
+        eyebrow="Our Approach"
+        headline="From Connectivity Challenge to Implementable Infrastructure."
+        description="Every location has its own geography, constraints, stakeholders and passenger requirements. We don't start with a product — we start with the connectivity problem."
         imageSrc="/images/engineering-integration.webp"
-        imageAlt="Infrastructure engineers and urban architects reviewing bridge blueprints and scale models"
+        imageAlt="Engineering professionals and urban architects reviewing bridge blueprints and an infrastructure site plan"
         ctaLabel="Discuss a Site Assessment"
         ctaHref="/contact"
         secondaryLabel="Explore Solutions"
         secondaryHref="/solutions"
       />
 
-      {/* Philosophy Split */}
+      {/* Core Philosophy Split */}
       <section className="bg-white py-20 lg:py-28">
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10">
           <Reveal>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
               <div className="lg:col-span-6">
                 <SectionHeading
-                  eyebrow="Central Philosophy"
-                  title="Different Sites. Different Challenges. One Integrated Approach."
+                  eyebrow="Problem-First Discipline"
+                  title="We Don't Start With a Product. We Start With the Connectivity Problem."
                   accentDot
                 />
                 <p className="mt-6 text-[16px] leading-[1.78] text-graphite">
-                  Urban connectivity projects frequently stall or underperform
-                  when a single equipment type is proposed before understanding
-                  the corridor. A skywalk without reliable vertical access goes
-                  unused; an over-engineered system for a short walking span
-                  creates unnecessary capital and maintenance burden.
+                  Urban connectivity initiatives struggle when hardware is
+                  chosen before site realities, land boundaries, passenger
+                  behaviour, and maintenance obligations are understood.
                 </p>
                 <p className="mt-4 text-[16px] leading-[1.78] text-graphite">
-                  VYOMWAY works as a solution developer and infrastructure
-                  integrator — structuring the right technical pathway first,
-                  and then coordinating the specialist consultants, technology
-                  providers, and EPC contractors required to deliver it.
+                  VYOMWAY structures each engagement as an engineering-led
+                  project development process — evaluating technical options
+                  objectively and coordinating qualified specialist consultants,
+                  technology providers, and EPC contractors where required.
                 </p>
+                <div className="mt-6 border-l-4 border-navy bg-light-grey px-5 py-4 text-[14px] leading-relaxed text-graphite">
+                  <strong className="font-semibold text-navy">
+                    Transparent Delivery Role:
+                  </strong>{" "}
+                  VYOMWAY does not claim to independently execute every licensed
+                  engineering design, statutory approval, or civil construction
+                  package. Qualified specialist consultants and EPC contractors
+                  perform licensed design and construction scopes aligned to
+                  project requirements.
+                </div>
               </div>
               <div className="lg:col-span-6">
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-light-grey">
+                <div className="relative aspect-[16/10] w-full overflow-hidden border border-border-grey">
                   <Image
                     src="/images/structural-engineering.webp"
-                    alt="Close-up architectural photography of structural steel girders, bolted splice plates, seismic bearings, and concrete pier"
+                    alt="Architectural close-up of deep-navy structural steel bridge girders, bolted connections, and concrete pier engineering"
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover"
@@ -147,63 +150,46 @@ export default function ApproachPage() {
         </div>
       </section>
 
-      {/* Four Core Stages */}
-      <section className="bg-navy text-white py-20 lg:py-24">
-        <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10">
-          <Reveal>
-            <SectionHeading
-              eyebrow="Core Sequence"
-              title="Four Disciplined Stages to an Implementable Solution."
-              theme="dark"
-            />
-          </Reveal>
-          <Reveal delayMs={80}>
-            <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-white/15 border border-white/15">
-              {FOUR_STAGES.map((item) => (
-                <div key={item.step} className="bg-navy p-7 sm:p-8">
-                  <span className="font-mono text-[12px] font-bold uppercase tracking-[0.14em] text-[#79C4EC]">
-                    {item.step}
-                  </span>
-                  <h3 className="mt-4 font-heading text-[20px] font-bold text-white leading-snug">
-                    {item.title}
-                  </h3>
-                  <p className="mt-3 text-[14.5px] leading-[1.7] text-white/75">
-                    {item.body}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Eight Site Factors + Assessment Diagram */}
+      {/* Six-Stage Deep Breakdown */}
       <section className="bg-light-grey border-y border-border-grey py-20 lg:py-28">
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10">
           <Reveal>
             <SectionHeading
-              eyebrow="Evaluation Criteria"
-              title="Eight Factors That Determine the Right Infrastructure."
-              description="Before any structural or mobility concept is recommended, each corridor is evaluated systematically across physical, human, and financial parameters."
+              eyebrow="Project Development Framework"
+              title="Six Disciplined Stages From Scoping to Delivery."
+              description="A transparent, staged roadmap that helps developers and authorities de-risk technical, land, and commercial decisions before major capital commitments."
             />
           </Reveal>
 
           <Reveal delayMs={80}>
-            <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {EIGHT_FACTORS.map((item) => (
+            <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {SIX_STAGES_DETAILED.map((item) => (
                 <div
-                  key={item.code}
-                  className="bg-white border border-border-grey p-6 sm:p-7"
+                  key={item.stage}
+                  className="bg-white border border-border-grey p-7 sm:p-8 flex flex-col justify-between"
                 >
-                  <span className="font-mono text-[12px] font-bold text-infra-blue">
-                    {item.code}
-                  </span>
-                  <h3 className="mt-3 font-heading text-[18px] font-bold text-navy">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2.5 text-[14.5px] leading-[1.68] text-graphite">
-                    {item.detail}
-                  </p>
+                  <div>
+                    <span className="font-mono text-[12px] font-bold uppercase tracking-[0.14em] text-infra-blue">
+                      {item.stage}
+                    </span>
+                    <h3 className="mt-2.5 font-heading text-[21px] font-bold text-navy leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="mt-3 text-[15px] leading-[1.7] text-graphite">
+                      {item.summary}
+                    </p>
+                  </div>
+                  <ul className="mt-6 pt-5 border-t border-border-grey space-y-2.5 text-[13.5px] text-graphite">
+                    {item.deliverables.map((d) => (
+                      <li key={d} className="flex items-start gap-2.5">
+                        <span
+                          className="h-1.5 w-1.5 bg-energy-orange shrink-0 mt-2"
+                          aria-hidden="true"
+                        />
+                        <span>{d}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               ))}
             </div>
@@ -211,23 +197,23 @@ export default function ApproachPage() {
 
           <Reveal delayMs={120}>
             <div className="mt-12">
-              <ConnectivityAssessmentDiagram />
+              <ConnectivityAssessmentFlowDiagram />
             </div>
           </Reveal>
         </div>
       </section>
 
-      {/* Six-Stage Lifecycle & Engineering Disciplines */}
+      {/* Diagrams 03 & 05: Stakeholder Ecosystem & Eight Engineering Disciplines */}
       <section className="bg-white py-20 lg:py-28">
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10 space-y-16">
           <Reveal>
             <SectionHeading
-              eyebrow="Project Execution Structure"
-              title="Coordinating Multidisciplinary Expertise Across Six Development Stages."
-              description="Connecting a public transit network to a private or civic destination requires synchronized inputs across civil engineering, architecture, vertical transport, safety, and construction partners."
+              eyebrow="Stakeholder & Engineering Integration"
+              title="Aligning Sponsors, Authorities, and Specialist Engineering Disciplines."
+              description="Delivering elevated or multimodal urban connectivity requires synchronising landowners, public authorities, design consultants, and execution contractors."
             />
             <div className="mt-10">
-              <ProjectDevelopmentDiagram />
+              <StakeholderEcosystemDiagram />
             </div>
           </Reveal>
 
@@ -238,9 +224,9 @@ export default function ApproachPage() {
       </section>
 
       <CtaBand
-        eyebrow="Early-Stage Feasibility"
-        headline="Begin With an Objective Connectivity Assessment."
-        description="Engage VYOMWAY during masterplanning, expansion, or transit corridor integration to evaluate practical infrastructure pathways."
+        eyebrow="Start Stage 01"
+        headline="Begin With a Structured Connectivity Assessment."
+        description="Share your development location and surrounding transport context to explore practical infrastructure options."
         primaryLabel="Discuss a Connectivity Project"
         primaryHref="/contact"
         secondaryLabel="Engineering Partnerships"

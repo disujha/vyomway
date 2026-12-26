@@ -6,12 +6,13 @@ import { PageHero } from "@/components/PageHero";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Reveal } from "@/components/Reveal";
 import { CtaBand } from "@/components/CtaBand";
-import { SolutionComparisonDiagram } from "@/components/diagrams/TechnicalDiagrams";
+import { SolutionSelectionDiagram } from "@/components/diagrams/TechnicalDiagrams";
+import { SolutionComparisonFramework } from "@/components/SolutionComparisonFramework";
 
 export const metadata: Metadata = {
-  title: "Solutions",
+  title: "Solutions — Elevated Walkways, Integrated Access & Urban Mobility",
   description:
-    "Explore VYOMWAY urban connectivity infrastructure pathways: elevated pedestrian walkways, integrated access terminals, conceptual automated passenger systems, and custom urban connectivity.",
+    "Explore VYOMWAY urban connectivity infrastructure options: elevated pedestrian walkways and skywalks, integrated access infrastructure, exploratory automated passenger systems, and custom connectivity.",
   alternates: { canonical: "/solutions" },
 };
 
@@ -20,18 +21,20 @@ const SOLUTIONS_DETAILED = [
     id: "elevated-walkways",
     code: "SOLUTION 01",
     category: "Elevated Walkways & Skywalks",
-    headline: "Better pedestrian connections. Better urban access.",
+    headline: "Direct, Weather-Protected Pedestrian Corridors Above Surface Barriers.",
     summary:
-      "Covered pedestrian bridges and elevated skywalks bridge the physical gap between metro concourses, transport hubs, residential townships, and commercial districts — separating daily foot traffic safely from arterial road corridors.",
+      "Elevated pedestrian connections linking metro stations, residential developments, commercial destinations and important urban facilities — addressing arterial roads, rail lines, and fragmented street crossings.",
     image: "/images/elevated-walkway.webp",
-    alt: "Modern elevated steel-and-glass covered pedestrian walkway bridge over an Indian city boulevard",
-    scope: [
-      "Covered steel, composite, or architectural concrete pedestrian spans",
-      "Weather protection against intense heat, glare, and monsoon rainfall",
-      "Universal barrier-free access with lifts, escalators, and gentle gradients",
-      "Natural ventilation, daylighting, lighting, and clear passive surveillance",
-      "Direct interface planning with metro station concourses and development podiums",
+    alt: "Photorealistic Indian urban elevated steel-and-glass covered pedestrian walkway over a city avenue",
+    capabilities: [
+      "Pedestrian bridges spanning arterial roads and rail or drain corridors",
+      "Covered elevated walkways designed for Indian heat and monsoon protection",
+      "Skywalks aligned with metro concourses and development podiums",
+      "Interconnected pedestrian corridors linking adjacent parcels",
+      "Accessible entry and exit points integrated with vertical transport",
+      "Structural and architectural integration suited to the surrounding urban fabric",
     ],
+    contactHref: "/contact?requirement=elevated_walkway_skywalk",
     bg: "bg-white",
     conceptualNote: null,
   },
@@ -39,18 +42,20 @@ const SOLUTIONS_DETAILED = [
     id: "integrated-access",
     code: "SOLUTION 02",
     category: "Integrated Access Infrastructure",
-    headline: "Making every part of the journey easier.",
+    headline: "Complete Access Environments Across Levels and Transit Interfaces.",
     summary:
-      "A connectivity corridor is only as effortless as its entry, transition, and vertical circulation points. Integrated access infrastructure combines terminal spaces, vertical transport, and assisted horizontal movement into one cohesive commuter experience.",
+      "Complete access environments that make movement between different levels and transport facilities more convenient — resolving the vertical transitions and circulation pinch points that often determine whether a corridor is actually used.",
     image: "/images/integrated-access-terminal.webp",
-    alt: "Sunlit modern passenger access terminal featuring glass lifts, parallel escalators, and a covered moving walkway",
-    scope: [
-      "Arrival terminals and sheltered commuter transfer pavilions",
-      "High-reliability lifts and escalators sized for everyday urban usage",
-      "Covered moving walkways for longer pedestrian spans",
-      "Clear passenger circulation, wayfinding zones, and tactile accessibility",
-      "Coordinated electrical, life-safety, and maintenance access planning",
+    alt: "Modern Indian transport access terminal with passenger lifts, escalators, travellator corridor, and sunlit steel trusses",
+    capabilities: [
+      "Passenger lifts engineered for barrier-free daily commuter movement",
+      "Heavy-duty escalators sized for peak transit transfer periods",
+      "Covered travellators supporting longer horizontal pedestrian spans",
+      "Sheltered pedestrian corridors with daylighting and ventilation",
+      "Passenger access terminals bridging street, concourse, and township entries",
+      "Integrated circulation infrastructure, wayfinding, and maintenance access",
     ],
+    contactHref: "/contact?requirement=integrated_access_infrastructure",
     bg: "bg-light-grey border-y border-border-grey",
     conceptualNote: null,
   },
@@ -58,38 +63,39 @@ const SOLUTIONS_DETAILED = [
     id: "automated-systems",
     code: "SOLUTION 03",
     category: "Automated Passenger Systems",
-    headline: "Exploring the next generation of urban connections.",
+    headline: "Evaluating Dedicated Guided Mobility Where Walking Alone Falls Short.",
     summary:
-      "Where corridor distances, elevation changes, or site constraints extend beyond comfortable walking distances, elevated guided passenger mobility and automated cabin transportation may offer a structured alternative worth evaluating.",
+      "Exploring advanced passenger transportation solutions for locations where conventional pedestrian infrastructure may not adequately address the connectivity requirement — such as extended distances, grade constraints, or multi-stop township corridors.",
     image: "/images/automated-passenger-system.webp",
-    alt: "Conceptual elevated automated passenger cabin on a compact guideway linking a metro station and residential township",
-    scope: [
-      "Conceptual evaluation of compact automated passenger cabins on elevated guideways",
-      "Controlled platform boarding and compact terminal footprint planning",
-      "Intelligent routing and scheduled or on-demand operating concepts",
-      "Integration studies with specialist international transit technology providers",
-      "Safety, reliability, lifecycle cost, and statutory approval pathway screening",
+    alt: "Realistic architectural engineering visualisation of an elevated guided passenger cabin system connecting a metro station and residential township",
+    capabilities: [
+      "Automated passenger movement concepts aligned to corridor demand",
+      "Dedicated elevated guideway systems evaluated for narrow urban footprints",
+      "Specialised passenger cabins with controlled station boarding",
+      "Automated transport integration coordinated with specialist OEMs",
+      "Advanced mobility infrastructure assessed against capital, O&M, and safety criteria",
     ],
+    contactHref: "/contact?requirement=automated_passenger_system",
     bg: "bg-white",
     conceptualNote:
-      "Feasibility & Status Notice: Automated passenger cabin systems and elevated guided mobility concepts presented by VYOMWAY are exploratory solution pathways — they are not currently manufactured, certified, or operating under VYOMWAY. Any deployment is strictly subject to site-specific feasibility, specialist technology partnerships, engineering verification, and statutory regulatory approvals.",
+      "Solution-Development & Status Notice: VYOMWAY presents automated passenger transportation as a solution-development and technology integration category. VYOMWAY does not manufacture, own, or claim a proprietary certified or commercially operational automated cabin system. Any consideration depends strictly on site-level technical and economic feasibility, qualified technology partners, and statutory regulatory approvals.",
   },
   {
     id: "custom-infrastructure",
     code: "SOLUTION 04",
     category: "Custom Connectivity Infrastructure",
-    headline: "When the site demands a different solution.",
+    headline: "Site-Specific Infrastructure Around Complex Urban Geometry.",
     summary:
-      "Dense urban corridors rarely conform to standard templates. Where multi-level junctions, phased township expansions, narrow rights-of-way, or topography create unusual constraints, VYOMWAY structures bespoke connectivity solutions tailored to the site.",
+      "Site-specific infrastructure solutions developed around the geography, passenger movement, engineering constraints and requirements of each project — combining structural, pedestrian, and vertical access elements into one coherent layout.",
     image: "/images/urban-infrastructure-future.webp",
-    alt: "Integrated urban transit district with multi-level covered skywalks and landscaped pedestrian plazas",
-    scope: [
-      "Hybrid pedestrian and assisted-mobility corridors for phased masterplans",
-      "Multi-parcel connectivity linking residential, retail, and commercial zones",
-      "Complex span geometry navigating existing flyovers, drains, or utilities",
-      "Phased capital deployment aligned with township occupancy milestones",
-      "Coordinated architectural integration with surrounding development identity",
+    alt: "Integrated Indian urban district combining transit station access, multi-level skywalks, and landscaped plazas",
+    capabilities: [
+      "Hybrid pedestrian and passenger infrastructure tailored to corridor length",
+      "Specialised elevated connections navigating flyovers, drains, or dense utilities",
+      "Complex site connectivity spanning phased multi-parcel developments",
+      "Integration with existing transport infrastructure and municipal streetscapes",
     ],
+    contactHref: "/contact?requirement=custom_infrastructure",
     bg: "bg-light-grey border-y border-border-grey",
     conceptualNote: null,
   },
@@ -100,17 +106,17 @@ export default function SolutionsPage() {
     <>
       <PageHero
         eyebrow="Connectivity Solutions"
-        headline="Practical Infrastructure Matched to Real Urban Conditions."
-        description="From elevated covered pedestrian walkways and integrated access terminals to exploratory automated passenger concepts and bespoke site connectivity — VYOMWAY starts with the site problem, not a pre-packaged product."
+        headline="Different Connectivity Challenges. Different Infrastructure Solutions."
+        description="No single infrastructure model works for every site. VYOMWAY evaluates the connectivity requirement, physical barriers, and lifecycle realities before developing an appropriate solution."
         imageSrc="/images/elevated-walkway.webp"
-        imageAlt="Modern elevated covered steel-and-glass pedestrian bridge in an Indian metropolitan corridor"
+        imageAlt="Modern elevated covered steel-and-glass pedestrian walkway over an Indian city boulevard"
         ctaLabel="Discuss a Connectivity Project"
         ctaHref="/contact"
-        secondaryLabel="Explore Our Approach"
+        secondaryLabel="Our Approach"
         secondaryHref="/approach"
       />
 
-      {/* Quick Anchor Bar */}
+      {/* Anchor Strip */}
       <div className="bg-white border-b border-border-grey">
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10 py-4 flex flex-wrap items-center gap-x-8 gap-y-2 text-[13.5px] font-semibold">
           <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-graphite">
@@ -132,7 +138,11 @@ export default function SolutionsPage() {
       {SOLUTIONS_DETAILED.map((sol, idx) => {
         const isImageLeft = idx % 2 === 0;
         return (
-          <section id={sol.id} key={sol.id} className={`${sol.bg} py-20 lg:py-28 scroll-mt-20`}>
+          <section
+            id={sol.id}
+            key={sol.id}
+            className={`${sol.bg} py-20 lg:py-28 scroll-mt-20`}
+          >
             <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10">
               <Reveal>
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
@@ -141,7 +151,7 @@ export default function SolutionsPage() {
                       isImageLeft ? "lg:order-1" : "lg:order-2"
                     }`}
                   >
-                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-navy/5">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-navy/5 border border-border-grey">
                       <Image
                         src={sol.image}
                         alt={sol.alt}
@@ -159,11 +169,14 @@ export default function SolutionsPage() {
                   >
                     <div className="inline-flex items-center gap-3 text-[12px] font-bold uppercase tracking-[0.16em]">
                       <span className="text-infra-blue">{sol.code}</span>
-                      <span className="h-[1px] w-6 bg-border-grey" aria-hidden="true" />
+                      <span
+                        className="h-[1px] w-6 bg-border-grey"
+                        aria-hidden="true"
+                      />
                       <span className="text-graphite">{sol.category}</span>
                     </div>
 
-                    <h2 className="mt-4 font-heading text-[28px] sm:text-[36px] font-bold leading-[1.16] text-navy">
+                    <h2 className="mt-4 font-heading text-[28px] sm:text-[34px] font-bold leading-[1.16] text-navy">
                       {sol.headline}
                     </h2>
 
@@ -172,12 +185,15 @@ export default function SolutionsPage() {
                     </p>
 
                     <div className="mt-7 border-t border-border-grey pt-6">
-                      <h3 className="font-heading text-[13px] font-bold uppercase tracking-[0.14em] text-navy">
-                        Key Planning &amp; Infrastructure Elements
+                      <h3 className="font-heading text-[12.5px] font-bold uppercase tracking-[0.14em] text-navy">
+                        Infrastructure Scope &amp; Capabilities
                       </h3>
                       <ul className="mt-4 space-y-3">
-                        {sol.scope.map((point) => (
-                          <li key={point} className="flex items-start gap-3 text-[15px] text-graphite">
+                        {sol.capabilities.map((point) => (
+                          <li
+                            key={point}
+                            className="flex items-start gap-3 text-[15px] text-graphite"
+                          >
                             <Check
                               className="h-4 w-4 text-infra-blue shrink-0 mt-1"
                               aria-hidden="true"
@@ -189,7 +205,7 @@ export default function SolutionsPage() {
                     </div>
 
                     {sol.conceptualNote && (
-                      <div className="mt-7 flex items-start gap-3 border border-energy-orange/40 bg-light-grey p-5 text-[13.5px] leading-relaxed text-graphite">
+                      <div className="mt-7 flex items-start gap-3 border border-energy-orange/45 bg-light-grey p-5 text-[13.5px] leading-relaxed text-graphite">
                         <Info
                           className="h-5 w-5 text-energy-orange shrink-0 mt-0.5"
                           aria-hidden="true"
@@ -200,10 +216,10 @@ export default function SolutionsPage() {
 
                     <div className="mt-8">
                       <Link
-                        href="/contact"
+                        href={sol.contactHref}
                         className="inline-flex items-center gap-2 text-[14.5px] font-semibold text-navy hover:text-infra-blue transition-colors"
                       >
-                        Evaluate This Solution for Your Site
+                        Discuss This Solution for Your Site
                         <ArrowRight className="h-4 w-4" aria-hidden="true" />
                       </Link>
                     </div>
@@ -215,28 +231,29 @@ export default function SolutionsPage() {
         );
       })}
 
-      {/* Technical Comparison Diagram */}
+      {/* Solution Comparison Framework & Selection Diagram */}
       <section className="bg-white py-20 lg:py-28">
-        <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10">
+        <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10 space-y-12">
           <Reveal>
             <SectionHeading
-              eyebrow="Comparative Evaluation"
-              title="Selecting Between Pedestrian and Guided Mobility Pathways."
-              description="Our role is to evaluate which connectivity architecture fits your corridor objectively — balancing passenger experience, land footprint, capital structure, regulatory clarity, and long-term operations."
+              eyebrow="Solution Comparison Framework"
+              title="Choosing the Right Connectivity Approach."
+              description="Final infrastructure selection is always governed by site geometry, passenger requirements, technical feasibility, approvals, and lifecycle cost — never by a predetermined product."
             />
           </Reveal>
           <Reveal delayMs={80}>
-            <div className="mt-10">
-              <SolutionComparisonDiagram />
-            </div>
+            <SolutionComparisonFramework />
+          </Reveal>
+          <Reveal delayMs={120}>
+            <SolutionSelectionDiagram />
           </Reveal>
         </div>
       </section>
 
       <CtaBand
-        eyebrow="Solution Feasibility"
-        headline="Not Sure Which Infrastructure Fits Your Site?"
-        description="Share your corridor location and development context. We help evaluate the practical options before design commitments are made."
+        eyebrow="Feasibility Discussion"
+        headline="Evaluating Connectivity Options Around Your Development?"
+        description="Share your corridor context and project stage to explore which infrastructure approach is technically and commercially suited to your site."
         primaryLabel="Discuss a Connectivity Project"
         primaryHref="/contact"
         secondaryLabel="For Developers"

@@ -1,13 +1,12 @@
 import { NextResponse } from "next/server";
 import { randomBytes } from "node:crypto";
-import { appendFile } from "node:fs/promises";
-import path from "node:path";
 import { FieldValue } from "firebase-admin/firestore";
 import { addDoc, collection, serverTimestamp } from "firebase/firestore";
 import {
   enquirySchema,
-  getCategoryLabel,
-  getRoutedEmailForCategory,
+  getOrganisationTypeLabel,
+  getProjectStageLabel,
+  getRequirementNatureLabel,
   type EnquiryInput,
 } from "@/lib/enquiry-schema";
 import { getFirebaseAdminDb } from "@/lib/firebase-admin";
@@ -19,17 +18,58 @@ function generateReferenceId(): string {
   return `VW-${stamp}-${suffix}`;
 }
 
+function getConfiguredNotificationRecipient(
+  orgType: EnquiryInput["organisationType"],
+  requirementNature: EnquiryInput["requirementNature"]
+): string | null {
+  if (
+    orgType === "government_public_authority" ||
+    orgType === "metro_transport_organisation"
+  ) {
+    return (
+      process.env.ENQUIRY_EMAIL_GOVERNMENT ||
+      process.env.ENQUIRY_EMAIL_INFO ||
+      null
+    );
+  }
+  if (
+    orgType === "engineering_consultant" ||
+    orgType === "epc_contractor" ||
+    orgType === "technology_provider" ||
+    requirementNature === "engineering_epc_partnership"
+  ) {
+    return (
+      process.env.ENQUIRY_EMAIL_PARTNERS ||
+      process.env.ENQUIRY_EMAIL_INFO ||
+      null
+    );
+  }
+  if (
+    orgType === "real_estate_developer" ||
+    orgType === "township_commercial"
+  ) {
+    return (
+      process.env.ENQUIRY_EMAIL_PROJECTS ||
+      process.env.ENQUIRY_EMAIL_INFO ||
+      null
+    );
+  }
+  return process.env.ENQUIRY_EMAIL_INFO || null;
+}
+
 async function dispatchConfiguredEmail(payload: {
   referenceId: string;
-  routedTo: string;
-  categoryLabel: string;
   data: EnquiryInput;
 }): Promise<"sent" | "skipped" | "failed"> {
   const resendKey = process.env.RESEND_API_KEY;
   const webhookUrl = process.env.ENQUIRY_WEBHOOK_URL;
-  const fromEmail = process.env.ENQUIRY_FROM_EMAIL || "no-reply@vyomway.com";
+  const recipient = getConfiguredNotificationRecipient(
+    payload.data.organisationType,
+    payload.data.requirementNature
+  );
+  const fromEmail = process.env.ENQUIRY_FROM_EMAIL;
 
-  if (resendKey) {
+  if (resendKey && recipient && fromEmail) {
     try {
       const res = await fetch("https://api.resend.com/emails", {
         method: "POST",
@@ -39,22 +79,27 @@ async function dispatchConfiguredEmail(payload: {
         },
         body: JSON.stringify({
           from: `VYOMWAY Enquiries <${fromEmail}>`,
-          to: [payload.routedTo],
-          reply_to: payload.data.businessEmail,
-          subject: `[${payload.referenceId}] ${payload.categoryLabel} — ${payload.data.organisation}`,
+          to: [recipient],
+          reply_to: payload.data.workEmail,
+          subject: `[${payload.referenceId}] ${getRequirementNatureLabel(
+            payload.data.requirementNature
+          )} — ${payload.data.organisation}`,
           text: [
             `Reference ID: ${payload.referenceId}`,
-            `Category: ${payload.categoryLabel}`,
-            `Routed Desk: ${payload.routedTo}`,
-            `Name: ${payload.data.name}`,
+            `Full Name: ${payload.data.fullName}`,
             `Organisation: ${payload.data.organisation}`,
             `Designation: ${payload.data.designation}`,
-            `Business Email: ${payload.data.businessEmail}`,
-            `Phone: ${payload.data.phone || "Not provided"}`,
+            `Work Email: ${payload.data.workEmail}`,
+            `Contact Number: ${payload.data.contactNumber}`,
+            `Organisation Type: ${getOrganisationTypeLabel(payload.data.organisationType)}`,
             `Project Location: ${payload.data.projectLocation}`,
+            `Development / Project Name: ${payload.data.projectName}`,
+            `Nature of Requirement: ${getRequirementNatureLabel(payload.data.requirementNature)}`,
+            `Approx. Distance to Metro / Hub: ${payload.data.approxDistance || "Not specified"}`,
+            `Project Stage: ${getProjectStageLabel(payload.data.projectStage)}`,
             "",
-            "Project Description:",
-            payload.data.projectDescription,
+            "Description of the Requirement:",
+            payload.data.description,
           ].join("\n"),
         }),
       });
@@ -80,7 +125,7 @@ async function dispatchConfiguredEmail(payload: {
       });
       return res.ok ? "sent" : "failed";
     } catch (err) {
-      console.error("[VYOMWAY] Email webhook dispatch failed:", err);
+      console.error("[VYOMWAY] Webhook dispatch failed:", err);
       return "failed";
     }
   }
@@ -104,6 +149,7 @@ export async function POST(request: Request) {
       return NextResponse.json(
         {
           ok: false,
+          code: "VALIDATION_ERROR",
           error: "Please review the highlighted fields and try again.",
           fieldErrors,
         },
@@ -113,83 +159,101 @@ export async function POST(request: Request) {
 
     const data = parsed.data;
 
-    // Silent honeypot rejection for automated spam bots
+    // Silent honeypot discard for automated spam bots
     if (data.website && data.website.length > 0) {
       return NextResponse.json(
         {
           ok: true,
           referenceId: generateReferenceId(),
-          routedTo: getRoutedEmailForCategory(data.category),
         },
         { status: 200 }
       );
     }
 
     const referenceId = generateReferenceId();
-    const routedTo = getRoutedEmailForCategory(data.category);
-    const categoryLabel = getCategoryLabel(data.category);
 
     const baseRecord = {
       referenceId,
-      name: data.name,
+      fullName: data.fullName,
       organisation: data.organisation,
       designation: data.designation,
-      businessEmail: data.businessEmail,
-      phone: data.phone || "",
-      category: data.category,
-      routedTo,
+      workEmail: data.workEmail,
+      contactNumber: data.contactNumber,
+      organisationType: data.organisationType,
       projectLocation: data.projectLocation,
-      projectDescription: data.projectDescription,
+      projectName: data.projectName,
+      requirementNature: data.requirementNature,
+      approxDistance: data.approxDistance || "",
+      projectStage: data.projectStage,
+      description: data.description,
       status: "new" as const,
       source: "vyomway.com" as const,
     };
 
-    let storageMode: "firestore-admin" | "firestore-client" | "local-dev" = "local-dev";
+    let firestoreSaved = false;
+    let storageMode: "firestore-admin" | "firestore-client" | "none" = "none";
+    let firestoreFailureReason: string | null = null;
 
     const adminDb = getFirebaseAdminDb();
     if (adminDb) {
-      await adminDb.collection("enquiries").doc(referenceId).set({
-        ...baseRecord,
-        createdAt: FieldValue.serverTimestamp(),
-      });
-      storageMode = "firestore-admin";
+      try {
+        await adminDb.collection("enquiries").doc(referenceId).set({
+          ...baseRecord,
+          createdAt: FieldValue.serverTimestamp(),
+        });
+        firestoreSaved = true;
+        storageMode = "firestore-admin";
+      } catch (err) {
+        firestoreFailureReason =
+          err instanceof Error ? err.message : "Firestore Admin write failed";
+        console.error("[VYOMWAY] Firestore Admin write failed:", err);
+      }
     } else {
       const clientDb = getFirebaseClientDb();
       if (clientDb) {
-        await addDoc(collection(clientDb, "enquiries"), {
-          ...baseRecord,
-          createdAt: serverTimestamp(),
-        });
-        storageMode = "firestore-client";
-      } else if (process.env.NODE_ENV !== "production") {
-        // Local development persistence when Firebase credentials are not yet configured
-        const logPath = path.join(process.cwd(), ".vyomway-dev-enquiries.json");
-        await appendFile(
-          logPath,
-          `${JSON.stringify({ ...baseRecord, createdAt: new Date().toISOString() })}\n`,
-          "utf8"
-        );
-        storageMode = "local-dev";
-      } else {
-        console.warn(
-          "[VYOMWAY] Firebase Firestore environment variables are not configured; enquiry received without cloud persistence."
-        );
+        try {
+          await addDoc(collection(clientDb, "enquiries"), {
+            ...baseRecord,
+            createdAt: serverTimestamp(),
+          });
+          firestoreSaved = true;
+          storageMode = "firestore-client";
+        } catch (err) {
+          firestoreFailureReason =
+            err instanceof Error ? err.message : "Firestore client write failed";
+          console.error("[VYOMWAY] Firestore client write failed:", err);
+        }
       }
     }
 
     const emailStatus = await dispatchConfiguredEmail({
       referenceId,
-      routedTo,
-      categoryLabel,
       data,
     });
+
+    // Never fake a successful submission when neither Firestore nor an email backend actually accepted the enquiry.
+    if (!firestoreSaved && emailStatus !== "sent") {
+      return NextResponse.json(
+        {
+          ok: false,
+          code: "BACKEND_NOT_READY",
+          error:
+            "Project enquiry submission is currently awaiting Cloud Firestore database activation or email dispatch configuration on the server. Your submission was not recorded.",
+          diagnostics:
+            process.env.NODE_ENV !== "production"
+              ? firestoreFailureReason || "No active Firestore database or email provider configured."
+              : undefined,
+        },
+        { status: 503 }
+      );
+    }
 
     return NextResponse.json(
       {
         ok: true,
         referenceId,
-        routedTo,
-        categoryLabel,
+        organisationTypeLabel: getOrganisationTypeLabel(data.organisationType),
+        requirementNatureLabel: getRequirementNatureLabel(data.requirementNature),
         storageMode,
         emailStatus,
       },
@@ -200,8 +264,9 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         ok: false,
+        code: "SERVER_ERROR",
         error:
-          "We could not record your enquiry at this moment. Please retry shortly or write directly to info@vyomway.com.",
+          "An unexpected error prevented submitting your enquiry. Please try again shortly.",
       },
       { status: 500 }
     );

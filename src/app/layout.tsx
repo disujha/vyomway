@@ -28,22 +28,26 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
   title: {
-    default: "VYOMWAY — Urban Infrastructure & Mobility | Connecting Places. Moving Cities.",
+    default:
+      "VYOMWAY — Urban Infrastructure & Mobility | Connecting Places. Moving Cities.",
     template: "%s | VYOMWAY — Urban Infrastructure & Mobility",
   },
   description:
-    "VYOMWAY develops integrated urban infrastructure and mobility solutions connecting metro stations, public transport networks, residential townships, commercial developments, and urban destinations.",
+    "VYOMWAY develops and integrates urban connectivity infrastructure connecting residential townships, commercial developments, metro stations, and transport hubs across Indian cities.",
   applicationName: SITE_CONFIG.brand,
   keywords: [
-    "VYOMWAY",
-    "urban infrastructure",
-    "urban mobility",
+    "urban infrastructure solutions India",
+    "metro station connectivity",
+    "metro last-mile connectivity infrastructure",
     "elevated pedestrian walkways",
-    "skywalks",
-    "metro last-mile connectivity",
-    "integrated access systems",
-    "township connectivity",
-    "moving walkways",
+    "urban skywalk infrastructure",
+    "township connectivity solutions",
+    "integrated pedestrian infrastructure",
+    "commercial development connectivity",
+    "automated passenger transportation systems",
+    "urban mobility infrastructure",
+    "infrastructure project development",
+    "VYOMWAY",
     "Rethela Technology",
   ],
   authors: [{ name: SITE_CONFIG.brand, url: SITE_CONFIG.url }],
@@ -60,7 +64,9 @@ export const metadata: Metadata = {
       { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
       { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
     ],
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    apple: [
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
   },
   manifest: "/site.webmanifest",
   openGraph: {
@@ -70,7 +76,7 @@ export const metadata: Metadata = {
     siteName: `${SITE_CONFIG.brand} — ${SITE_CONFIG.descriptor}`,
     title: "VYOMWAY — Urban Infrastructure & Mobility",
     description:
-      "Connecting Places. Moving Cities. Integrated urban connectivity solutions linking metro stations, public transport hubs, residential townships, and commercial developments.",
+      "Connecting Urban Developments to the Cities They Depend On. Problem-first urban connectivity infrastructure and project integration.",
     images: [
       {
         url: SITE_CONFIG.ogImage,
@@ -84,7 +90,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "VYOMWAY — Urban Infrastructure & Mobility",
     description:
-      "Connecting Places. Moving Cities. Integrated urban connectivity infrastructure for developments and transit corridors.",
+      "Connecting Places. Moving Cities. Integrated connectivity infrastructure for real-estate developments and urban transport networks.",
     images: [SITE_CONFIG.ogImage],
   },
   robots: {
@@ -113,33 +119,11 @@ export default function RootLayout({
     logo: `${SITE_CONFIG.url}/icon-512.png`,
     slogan: SITE_CONFIG.tagline,
     description:
-      "Urban infrastructure and mobility solutions connecting metro stations, public transport networks, residential townships, commercial developments, and urban destinations.",
+      "Urban infrastructure and mobility project development organisation connecting residential developments, commercial destinations, metro stations, and public transport networks.",
     parentOrganization: {
       "@type": "Organization",
       name: SITE_CONFIG.parentCompany,
     },
-    contactPoint: [
-      {
-        "@type": "ContactPoint",
-        email: SITE_CONFIG.emails.info,
-        contactType: "general inquiries",
-      },
-      {
-        "@type": "ContactPoint",
-        email: SITE_CONFIG.emails.projects,
-        contactType: "developer and township projects",
-      },
-      {
-        "@type": "ContactPoint",
-        email: SITE_CONFIG.emails.government,
-        contactType: "government and public infrastructure",
-      },
-      {
-        "@type": "ContactPoint",
-        email: SITE_CONFIG.emails.partners,
-        contactType: "engineering and EPC partnerships",
-      },
-    ],
   };
 
   return (
@@ -147,7 +131,9 @@ export default function RootLayout({
       <body className="min-h-screen flex flex-col bg-white text-graphite font-sans antialiased">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationJsonLd),
+          }}
         />
         <Header />
         <main id="main-content" className="flex-1">

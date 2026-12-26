@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Mail } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { SITE_CONFIG } from "@/lib/site-config";
 
@@ -9,8 +9,8 @@ const FOOTER_NAVIGATION = [
   { label: "Our Approach", href: "/approach" },
   { label: "For Developers", href: "/developers" },
   { label: "Public Infrastructure", href: "/public-infrastructure" },
-  { label: "About Us", href: "/about" },
   { label: "Partnerships", href: "/partnerships" },
+  { label: "About Us", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -21,11 +21,23 @@ const FOOTER_SOLUTIONS = [
   { label: "Custom Connectivity Infrastructure", href: "/solutions#custom-infrastructure" },
 ];
 
-const CONTACT_CHANNELS = [
-  { label: "General Enquiries", email: SITE_CONFIG.emails.info },
-  { label: "Developer Projects", email: SITE_CONFIG.emails.projects },
-  { label: "Government & Public Authorities", email: SITE_CONFIG.emails.government },
-  { label: "Engineering & EPC Partners", email: SITE_CONFIG.emails.partners },
+const ENQUIRY_PATHWAYS = [
+  {
+    label: "For Developers & Townships",
+    href: "/contact?orgType=real_estate_developer&requirement=metro_connectivity",
+  },
+  {
+    label: "For Public Authorities",
+    href: "/contact?orgType=government_public_authority&requirement=metro_connectivity",
+  },
+  {
+    label: "For Engineering & EPC Partners",
+    href: "/contact?orgType=epc_contractor&requirement=engineering_epc_partnership",
+  },
+  {
+    label: "General Project Enquiry",
+    href: "/contact",
+  },
 ];
 
 export function Footer() {
@@ -39,12 +51,12 @@ export function Footer() {
           <div className="lg:col-span-4 space-y-6">
             <BrandLogo variant="dark" showDescriptor />
             <p className="text-[15px] leading-relaxed text-white/80 max-w-sm">
-              {SITE_CONFIG.tagline} Urban infrastructure and mobility solutions
-              connecting metro stations, public transport networks, residential
-              townships, commercial developments, and urban destinations.
+              {SITE_CONFIG.tagline} Urban infrastructure and mobility project
+              development connecting residential developments, commercial
+              destinations, and transport networks.
             </p>
-            <p className="text-[13px] tracking-[0.04em] text-white/60 uppercase">
-              An initiative of {SITE_CONFIG.parentCompany}
+            <p className="text-[12.5px] tracking-[0.06em] text-white/65 uppercase">
+              {SITE_CONFIG.parentAttribution}
             </p>
           </div>
 
@@ -70,7 +82,7 @@ export function Footer() {
           {/* Solution Domains */}
           <div className="lg:col-span-3 space-y-4">
             <h2 className="font-heading text-[12px] font-bold uppercase tracking-[0.14em] text-white/60">
-              Connectivity Domains
+              Solutions
             </h2>
             <ul className="space-y-2.5">
               {FOOTER_SOLUTIONS.map((item) => (
@@ -84,48 +96,45 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-            <div className="pt-3">
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#79C4EC] hover:text-white transition-colors"
-              >
-                Discuss a Connectivity Project
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
           </div>
 
-          {/* Institutional Contact Desks */}
+          {/* Structured Enquiry Pathways */}
           <div className="lg:col-span-3 space-y-4">
             <h2 className="font-heading text-[12px] font-bold uppercase tracking-[0.14em] text-white/60">
-              Institutional Desks
+              Project Enquiries
             </h2>
-            <ul className="space-y-3">
-              {CONTACT_CHANNELS.map((channel) => (
-                <li key={channel.email} className="space-y-0.5">
-                  <span className="block text-[11.5px] uppercase tracking-[0.08em] text-white/55">
-                    {channel.label}
-                  </span>
-                  <a
-                    href={`mailto:${channel.email}`}
-                    className="inline-flex items-center gap-1.5 text-[14px] text-white/90 hover:text-[#79C4EC] transition-colors"
+            <ul className="space-y-2.5">
+              {ENQUIRY_PATHWAYS.map((item) => (
+                <li key={item.label}>
+                  <Link
+                    href={item.href}
+                    className="inline-flex items-center gap-1.5 text-[14px] text-white/85 hover:text-[#79C4EC] transition-colors"
                   >
-                    <Mail className="h-3.5 w-3.5 text-energy-orange shrink-0" aria-hidden="true" />
-                    {channel.email}
-                  </a>
+                    <span>{item.label}</span>
+                    <ArrowUpRight
+                      className="h-3.5 w-3.5 text-energy-orange shrink-0"
+                      aria-hidden="true"
+                    />
+                  </Link>
                 </li>
               ))}
             </ul>
+            <p className="pt-2 text-[12.5px] leading-relaxed text-white/60">
+              All project enquiries are structured through our dedicated online
+              assessment desk on vyomway.com.
+            </p>
           </div>
         </div>
 
         {/* Bottom Institutional Strip */}
         <div className="mt-14 pt-8 border-t border-white/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[13px] text-white/60">
           <p>
-            &copy; {year} {SITE_CONFIG.brand} ({SITE_CONFIG.parentCompany}). All rights reserved.
+            &copy; {year} {SITE_CONFIG.brand} &middot;{" "}
+            {SITE_CONFIG.parentAttribution} All rights reserved.
           </p>
           <p className="text-white/55">
-            All infrastructure concepts are subject to site-specific feasibility, engineering, and regulatory assessment.
+            All infrastructure options are subject to site-specific feasibility,
+            engineering verification, and statutory approvals.
           </p>
         </div>
       </div>

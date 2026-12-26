@@ -2,59 +2,112 @@
 
 import { useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
-import { AlertCircle, CheckCircle2, ChevronDown, Loader2, Send } from "lucide-react";
 import {
-  ENQUIRY_CATEGORIES,
+  AlertCircle,
+  CheckCircle2,
+  ChevronDown,
+  Loader2,
+  Send,
+  Wrench,
+} from "lucide-react";
+import {
+  ORGANISATION_TYPES,
+  PROJECT_STAGES,
+  REQUIREMENT_NATURES,
   enquirySchema,
-  type EnquiryCategoryValue,
+  type OrganisationTypeValue,
+  type ProjectStageValue,
+  type RequirementNatureValue,
 } from "@/lib/enquiry-schema";
 
 interface FormState {
-  name: string;
+  fullName: string;
   organisation: string;
   designation: string;
-  businessEmail: string;
-  phone: string;
-  category: EnquiryCategoryValue;
+  workEmail: string;
+  contactNumber: string;
+  organisationType: OrganisationTypeValue;
   projectLocation: string;
-  projectDescription: string;
+  projectName: string;
+  requirementNature: RequirementNatureValue;
+  approxDistance: string;
+  projectStage: ProjectStageValue;
+  description: string;
   website: string;
 }
 
-const INITIAL_FORM_STATE: FormState = {
-  name: "",
-  organisation: "",
-  designation: "",
-  businessEmail: "",
-  phone: "",
-  category: "developer_township",
-  projectLocation: "",
-  projectDescription: "",
-  website: "",
-};
+function resolveInitialSelections(searchParams: ReturnType<typeof useSearchParams>): {
+  organisationType: OrganisationTypeValue;
+  requirementNature: RequirementNatureValue;
+  projectStage: ProjectStageValue;
+} {
+  const orgParam = searchParams.get("orgType")?.toLowerCase();
+  const reqParam = searchParams.get("requirement")?.toLowerCase();
+  const stageParam = searchParams.get("stage")?.toLowerCase();
+  const legacyCategory = searchParams.get("category")?.toLowerCase();
 
-function resolveCategoryFromParam(param: string | null): EnquiryCategoryValue {
-  if (!param) return "developer_township";
-  const normalized = param.toLowerCase();
-  const match = ENQUIRY_CATEGORIES.find(
-    (c) => c.shortKey === normalized || c.value === normalized
-  );
-  return match ? match.value : "developer_township";
+  let organisationType: OrganisationTypeValue = "real_estate_developer";
+  let requirementNature: RequirementNatureValue = "metro_connectivity";
+  let projectStage: ProjectStageValue = "concept_early_planning";
+
+  if (legacyCategory === "government") {
+    organisationType = "government_public_authority";
+    requirementNature = "metro_connectivity";
+  } else if (legacyCategory === "partnership") {
+    organisationType = "epc_contractor";
+    requirementNature = "engineering_epc_partnership";
+  } else if (legacyCategory === "developer") {
+    organisationType = "real_estate_developer";
+    requirementNature = "metro_connectivity";
+  }
+
+  if (orgParam) {
+    const match = ORGANISATION_TYPES.find((o) => o.value === orgParam);
+    if (match) organisationType = match.value;
+  }
+  if (reqParam) {
+    const match = REQUIREMENT_NATURES.find((r) => r.value === reqParam);
+    if (match) requirementNature = match.value;
+  }
+  if (stageParam) {
+    const match = PROJECT_STAGES.find((s) => s.value === stageParam);
+    if (match) projectStage = match.value;
+  }
+
+  return { organisationType, requirementNature, projectStage };
 }
 
 export function ContactForm() {
   const searchParams = useSearchParams();
-  const [form, setForm] = useState<FormState>(() => ({
-    ...INITIAL_FORM_STATE,
-    category: resolveCategoryFromParam(searchParams.get("category")),
-  }));
+  const [form, setForm] = useState<FormState>(() => {
+    const preset = resolveInitialSelections(searchParams);
+    return {
+      fullName: "",
+      organisation: "",
+      designation: "",
+      workEmail: "",
+      contactNumber: "",
+      organisationType: preset.organisationType,
+      projectLocation: "",
+      projectName: "",
+      requirementNature: preset.requirementNature,
+      approxDistance: "",
+      projectStage: preset.projectStage,
+      description: "",
+      website: "",
+    };
+  });
+
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
-  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [submitError, setSubmitError] = useState<{
+    message: string;
+    isBackendNotReady?: boolean;
+  } | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [confirmation, setConfirmation] = useState<{
     referenceId: string;
-    routedTo: string;
-    categoryLabel: string;
+    organisationTypeLabel: string;
+    requirementNatureLabel: string;
   } | null>(null);
 
   function updateField<K extends keyof FormState>(field: K, value: FormState[K]) {
@@ -81,7 +134,9 @@ export function ContactForm() {
         if (!nextErrors[key]) nextErrors[key] = issue.message;
       }
       setFieldErrors(nextErrors);
-      setSubmitError("Please review the highlighted fields before submitting.");
+      setSubmitError({
+        message: "Please review the highlighted fields before submitting.",
+      });
       return;
     }
 
@@ -101,26 +156,39 @@ export function ContactForm() {
         if (result.fieldErrors) {
           setFieldErrors(result.fieldErrors);
         }
-        setSubmitError(
-          result.error ||
-            "Unable to submit your enquiry right now. Please try again or email info@vyomway.com."
-        );
+        setSubmitError({
+          message:
+            result.error ||
+            "Your enquiry could not be recorded at this moment. Please try again shortly.",
+          isBackendNotReady: result.code === "BACKEND_NOT_READY",
+        });
         return;
       }
 
       setConfirmation({
         referenceId: result.referenceId,
-        routedTo: result.routedTo,
-        categoryLabel: result.categoryLabel,
+        organisationTypeLabel: result.organisationTypeLabel,
+        requirementNatureLabel: result.requirementNatureLabel,
       });
-      setForm({
-        ...INITIAL_FORM_STATE,
-        category: form.category,
-      });
+
+      setForm((prev) => ({
+        ...prev,
+        fullName: "",
+        organisation: "",
+        designation: "",
+        workEmail: "",
+        contactNumber: "",
+        projectLocation: "",
+        projectName: "",
+        approxDistance: "",
+        description: "",
+        website: "",
+      }));
     } catch {
-      setSubmitError(
-        "A network error prevented submission. Please verify your connection and retry, or write directly to info@vyomway.com."
-      );
+      setSubmitError({
+        message:
+          "A network error prevented submitting your enquiry. Please check your connection and try again.",
+      });
     } finally {
       setIsSubmitting(false);
     }
@@ -144,16 +212,16 @@ export function ContactForm() {
                 Enquiry Recorded
               </p>
               <h3 className="mt-1 font-heading text-[24px] font-bold text-navy">
-                Thank you for reaching out to VYOMWAY.
+                Thank you for submitting your project enquiry.
               </h3>
             </div>
             <p className="text-[15.5px] leading-relaxed text-graphite">
-              Your project enquiry has been logged and routed to our{" "}
+              Your{" "}
               <strong className="font-semibold text-navy">
-                {confirmation.categoryLabel}
+                {confirmation.requirementNatureLabel}
               </strong>{" "}
-              desk (<span className="font-medium text-navy">{confirmation.routedTo}</span>) for
-              initial review.
+              submission ({confirmation.organisationTypeLabel}) has been
+              recorded in our project register for review.
             </p>
             <div className="bg-light-grey border border-border-grey px-5 py-4 text-[14px] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <span className="text-graphite">Reference Number</span>
@@ -178,6 +246,8 @@ export function ContactForm() {
 
   const inputBase =
     "mt-2 block w-full bg-white border border-border-grey px-4 py-3 text-[15px] text-navy placeholder:text-graphite/55 transition-colors focus:border-infra-blue focus:outline-none";
+  const selectBase =
+    "block w-full appearance-none bg-white border border-border-grey px-4 py-3 pr-10 text-[15px] text-navy transition-colors focus:border-infra-blue focus:outline-none";
 
   return (
     <form
@@ -187,24 +257,48 @@ export function ContactForm() {
     >
       <div className="pb-5 border-b border-border-grey">
         <p className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-infra-blue">
-          Project &amp; Institutional Enquiry
+          Project Assessment Form
         </p>
         <h2 className="mt-1 font-heading text-[24px] sm:text-[26px] font-bold text-navy">
           Share Your Connectivity Requirement
         </h2>
         <p className="mt-2 text-[14.5px] text-graphite leading-relaxed">
-          Provide an overview of your site, transit context, or partnership scope.
-          All submissions are handled confidentially.
+          Provide key details regarding your development, location, and
+          connectivity objective to initiate a structured project discussion.
         </p>
       </div>
 
       {submitError && (
         <div
           role="alert"
-          className="flex items-start gap-3 border border-[#C62828]/30 bg-[#FDF2F2] px-4 py-3.5 text-[14px] text-[#8E1C1C]"
+          className={`flex items-start gap-3 px-4 py-4 text-[14px] ${
+            submitError.isBackendNotReady
+              ? "border border-energy-orange/50 bg-[#FFF8F1] text-navy"
+              : "border border-[#C62828]/30 bg-[#FDF2F2] text-[#8E1C1C]"
+          }`}
         >
-          <AlertCircle className="h-5 w-5 shrink-0 mt-0.5" aria-hidden="true" />
-          <span>{submitError}</span>
+          {submitError.isBackendNotReady ? (
+            <Wrench
+              className="h-5 w-5 text-energy-orange shrink-0 mt-0.5"
+              aria-hidden="true"
+            />
+          ) : (
+            <AlertCircle className="h-5 w-5 shrink-0 mt-0.5" aria-hidden="true" />
+          )}
+          <div className="space-y-1">
+            <p className="font-semibold">{submitError.message}</p>
+            {submitError.isBackendNotReady && (
+              <p className="text-[13px] text-graphite">
+                Administrator setup required: Enable Cloud Firestore on the{" "}
+                <code className="font-mono text-navy">vyomway</code> Firebase
+                project and deploy{" "}
+                <code className="font-mono text-navy">firestore.rules</code>, or
+                configure <code className="font-mono text-navy">RESEND_API_KEY</code>{" "}
+                / <code className="font-mono text-navy">ENQUIRY_WEBHOOK_URL</code>{" "}
+                in <code className="font-mono text-navy">/api/enquiries</code>.
+              </p>
+            )}
+          </div>
         </div>
       )}
 
@@ -222,25 +316,31 @@ export function ContactForm() {
         />
       </div>
 
+      {/* Contact Person */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <div>
-          <label htmlFor="name" className="block text-[13px] font-semibold text-navy">
-            Name <span className="text-energy-orange">*</span>
+          <label
+            htmlFor="fullName"
+            className="block text-[13px] font-semibold text-navy"
+          >
+            Full Name <span className="text-energy-orange">*</span>
           </label>
           <input
-            id="name"
-            name="name"
+            id="fullName"
+            name="fullName"
             type="text"
             required
             autoComplete="name"
-            placeholder="Full name"
-            value={form.name}
-            onChange={(e) => updateField("name", e.target.value)}
-            aria-invalid={Boolean(fieldErrors.name)}
-            className={`${inputBase} ${fieldErrors.name ? "border-[#C62828]" : ""}`}
+            placeholder="Your full name"
+            value={form.fullName}
+            onChange={(e) => updateField("fullName", e.target.value)}
+            aria-invalid={Boolean(fieldErrors.fullName)}
+            className={`${inputBase} ${fieldErrors.fullName ? "border-[#C62828]" : ""}`}
           />
-          {fieldErrors.name && (
-            <p className="mt-1.5 text-[12.5px] text-[#B3261E]">{fieldErrors.name}</p>
+          {fieldErrors.fullName && (
+            <p className="mt-1.5 text-[12.5px] text-[#B3261E]">
+              {fieldErrors.fullName}
+            </p>
           )}
         </div>
 
@@ -257,11 +357,13 @@ export function ContactForm() {
             type="text"
             required
             autoComplete="organization"
-            placeholder="Developer, authority, or engineering firm"
+            placeholder="Company, authority, or firm name"
             value={form.organisation}
             onChange={(e) => updateField("organisation", e.target.value)}
             aria-invalid={Boolean(fieldErrors.organisation)}
-            className={`${inputBase} ${fieldErrors.organisation ? "border-[#C62828]" : ""}`}
+            className={`${inputBase} ${
+              fieldErrors.organisation ? "border-[#C62828]" : ""
+            }`}
           />
           {fieldErrors.organisation && (
             <p className="mt-1.5 text-[12.5px] text-[#B3261E]">
@@ -285,11 +387,13 @@ export function ContactForm() {
             type="text"
             required
             autoComplete="organization-title"
-            placeholder="e.g. Project Director, Chief Planner"
+            placeholder="e.g. Director – Infrastructure, Head of Development"
             value={form.designation}
             onChange={(e) => updateField("designation", e.target.value)}
             aria-invalid={Boolean(fieldErrors.designation)}
-            className={`${inputBase} ${fieldErrors.designation ? "border-[#C62828]" : ""}`}
+            className={`${inputBase} ${
+              fieldErrors.designation ? "border-[#C62828]" : ""
+            }`}
           />
           {fieldErrors.designation && (
             <p className="mt-1.5 text-[12.5px] text-[#B3261E]">
@@ -300,26 +404,28 @@ export function ContactForm() {
 
         <div>
           <label
-            htmlFor="businessEmail"
+            htmlFor="workEmail"
             className="block text-[13px] font-semibold text-navy"
           >
-            Business Email <span className="text-energy-orange">*</span>
+            Work Email <span className="text-energy-orange">*</span>
           </label>
           <input
-            id="businessEmail"
-            name="businessEmail"
+            id="workEmail"
+            name="workEmail"
             type="email"
             required
             autoComplete="email"
             placeholder="name@organisation.com"
-            value={form.businessEmail}
-            onChange={(e) => updateField("businessEmail", e.target.value)}
-            aria-invalid={Boolean(fieldErrors.businessEmail)}
-            className={`${inputBase} ${fieldErrors.businessEmail ? "border-[#C62828]" : ""}`}
+            value={form.workEmail}
+            onChange={(e) => updateField("workEmail", e.target.value)}
+            aria-invalid={Boolean(fieldErrors.workEmail)}
+            className={`${inputBase} ${
+              fieldErrors.workEmail ? "border-[#C62828]" : ""
+            }`}
           />
-          {fieldErrors.businessEmail && (
+          {fieldErrors.workEmail && (
             <p className="mt-1.5 text-[12.5px] text-[#B3261E]">
-              {fieldErrors.businessEmail}
+              {fieldErrors.workEmail}
             </p>
           )}
         </div>
@@ -327,44 +433,58 @@ export function ContactForm() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <div>
-          <label htmlFor="phone" className="block text-[13px] font-semibold text-navy">
-            Phone <span className="text-graphite/60 font-normal">(Optional)</span>
+          <label
+            htmlFor="contactNumber"
+            className="block text-[13px] font-semibold text-navy"
+          >
+            Contact Number <span className="text-energy-orange">*</span>
           </label>
           <input
-            id="phone"
-            name="phone"
+            id="contactNumber"
+            name="contactNumber"
             type="tel"
+            required
             autoComplete="tel"
             placeholder="+91 ..."
-            value={form.phone}
-            onChange={(e) => updateField("phone", e.target.value)}
-            aria-invalid={Boolean(fieldErrors.phone)}
-            className={`${inputBase} ${fieldErrors.phone ? "border-[#C62828]" : ""}`}
+            value={form.contactNumber}
+            onChange={(e) => updateField("contactNumber", e.target.value)}
+            aria-invalid={Boolean(fieldErrors.contactNumber)}
+            className={`${inputBase} ${
+              fieldErrors.contactNumber ? "border-[#C62828]" : ""
+            }`}
           />
-          {fieldErrors.phone && (
-            <p className="mt-1.5 text-[12.5px] text-[#B3261E]">{fieldErrors.phone}</p>
+          {fieldErrors.contactNumber && (
+            <p className="mt-1.5 text-[12.5px] text-[#B3261E]">
+              {fieldErrors.contactNumber}
+            </p>
           )}
         </div>
 
         <div>
-          <label htmlFor="category" className="block text-[13px] font-semibold text-navy">
-            Enquiry Category <span className="text-energy-orange">*</span>
+          <label
+            htmlFor="organisationType"
+            className="block text-[13px] font-semibold text-navy"
+          >
+            Organisation Type <span className="text-energy-orange">*</span>
           </label>
           <div className="relative mt-2">
             <select
-              id="category"
-              name="category"
+              id="organisationType"
+              name="organisationType"
               required
-              value={form.category}
+              value={form.organisationType}
               onChange={(e) =>
-                updateField("category", e.target.value as EnquiryCategoryValue)
+                updateField(
+                  "organisationType",
+                  e.target.value as OrganisationTypeValue
+                )
               }
-              aria-invalid={Boolean(fieldErrors.category)}
-              className={`block w-full appearance-none bg-white border border-border-grey px-4 py-3 pr-10 text-[15px] text-navy transition-colors focus:border-infra-blue focus:outline-none ${
-                fieldErrors.category ? "border-[#C62828]" : ""
+              aria-invalid={Boolean(fieldErrors.organisationType)}
+              className={`${selectBase} ${
+                fieldErrors.organisationType ? "border-[#C62828]" : ""
               }`}
             >
-              {ENQUIRY_CATEGORIES.map((item) => (
+              {ORGANISATION_TYPES.map((item) => (
                 <option key={item.value} value={item.value}>
                   {item.label}
                 </option>
@@ -375,9 +495,150 @@ export function ContactForm() {
               aria-hidden="true"
             />
           </div>
-          {fieldErrors.category && (
+          {fieldErrors.organisationType && (
             <p className="mt-1.5 text-[12.5px] text-[#B3261E]">
-              {fieldErrors.category}
+              {fieldErrors.organisationType}
+            </p>
+          )}
+        </div>
+      </div>
+
+      {/* Project Context */}
+      <div className="pt-2 border-t border-border-grey grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div>
+          <label
+            htmlFor="projectLocation"
+            className="block text-[13px] font-semibold text-navy"
+          >
+            Project Location <span className="text-energy-orange">*</span>
+          </label>
+          <input
+            id="projectLocation"
+            name="projectLocation"
+            type="text"
+            required
+            placeholder="City, corridor, or station locality"
+            value={form.projectLocation}
+            onChange={(e) => updateField("projectLocation", e.target.value)}
+            aria-invalid={Boolean(fieldErrors.projectLocation)}
+            className={`${inputBase} ${
+              fieldErrors.projectLocation ? "border-[#C62828]" : ""
+            }`}
+          />
+          {fieldErrors.projectLocation && (
+            <p className="mt-1.5 text-[12.5px] text-[#B3261E]">
+              {fieldErrors.projectLocation}
+            </p>
+          )}
+        </div>
+
+        <div>
+          <label
+            htmlFor="projectName"
+            className="block text-[13px] font-semibold text-navy"
+          >
+            Development / Project Name <span className="text-energy-orange">*</span>
+          </label>
+          <input
+            id="projectName"
+            name="projectName"
+            type="text"
+            required
+            placeholder="Township, commercial park, or corridor name"
+            value={form.projectName}
+            onChange={(e) => updateField("projectName", e.target.value)}
+            aria-invalid={Boolean(fieldErrors.projectName)}
+            className={`${inputBase} ${
+              fieldErrors.projectName ? "border-[#C62828]" : ""
+            }`}
+          />
+          {fieldErrors.projectName && (
+            <p className="mt-1.5 text-[12.5px] text-[#B3261E]">
+              {fieldErrors.projectName}
+            </p>
+          )}
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div>
+          <label
+            htmlFor="requirementNature"
+            className="block text-[13px] font-semibold text-navy"
+          >
+            Nature of Connectivity Requirement{" "}
+            <span className="text-energy-orange">*</span>
+          </label>
+          <div className="relative mt-2">
+            <select
+              id="requirementNature"
+              name="requirementNature"
+              required
+              value={form.requirementNature}
+              onChange={(e) =>
+                updateField(
+                  "requirementNature",
+                  e.target.value as RequirementNatureValue
+                )
+              }
+              aria-invalid={Boolean(fieldErrors.requirementNature)}
+              className={`${selectBase} ${
+                fieldErrors.requirementNature ? "border-[#C62828]" : ""
+              }`}
+            >
+              {REQUIREMENT_NATURES.map((item) => (
+                <option key={item.value} value={item.value}>
+                  {item.label}
+                </option>
+              ))}
+            </select>
+            <ChevronDown
+              className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-navy"
+              aria-hidden="true"
+            />
+          </div>
+          {fieldErrors.requirementNature && (
+            <p className="mt-1.5 text-[12.5px] text-[#B3261E]">
+              {fieldErrors.requirementNature}
+            </p>
+          )}
+        </div>
+
+        <div>
+          <label
+            htmlFor="projectStage"
+            className="block text-[13px] font-semibold text-navy"
+          >
+            Project Stage <span className="text-energy-orange">*</span>
+          </label>
+          <div className="relative mt-2">
+            <select
+              id="projectStage"
+              name="projectStage"
+              required
+              value={form.projectStage}
+              onChange={(e) =>
+                updateField("projectStage", e.target.value as ProjectStageValue)
+              }
+              aria-invalid={Boolean(fieldErrors.projectStage)}
+              className={`${selectBase} ${
+                fieldErrors.projectStage ? "border-[#C62828]" : ""
+              }`}
+            >
+              {PROJECT_STAGES.map((item) => (
+                <option key={item.value} value={item.value}>
+                  {item.label}
+                </option>
+              ))}
+            </select>
+            <ChevronDown
+              className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-navy"
+              aria-hidden="true"
+            />
+          </div>
+          {fieldErrors.projectStage && (
+            <p className="mt-1.5 text-[12.5px] text-[#B3261E]">
+              {fieldErrors.projectStage}
             </p>
           )}
         </div>
@@ -385,61 +646,63 @@ export function ContactForm() {
 
       <div>
         <label
-          htmlFor="projectLocation"
+          htmlFor="approxDistance"
           className="block text-[13px] font-semibold text-navy"
         >
-          Project Location <span className="text-energy-orange">*</span>
+          Approximate Distance to Metro / Transport Hub{" "}
+          <span className="text-graphite/60 font-normal">(Optional)</span>
         </label>
         <input
-          id="projectLocation"
-          name="projectLocation"
+          id="approxDistance"
+          name="approxDistance"
           type="text"
-          required
-          placeholder="City, corridor, or transit station vicinity"
-          value={form.projectLocation}
-          onChange={(e) => updateField("projectLocation", e.target.value)}
-          aria-invalid={Boolean(fieldErrors.projectLocation)}
+          placeholder="e.g. 250 m across arterial highway, or 600 m from metro station"
+          value={form.approxDistance}
+          onChange={(e) => updateField("approxDistance", e.target.value)}
+          aria-invalid={Boolean(fieldErrors.approxDistance)}
           className={`${inputBase} ${
-            fieldErrors.projectLocation ? "border-[#C62828]" : ""
+            fieldErrors.approxDistance ? "border-[#C62828]" : ""
           }`}
         />
-        {fieldErrors.projectLocation && (
+        {fieldErrors.approxDistance && (
           <p className="mt-1.5 text-[12.5px] text-[#B3261E]">
-            {fieldErrors.projectLocation}
+            {fieldErrors.approxDistance}
           </p>
         )}
       </div>
 
       <div>
         <label
-          htmlFor="projectDescription"
+          htmlFor="description"
           className="block text-[13px] font-semibold text-navy"
         >
-          Project Description <span className="text-energy-orange">*</span>
+          Description of the Requirement{" "}
+          <span className="text-energy-orange">*</span>
         </label>
         <textarea
-          id="projectDescription"
-          name="projectDescription"
+          id="description"
+          name="description"
           required
           rows={5}
-          placeholder="Outline the connectivity requirement, approximate distance or site context, development scale, or partnership discipline."
-          value={form.projectDescription}
-          onChange={(e) => updateField("projectDescription", e.target.value)}
-          aria-invalid={Boolean(fieldErrors.projectDescription)}
+          placeholder="Outline site context, physical barriers (roads, drains, rail lines), pedestrian movement requirements, or partnership capabilities."
+          value={form.description}
+          onChange={(e) => updateField("description", e.target.value)}
+          aria-invalid={Boolean(fieldErrors.description)}
           className={`${inputBase} resize-y ${
-            fieldErrors.projectDescription ? "border-[#C62828]" : ""
+            fieldErrors.description ? "border-[#C62828]" : ""
           }`}
         />
-        {fieldErrors.projectDescription && (
+        {fieldErrors.description && (
           <p className="mt-1.5 text-[12.5px] text-[#B3261E]">
-            {fieldErrors.projectDescription}
+            {fieldErrors.description}
           </p>
         )}
       </div>
 
       <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <p className="text-[12.5px] text-graphite">
-          Fields marked with <span className="text-energy-orange">*</span> are required.
+          Fields marked with <span className="text-energy-orange">*</span> are
+          required.
         </p>
         <button
           type="submit"

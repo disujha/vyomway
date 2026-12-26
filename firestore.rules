@@ -8,7 +8,7 @@ rules_version = '2';
 // for the VYOMWAY corporate website (vyomway.com):
 //
 // Collection: enquiries
-// Document ID: Auto-generated ID or referenceId ({enquiryId})
+// Document ID: Auto-generated ID or referenceId ({enquiryId}, 1..128 chars)
 // Access Model:
 //   - Public/unauthenticated visitors: CREATE only (strictly validated).
 //     No read, list, update, or delete access (protects submitter PII).
@@ -18,23 +18,35 @@ rules_version = '2';
 //     server-side Firebase Admin SDK: read, update (validated, immutable
 //     fields preserved), and delete.
 //
-// Fields:
+// Index Alignment (firestore.indexes.json):
+//   - Composite index 1: organisationType (ASC) + createdAt (DESC)
+//   - Composite index 2: status (ASC) + createdAt (DESC)
+//   Both indexes support admin-only listing/filtering queries under `allow read: if isAdmin();`.
+//
+// Fields (12 enquiry fields + 4 system metadata fields = 16 allowed keys):
 //   - referenceId: string (required, immutable, 6..40 chars) - unique enquiry reference ID
-//   - name: string (required, 2..120 chars) - submitter full name (PII)
-//   - organisation: string (required, 2..160 chars) - company or agency name
-//   - designation: string (required, 2..120 chars) - submitter role/title
-//   - businessEmail: string (required, 5..254 chars, valid email format) - business email (PII)
-//   - phone: string (optional, 0..30 chars) - optional contact phone number (PII)
-//   - category: string (required, enum: 'developer_township' | 'government_public' | 'engineering_epc' | 'general')
-//   - routedTo: string (required, enum paired 1:1 with category:
-//       'developer_township' -> 'projects@vyomway.com',
-//       'government_public'  -> 'government@vyomway.com',
-//       'engineering_epc'    -> 'partners@vyomway.com',
-//       'general'            -> 'info@vyomway.com')
-//   - projectLocation: string (required, 2..160 chars) - city/region/corridor
-//   - projectDescription: string (required, 10..4000 chars) - project scope/enquiry details
+//   - fullName: string (required, 2..120 chars) - submitter full name (PII)
+//   - organisation: string (required, 2..160 chars) - company, developer, or authority name
+//   - designation: string (required, 2..120 chars) - submitter role or title
+//   - workEmail: string (required, 5..254 chars, matches ^[^@\s]+@[^@\s]+\.[^@\s]+$) - work email (PII)
+//   - contactNumber: string (required, 6..30 chars) - contact phone number (PII)
+//   - organisationType: string (required, enum:
+//       'real_estate_developer' | 'township_commercial' | 'government_public_authority' |
+//       'metro_transport_organisation' | 'engineering_consultant' | 'epc_contractor' |
+//       'technology_provider' | 'other')
+//   - projectLocation: string (required, 2..160 chars) - city, region, or corridor
+//   - projectName: string (required, 2..160 chars) - development or project name
+//   - requirementNature: string (required, enum:
+//       'metro_connectivity' | 'elevated_walkway_skywalk' | 'integrated_access_infrastructure' |
+//       'automated_passenger_system' | 'custom_infrastructure' | 'engineering_epc_partnership' |
+//       'other')
+//   - approxDistance: string (optional, 0..100 chars; may be omitted or empty string) - approximate distance to metro/hub
+//   - projectStage: string (required, enum:
+//       'concept_early_planning' | 'development_planning' | 'design_stage' |
+//       'existing_development' | 'tender_implementation' | 'general_enquiry')
+//   - description: string (required, 10..4000 chars) - detailed project scope / connectivity requirement
 //   - status: string (required; must equal 'new' on create;
-//       allowed values: 'new' | 'in_review' | 'contacted' | 'responded' | 'closed' | 'archived')
+//       allowed values on admin update: 'new' | 'in_review' | 'contacted' | 'responded' | 'closed' | 'archived')
 //   - source: string (required, immutable; must equal 'vyomway.com')
 //   - createdAt: timestamp (required, immutable; must equal request.time on create)
 //
@@ -108,7 +120,7 @@ service cloud.firestore {
               data[field].size() <= maxLen);
     }
 
-    // Validate business email string length and basic email format
+    // Validate work email string length and basic email format
     function isValidEmail(email) {
       return email is string &&
              email.size() >= 5 &&
@@ -116,16 +128,46 @@ service cloud.firestore {
              email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$');
     }
 
-    // Validate enquiry category and enforce strict 1:1 category-to-routedTo consistency
-    function isValidCategoryRouting(category, routedTo) {
-      return category is string &&
-             routedTo is string &&
-             (
-               (category == 'developer_township' && routedTo == 'projects@vyomway.com') ||
-               (category == 'government_public' && routedTo == 'government@vyomway.com') ||
-               (category == 'engineering_epc' && routedTo == 'partners@vyomway.com') ||
-               (category == 'general' && routedTo == 'info@vyomway.com')
-             );
+    // Validate allowed organisation types
+    function isValidOrganisationType(orgType) {
+      return orgType is string &&
+             orgType in [
+               'real_estate_developer',
+               'township_commercial',
+               'government_public_authority',
+               'metro_transport_organisation',
+               'engineering_consultant',
+               'epc_contractor',
+               'technology_provider',
+               'other'
+             ];
+    }
+
+    // Validate allowed connectivity requirement natures
+    function isValidRequirementNature(reqNature) {
+      return reqNature is string &&
+             reqNature in [
+               'metro_connectivity',
+               'elevated_walkway_skywalk',
+               'integrated_access_infrastructure',
+               'automated_passenger_system',
+               'custom_infrastructure',
+               'engineering_epc_partnership',
+               'other'
+             ];
+    }
+
+    // Validate allowed project stages
+    function isValidProjectStage(stage) {
+      return stage is string &&
+             stage in [
+               'concept_early_planning',
+               'development_planning',
+               'design_stage',
+               'existing_development',
+               'tender_implementation',
+               'general_enquiry'
+             ];
     }
 
     // Validate allowed lifecycle status values for an enquiry
@@ -141,29 +183,35 @@ service cloud.firestore {
     function isValidEnquiry(data) {
       let allowedFields = [
         'referenceId',
-        'name',
+        'fullName',
         'organisation',
         'designation',
-        'businessEmail',
-        'phone',
-        'category',
-        'routedTo',
+        'workEmail',
+        'contactNumber',
+        'organisationType',
         'projectLocation',
-        'projectDescription',
+        'projectName',
+        'requirementNature',
+        'approxDistance',
+        'projectStage',
+        'description',
         'status',
         'source',
         'createdAt'
       ];
       let requiredFields = [
         'referenceId',
-        'name',
+        'fullName',
         'organisation',
         'designation',
-        'businessEmail',
-        'category',
-        'routedTo',
+        'workEmail',
+        'contactNumber',
+        'organisationType',
         'projectLocation',
-        'projectDescription',
+        'projectName',
+        'requirementNature',
+        'projectStage',
+        'description',
         'status',
         'source',
         'createdAt'
@@ -172,14 +220,18 @@ service cloud.firestore {
       return hasOnlyAllowedFields(data, allowedFields) &&
              hasRequiredFields(data, requiredFields) &&
              validStringLength(data, 'referenceId', 6, 40) &&
-             validStringLength(data, 'name', 2, 120) &&
+             validStringLength(data, 'fullName', 2, 120) &&
              validStringLength(data, 'organisation', 2, 160) &&
              validStringLength(data, 'designation', 2, 120) &&
-             isValidEmail(data.businessEmail) &&
-             isValidOptionalString(data, 'phone', 0, 30) &&
-             isValidCategoryRouting(data.category, data.routedTo) &&
+             isValidEmail(data.workEmail) &&
+             validStringLength(data, 'contactNumber', 6, 30) &&
+             isValidOrganisationType(data.organisationType) &&
              validStringLength(data, 'projectLocation', 2, 160) &&
-             validStringLength(data, 'projectDescription', 10, 4000) &&
+             validStringLength(data, 'projectName', 2, 160) &&
+             isValidRequirementNature(data.requirementNature) &&
+             isValidOptionalString(data, 'approxDistance', 0, 100) &&
+             isValidProjectStage(data.projectStage) &&
+             validStringLength(data, 'description', 10, 4000) &&
              isValidEnquiryStatus(data.status) &&
              data.source is string &&
              data.source == 'vyomway.com' &&
@@ -190,13 +242,13 @@ service cloud.firestore {
     // Collection Rules
     // ===============================================================
 
-    // Corporate contact enquiries submitted from vyomway.com
+    // Corporate project enquiries submitted from vyomway.com
     match /enquiries/{enquiryId} {
       // Enquiries contain PII; only admins (or server-side Admin SDK) may read or list them.
       allow read: if isAdmin();
 
-      // Public submission allowed only when strictly matching the enquiry schema,
-      // initial status, category-to-routing mapping, length limits, and server timestamp.
+      // Public submission allowed only when strictly matching the 12-field enquiry schema,
+      // metadata constraints, initial status, enum allowlists, length limits, and server timestamp.
       allow create: if enquiryId.size() >= 1 &&
                        enquiryId.size() <= 128 &&
                        isValidEnquiry(request.resource.data) &&
