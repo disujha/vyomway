@@ -6,6 +6,7 @@ import { SITE_CONFIG } from "@/lib/site-config";
 const FOOTER_NAVIGATION = [
   { label: "Home", href: "/" },
   { label: "Solutions", href: "/solutions" },
+  { label: "Compare Solutions", href: "/compare-solutions" },
   { label: "Our Approach", href: "/approach" },
   { label: "For Developers", href: "/developers" },
   { label: "Public Infrastructure", href: "/public-infrastructure" },
@@ -35,7 +36,7 @@ const ENQUIRY_PATHWAYS = [
     href: "/contact?orgType=epc_contractor&requirement=engineering_epc_partnership",
   },
   {
-    label: "General Project Enquiry",
+    label: "Request a Connectivity Discussion",
     href: "/contact",
   },
 ];
@@ -49,20 +50,20 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-6">
-            <BrandLogo variant="dark" showDescriptor />
-            <p className="text-[15px] leading-relaxed text-white/80 max-w-sm">
+            <BrandLogo variant="dark" showDescriptor size="footer" />
+            <p className="text-[16px] leading-relaxed text-white/80 max-w-sm">
               {SITE_CONFIG.tagline} Urban infrastructure and mobility project
-              development connecting residential developments, commercial
-              destinations, and transport networks.
+              development connecting developments with metro stations and
+              transport networks.
             </p>
-            <p className="text-[12.5px] tracking-[0.06em] text-white/65 uppercase">
+            <p className="text-[13px] tracking-[0.06em] text-white/65 uppercase">
               {SITE_CONFIG.parentAttribution}
             </p>
           </div>
 
           {/* Site Navigation */}
           <div className="lg:col-span-2 space-y-4">
-            <h2 className="font-heading text-[12px] font-bold uppercase tracking-[0.14em] text-white/60">
+            <h2 className="font-heading text-[12px] font-bold uppercase tracking-[0.14em] text-white/65">
               Navigation
             </h2>
             <ul className="space-y-2.5">
@@ -70,7 +71,7 @@ export function Footer() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-[14px] text-white/80 hover:text-white transition-colors"
+                    className="text-[15px] text-white/85 hover:text-white transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -81,7 +82,7 @@ export function Footer() {
 
           {/* Solution Domains */}
           <div className="lg:col-span-3 space-y-4">
-            <h2 className="font-heading text-[12px] font-bold uppercase tracking-[0.14em] text-white/60">
+            <h2 className="font-heading text-[12px] font-bold uppercase tracking-[0.14em] text-white/65">
               Solutions
             </h2>
             <ul className="space-y-2.5">
@@ -89,7 +90,7 @@ export function Footer() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-[14px] text-white/80 hover:text-white transition-colors"
+                    className="text-[15px] text-white/85 hover:text-white transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -100,41 +101,36 @@ export function Footer() {
 
           {/* Structured Enquiry Pathways */}
           <div className="lg:col-span-3 space-y-4">
-            <h2 className="font-heading text-[12px] font-bold uppercase tracking-[0.14em] text-white/60">
-              Project Enquiries
+            <h2 className="font-heading text-[12px] font-bold uppercase tracking-[0.14em] text-white/65">
+              Start a Discussion
             </h2>
             <ul className="space-y-2.5">
               {ENQUIRY_PATHWAYS.map((item) => (
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    className="inline-flex items-center gap-1.5 text-[14px] text-white/85 hover:text-[#79C4EC] transition-colors"
+                    className="inline-flex items-center gap-1.5 text-[15px] text-white/85 hover:text-[#79C4EC] transition-colors"
                   >
                     <span>{item.label}</span>
                     <ArrowUpRight
-                      className="h-3.5 w-3.5 text-energy-orange shrink-0"
+                      className="h-3.5 w-3.5 text-[#79C4EC] shrink-0"
                       aria-hidden="true"
                     />
                   </Link>
                 </li>
               ))}
             </ul>
-            <p className="pt-2 text-[12.5px] leading-relaxed text-white/60">
-              All project enquiries are structured through our dedicated online
-              assessment desk on vyomway.com.
-            </p>
           </div>
         </div>
 
-        {/* Bottom Institutional Strip */}
-        <div className="mt-14 pt-8 border-t border-white/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[13px] text-white/60">
+        <div className="mt-14 pt-8 border-t border-white/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[14px] text-white/65">
           <p>
             &copy; {year} {SITE_CONFIG.brand} &middot;{" "}
             {SITE_CONFIG.parentAttribution} All rights reserved.
           </p>
-          <p className="text-white/55">
-            All infrastructure options are subject to site-specific feasibility,
-            engineering verification, and statutory approvals.
+          <p className="text-white/60">
+            Conceptual visualisations are illustrative; all solutions are
+            subject to site feasibility and approvals.
           </p>
         </div>
       </div>

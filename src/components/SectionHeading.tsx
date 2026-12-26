@@ -13,7 +13,6 @@ export function SectionHeading({
   description,
   theme = "light",
   align = "left",
-  accentDot = false,
 }: SectionHeadingProps) {
   const isDark = theme === "dark";
   const isCenter = align === "center";
@@ -26,9 +25,7 @@ export function SectionHeading({
         }`}
       >
         <span
-          className={`h-[2px] w-6 ${
-            accentDot ? "bg-energy-orange" : isDark ? "bg-[#79C4EC]" : "bg-infra-blue"
-          }`}
+          className={`h-[2px] w-6 ${isDark ? "bg-[#79C4EC]" : "bg-infra-blue"}`}
           aria-hidden="true"
         />
         <span>{eyebrow}</span>
@@ -43,7 +40,7 @@ export function SectionHeading({
       {description && (
         <p
           className={`mt-5 text-[16px] sm:text-[17px] leading-[1.7] ${
-            isDark ? "text-white/80" : "text-graphite"
+            isDark ? "text-white/85" : "text-graphite"
           }`}
         >
           {description}

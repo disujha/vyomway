@@ -8,11 +8,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     { path: "", priority: 1.0, changeFrequency: "monthly" as const },
     { path: "/solutions", priority: 0.9, changeFrequency: "monthly" as const },
+    { path: "/compare-solutions", priority: 0.85, changeFrequency: "monthly" as const },
     { path: "/approach", priority: 0.9, changeFrequency: "monthly" as const },
     { path: "/developers", priority: 0.9, changeFrequency: "monthly" as const },
     { path: "/public-infrastructure", priority: 0.9, changeFrequency: "monthly" as const },
-    { path: "/about", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/partnerships", priority: 0.85, changeFrequency: "monthly" as const },
+    { path: "/about", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/contact", priority: 0.9, changeFrequency: "monthly" as const },
   ];
 

@@ -3,6 +3,7 @@ import Link from "next/link";
 interface BrandLogoProps {
   variant?: "light" | "dark";
   showDescriptor?: boolean;
+  size?: "header" | "footer";
   href?: string;
 }
 
@@ -13,12 +14,14 @@ interface BrandLogoProps {
 export function BrandLogo({
   variant = "light",
   showDescriptor = true,
+  size = "header",
   href = "/",
 }: BrandLogoProps) {
   const isDark = variant === "dark";
+  const isHeader = size === "header";
 
   const content = (
-    <span className="inline-flex items-center gap-3 group">
+    <span className="inline-flex items-center gap-2.5 sm:gap-3.5 group">
       <span
         className={
           isDark
@@ -30,24 +33,34 @@ export function BrandLogo({
         <img
           src="/favicon.svg"
           alt="VYOMWAY logo mark"
-          width={36}
-          height={36}
-          className="h-9 w-9 object-contain"
+          width={isHeader ? 46 : 38}
+          height={isHeader ? 46 : 38}
+          className={
+            isHeader
+              ? "h-10 w-10 sm:h-11 sm:w-11 lg:h-12 lg:w-12 object-contain"
+              : "h-9 w-9 object-contain"
+          }
         />
       </span>
       <span className="flex flex-col leading-none">
         <span
-          className={`font-heading text-[18px] sm:text-[19px] font-extrabold tracking-[0.2em] uppercase ${
-            isDark ? "text-white" : "text-navy"
-          }`}
+          className={`font-heading font-extrabold tracking-[0.16em] sm:tracking-[0.2em] uppercase ${
+            isHeader
+              ? "text-[18px] sm:text-[21px] lg:text-[22px]"
+              : "text-[18px] sm:text-[19px]"
+          } ${isDark ? "text-white" : "text-navy"}`}
         >
           VYOMWAY
         </span>
         {showDescriptor && (
           <span
-            className={`mt-1 text-[9px] sm:text-[9.5px] font-semibold tracking-[0.18em] uppercase ${
-              isDark ? "text-[#A7CBE4]" : "text-infra-blue"
-            }`}
+            className={`${
+              isHeader ? "hidden sm:block" : "block"
+            } mt-1 font-semibold tracking-[0.17em] uppercase ${
+              isHeader
+                ? "text-[9px] sm:text-[10px]"
+                : "text-[9px] sm:text-[9.5px]"
+            } ${isDark ? "text-[#A7CBE4]" : "text-infra-blue"}`}
           >
             URBAN INFRASTRUCTURE &amp; MOBILITY
           </span>
