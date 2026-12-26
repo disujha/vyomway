@@ -444,7 +444,7 @@ export function HomeEnquiryForm() {
             </>
           ) : (
             <>
-              Discuss Your Development
+              Discuss Your Project
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </>
           )}

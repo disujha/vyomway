@@ -112,30 +112,39 @@ export function Header() {
                     </div>
 
                     {isDropdownOpen && (
-                      <div className="absolute left-0 top-full pt-3 w-[320px]">
+                      <div className="absolute left-0 top-full pt-3 w-[360px]">
                         <div className="bg-white border border-border-grey border-t-2 border-t-navy py-2">
-                          {item.children.map((child, idx) => (
-                            <Link
-                              key={child.href}
-                              href={child.href}
-                              onClick={() => setOpenDropdown(null)}
-                              className="block px-5 py-3 hover:bg-light-grey transition-colors group"
-                            >
-                              <div className="flex items-baseline justify-between gap-3">
-                                <span className="font-heading text-[14px] font-semibold text-navy group-hover:text-infra-blue transition-colors">
-                                  {child.label}
-                                </span>
-                                {item.children && item.children.length > 1 && (
-                                  <span className="font-mono text-[11px] text-graphite/60">
-                                    0{idx + 1}
-                                  </span>
+                          {item.children.map((child, idx) => {
+                            const prevGroup =
+                              idx > 0 ? item.children?.[idx - 1]?.group : undefined;
+                            const showGroupHeader =
+                              Boolean(child.group) && child.group !== prevGroup;
+                            return (
+                              <div key={child.href}>
+                                {showGroupHeader && (
+                                  <p
+                                    className={`px-5 pt-2.5 pb-1 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-infra-blue ${
+                                      idx > 0 ? "mt-1 border-t border-border-grey" : ""
+                                    }`}
+                                  >
+                                    {child.group}
+                                  </p>
                                 )}
+                                <Link
+                                  href={child.href}
+                                  onClick={() => setOpenDropdown(null)}
+                                  className="block px-5 py-2.5 hover:bg-light-grey transition-colors group"
+                                >
+                                  <span className="block font-heading text-[14px] font-semibold text-navy group-hover:text-infra-blue transition-colors">
+                                    {child.label}
+                                  </span>
+                                  <p className="mt-0.5 text-[12.5px] text-graphite">
+                                    {child.description}
+                                  </p>
+                                </Link>
                               </div>
-                              <p className="mt-0.5 text-[13px] text-graphite">
-                                {child.description}
-                              </p>
-                            </Link>
-                          ))}
+                            );
+                          })}
                           {item.label === "Solutions" && (
                             <div className="mt-1 pt-2.5 pb-1.5 px-5 border-t border-border-grey flex items-center justify-between">
                               <Link
@@ -151,7 +160,7 @@ export function Header() {
                                 onClick={() => setOpenDropdown(null)}
                                 className="text-[13px] text-graphite hover:text-navy transition-colors"
                               >
-                                Overview
+                                Full Catalogue
                               </Link>
                             </div>
                           )}

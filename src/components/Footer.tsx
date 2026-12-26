@@ -7,7 +7,8 @@ const FOOTER_SOLUTIONS = [
   { label: "Elevated Walkways & Skywalks", href: "/solutions#elevated-walkways" },
   { label: "Integrated Access Infrastructure", href: "/solutions#integrated-access" },
   { label: "Automated Passenger Systems", href: "/solutions#automated-systems" },
-  { label: "Custom Connectivity Infrastructure", href: "/solutions#custom-infrastructure" },
+  { label: "Ropeways & Guided Transport", href: "/solutions#ropeways-guided" },
+  { label: "Hybrid & Custom Infrastructure", href: "/solutions#custom-infrastructure" },
   { label: "Compare Solutions", href: "/compare-solutions" },
 ];
 

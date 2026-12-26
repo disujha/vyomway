@@ -27,13 +27,13 @@ const COMPARISON_OPTIONS = [
   },
   {
     code: "C",
-    title: "Automated Passenger Systems",
+    title: "Automated Passenger & Ropeway Systems",
     suitability:
-      "Potentially suitable for specific situations where passenger movement requirements, distance, or barriers justify evaluating a dedicated guided system.",
+      "Potentially suitable where site conditions, distance, elevation, passenger requirements, and operating economics justify evaluating automated cabins, guided transport, or ropeway-based connections.",
     considerations: [
-      "Dedicated elevated guideway and controlled boarding concept",
-      "Higher electromechanical and statutory coordination scope",
-      "Evaluated strictly through site feasibility and specialist providers",
+      "Evaluated objectively alongside specialist system providers",
+      "Higher electromechanical, safety, and statutory coordination scope",
+      "Exploratory — strictly subject to feasibility and approvals",
     ],
     status: "Exploratory — Subject to feasibility & approvals",
     conceptual: true,

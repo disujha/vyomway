@@ -14,6 +14,7 @@ export interface NavChild {
   label: string;
   href: string;
   description: string;
+  group?: string;
 }
 
 export interface NavItem {
@@ -24,24 +25,34 @@ export interface NavItem {
 
 export const SOLUTION_NAV_CHILDREN: NavChild[] = [
   {
+    group: "Connectivity Infrastructure",
     label: "Elevated Walkways & Skywalks",
     href: "/solutions#elevated-walkways",
     description: "Pedestrian bridges and covered elevated links",
   },
   {
+    group: "Connectivity Infrastructure",
     label: "Integrated Access Infrastructure",
     href: "/solutions#integrated-access",
-    description: "Lifts, escalators, travellators and terminals",
+    description: "Lifts, escalators, travellators and access terminals",
   },
   {
+    group: "Passenger Transport Systems",
     label: "Automated Passenger Systems",
     href: "/solutions#automated-systems",
-    description: "Site-dependent guided passenger concepts",
+    description: "Site-dependent automated passenger cabin concepts",
   },
   {
-    label: "Custom Connectivity Infrastructure",
+    group: "Passenger Transport Systems",
+    label: "Ropeways & Specialised Guided Transport",
+    href: "/solutions#ropeways-guided",
+    description: "Guided transport and ropeway-based corridor evaluation",
+  },
+  {
+    group: "Integrated Project Solutions",
+    label: "Hybrid & Custom Connectivity Infrastructure",
     href: "/solutions#custom-infrastructure",
-    description: "Hybrid and bespoke site-specific links",
+    description: "Site-specific hybrid and multi-parcel infrastructure",
   },
 ];
 
