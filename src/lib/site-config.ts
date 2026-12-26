@@ -25,38 +25,46 @@ export const SOLUTION_NAV_CHILDREN: NavChild[] = [
   {
     label: "Elevated Walkways & Skywalks",
     href: "/solutions#elevated-walkways",
-    description: "Covered pedestrian bridges and grade-separated urban corridors",
+    description: "Pedestrian bridges and covered elevated links",
   },
   {
     label: "Integrated Access Infrastructure",
     href: "/solutions#integrated-access",
-    description: "Passenger lifts, escalators, travellators, and access terminals",
+    description: "Lifts, escalators, travellators and terminals",
   },
   {
     label: "Automated Passenger Systems",
     href: "/solutions#automated-systems",
-    description: "Exploratory elevated guideway and passenger cabin concepts",
+    description: "Site-dependent guided passenger concepts",
   },
   {
     label: "Custom Connectivity Infrastructure",
     href: "/solutions#custom-infrastructure",
-    description: "Site-specific hybrid and multi-level connectivity solutions",
+    description: "Hybrid and bespoke site-specific links",
+  },
+];
+
+export const ABOUT_NAV_CHILDREN: NavChild[] = [
+  {
+    label: "About VYOMWAY",
+    href: "/about",
+    description: "Mission, values and project-development focus",
   },
 ];
 
 export const NAV_ITEMS: NavItem[] = [
-  { label: "Home", href: "/" },
   {
     label: "Solutions",
     href: "/solutions",
     children: SOLUTION_NAV_CHILDREN,
   },
-  { label: "Our Approach", href: "/approach" },
   { label: "For Developers", href: "/developers" },
-  { label: "Public Infrastructure", href: "/public-infrastructure" },
-  { label: "Partnerships", href: "/partnerships" },
-  { label: "About Us", href: "/about" },
-  { label: "Contact", href: "/contact" },
+  { label: "Our Approach", href: "/approach" },
+  {
+    label: "About",
+    href: "/about",
+    children: ABOUT_NAV_CHILDREN,
+  },
 ];
 
 export const BRAND_COLORS = {

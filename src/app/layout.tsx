@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Manrope } from "next/font/google";
+import { Inter, Manrope, IBM_Plex_Mono } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { SITE_CONFIG } from "@/lib/site-config";
@@ -7,15 +7,22 @@ import "./globals.css";
 
 const manrope = Manrope({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-manrope",
   display: "swap",
 });
 
 const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
   variable: "--font-inter",
+  display: "swap",
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-ibm-plex-mono",
   display: "swap",
 });
 
@@ -33,7 +40,7 @@ export const metadata: Metadata = {
     template: "%s | VYOMWAY — Urban Infrastructure & Mobility",
   },
   description:
-    "VYOMWAY develops and integrates urban connectivity infrastructure connecting residential townships, commercial developments, metro stations, and transport hubs across Indian cities.",
+    "VYOMWAY helps developers and urban stakeholders plan and integrate elevated pedestrian links, access infrastructure, and mobility connections between developments and public transport networks.",
   applicationName: SITE_CONFIG.brand,
   keywords: [
     "urban infrastructure solutions India",
@@ -76,7 +83,7 @@ export const metadata: Metadata = {
     siteName: `${SITE_CONFIG.brand} — ${SITE_CONFIG.descriptor}`,
     title: "VYOMWAY — Urban Infrastructure & Mobility",
     description:
-      "Connecting Urban Developments to the Cities They Depend On. Problem-first urban connectivity infrastructure and project integration.",
+      "Connect Your Development to the Metro. Problem-first urban connectivity infrastructure and project integration.",
     images: [
       {
         url: SITE_CONFIG.ogImage,
@@ -127,7 +134,10 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${manrope.variable} ${inter.variable}`}>
+    <html
+      lang="en"
+      className={`${manrope.variable} ${inter.variable} ${ibmPlexMono.variable}`}
+    >
       <body className="min-h-screen flex flex-col bg-white text-graphite font-sans antialiased">
         <script
           type="application/ld+json"

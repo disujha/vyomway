@@ -6,7 +6,7 @@ import {
   CheckCircle2,
   ChevronDown,
   Loader2,
-  Send,
+  ArrowRight,
 } from "lucide-react";
 import type {
   OrganisationTypeValue,
@@ -20,12 +20,17 @@ const AUDIENCE_OPTIONS: {
 }[] = [
   {
     value: "real_estate_developer",
-    label: "Real-Estate / Township Developer",
+    label: "Real Estate & Township Developer",
+    defaultRequirement: "metro_connectivity",
+  },
+  {
+    value: "township_commercial",
+    label: "Commercial / Mixed-Use Development",
     defaultRequirement: "metro_connectivity",
   },
   {
     value: "government_public_authority",
-    label: "Public Authority / Metro Agency",
+    label: "Public Authority / Transport Agency",
     defaultRequirement: "metro_connectivity",
   },
   {
@@ -95,9 +100,6 @@ export function HomeEnquiryForm() {
     if (form.organisation.trim().length < 2) {
       errors.organisation = "Please enter your organisation.";
     }
-    if (form.projectLocation.trim().length < 2) {
-      errors.projectLocation = "Please enter the site location or corridor.";
-    }
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(form.workEmail.trim())) {
       errors.workEmail = "Please enter a valid work email.";
     }
@@ -109,7 +111,7 @@ export function HomeEnquiryForm() {
     }
     if (form.description.trim().length < 10) {
       errors.description =
-        "Please briefly describe your connectivity challenge (at least 10 characters).";
+        "Please describe the connectivity challenge (at least 10 characters).";
     }
 
     if (Object.keys(errors).length > 0) {
@@ -124,6 +126,7 @@ export function HomeEnquiryForm() {
     const selectedAudience =
       AUDIENCE_OPTIONS.find((a) => a.value === form.organisationType) ||
       AUDIENCE_OPTIONS[0];
+    const locationValue = form.projectLocation.trim() || "Not specified";
 
     try {
       const response = await fetch("/api/enquiries", {
@@ -136,8 +139,8 @@ export function HomeEnquiryForm() {
           workEmail: form.workEmail.trim(),
           contactNumber: form.contactNumber.trim(),
           organisationType: form.organisationType,
-          projectLocation: form.projectLocation.trim(),
-          projectName: form.projectLocation.trim(),
+          projectLocation: locationValue,
+          projectName: locationValue,
           requirementNature: selectedAudience.defaultRequirement,
           approxDistance: "",
           projectStage: "concept_early_planning",
@@ -152,7 +155,7 @@ export function HomeEnquiryForm() {
         if (result.fieldErrors) setFieldErrors(result.fieldErrors);
         setSubmitError(
           result.error ||
-            "Your enquiry could not be recorded at this moment. Please try again shortly."
+            "Your enquiry could not be recorded right now. Please try again shortly."
         );
         return;
       }
@@ -173,33 +176,35 @@ export function HomeEnquiryForm() {
       <div
         role="status"
         aria-live="polite"
-        className="bg-white border border-border-grey border-t-4 border-t-infra-blue p-8 sm:p-10"
+        className="border-t-2 border-t-infra-blue border border-border-grey bg-white p-8"
       >
         <div className="flex items-start gap-4">
           <CheckCircle2
-            className="h-7 w-7 text-infra-blue shrink-0 mt-0.5"
+            className="h-6 w-6 text-infra-blue shrink-0 mt-1"
             aria-hidden="true"
           />
           <div className="space-y-4">
-            <h3 className="font-heading text-[24px] font-bold text-navy">
-              Discussion Request Recorded
+            <h3 className="font-heading text-[22px] font-bold text-navy">
+              Enquiry Recorded
             </h3>
             <p className="text-[16px] leading-[1.7] text-graphite">
-              Thank you. Your site details have been recorded in our project
-              register for initial corridor review.
+              Thank you. Your connectivity brief has been recorded for initial
+              review.
             </p>
-            <div className="bg-light-grey border border-border-grey px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[15px]">
-              <span className="text-graphite">Reference Number</span>
-              <span className="font-mono font-bold text-navy tracking-wider">
+            <div className="border-y border-border-grey py-3.5 flex items-center justify-between gap-4 text-[14px]">
+              <span className="font-mono uppercase tracking-[0.1em] text-graphite">
+                Reference
+              </span>
+              <span className="font-mono font-semibold text-navy">
                 {referenceId}
               </span>
             </div>
             <button
               type="button"
               onClick={() => setReferenceId(null)}
-              className="inline-flex items-center border border-navy bg-white px-6 py-3 text-[15px] font-semibold text-navy hover:bg-navy hover:text-white transition-colors"
+              className="text-[14.5px] font-semibold text-navy underline decoration-infra-blue underline-offset-4 hover:text-infra-blue cursor-pointer"
             >
-              Submit Another Request
+              Submit another enquiry
             </button>
           </div>
         </div>
@@ -208,18 +213,14 @@ export function HomeEnquiryForm() {
   }
 
   const inputClass =
-    "mt-2 block w-full bg-white border border-border-grey px-4 py-3 text-[16px] text-navy placeholder:text-graphite/55 transition-colors focus:border-infra-blue focus:outline-none";
+    "mt-1.5 block w-full bg-white border-b border-border-grey px-0 py-2.5 text-[16px] text-navy placeholder:text-graphite/50 transition-colors focus:border-navy focus:outline-none";
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      noValidate
-      className="bg-white border border-border-grey p-6 sm:p-9 space-y-5"
-    >
+    <form onSubmit={handleSubmit} noValidate className="space-y-7">
       {submitError && (
         <div
           role="alert"
-          className="flex items-start gap-3 border border-[#C62828]/35 bg-[#FDF2F2] px-4 py-3.5 text-[15px] text-[#8E1C1C]"
+          className="flex items-start gap-3 border-l-2 border-[#C62828] bg-[#FDF2F2] px-4 py-3 text-[15px] text-[#8E1C1C]"
         >
           <AlertCircle className="h-5 w-5 shrink-0 mt-0.5" aria-hidden="true" />
           <span>{submitError}</span>
@@ -240,11 +241,11 @@ export function HomeEnquiryForm() {
         />
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-7">
         <div>
           <label
             htmlFor="home-name"
-            className="block text-[15px] font-semibold text-navy"
+            className="block font-mono text-[11px] uppercase tracking-[0.12em] text-graphite"
           >
             Name *
           </label>
@@ -262,7 +263,7 @@ export function HomeEnquiryForm() {
             }`}
           />
           {fieldErrors.fullName && (
-            <p className="mt-1.5 text-[14px] text-[#B3261E]">
+            <p className="mt-1.5 text-[13.5px] text-[#B3261E]">
               {fieldErrors.fullName}
             </p>
           )}
@@ -271,7 +272,7 @@ export function HomeEnquiryForm() {
         <div>
           <label
             htmlFor="home-organisation"
-            className="block text-[15px] font-semibold text-navy"
+            className="block font-mono text-[11px] uppercase tracking-[0.12em] text-graphite"
           >
             Organisation *
           </label>
@@ -289,78 +290,18 @@ export function HomeEnquiryForm() {
             }`}
           />
           {fieldErrors.organisation && (
-            <p className="mt-1.5 text-[14px] text-[#B3261E]">
+            <p className="mt-1.5 text-[13.5px] text-[#B3261E]">
               {fieldErrors.organisation}
             </p>
           )}
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-        <div>
-          <label
-            htmlFor="home-audience"
-            className="block text-[15px] font-semibold text-navy"
-          >
-            Audience Type *
-          </label>
-          <div className="relative mt-2">
-            <select
-              id="home-audience"
-              value={form.organisationType}
-              onChange={(e) =>
-                updateField(
-                  "organisationType",
-                  e.target.value as OrganisationTypeValue
-                )
-              }
-              className="block w-full appearance-none bg-white border border-border-grey px-4 py-3 pr-10 text-[16px] text-navy transition-colors focus:border-infra-blue focus:outline-none"
-            >
-              {AUDIENCE_OPTIONS.map((opt) => (
-                <option key={opt.value} value={opt.value}>
-                  {opt.label}
-                </option>
-              ))}
-            </select>
-            <ChevronDown
-              className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-navy"
-              aria-hidden="true"
-            />
-          </div>
-        </div>
-
-        <div>
-          <label
-            htmlFor="home-location"
-            className="block text-[15px] font-semibold text-navy"
-          >
-            Site Location *
-          </label>
-          <input
-            id="home-location"
-            type="text"
-            required
-            placeholder="City, corridor, or nearest metro station"
-            value={form.projectLocation}
-            onChange={(e) => updateField("projectLocation", e.target.value)}
-            aria-invalid={Boolean(fieldErrors.projectLocation)}
-            className={`${inputClass} ${
-              fieldErrors.projectLocation ? "border-[#C62828]" : ""
-            }`}
-          />
-          {fieldErrors.projectLocation && (
-            <p className="mt-1.5 text-[14px] text-[#B3261E]">
-              {fieldErrors.projectLocation}
-            </p>
-          )}
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-7">
         <div>
           <label
             htmlFor="home-email"
-            className="block text-[15px] font-semibold text-navy"
+            className="block font-mono text-[11px] uppercase tracking-[0.12em] text-graphite"
           >
             Work Email *
           </label>
@@ -378,7 +319,7 @@ export function HomeEnquiryForm() {
             }`}
           />
           {fieldErrors.workEmail && (
-            <p className="mt-1.5 text-[14px] text-[#B3261E]">
+            <p className="mt-1.5 text-[13.5px] text-[#B3261E]">
               {fieldErrors.workEmail}
             </p>
           )}
@@ -387,7 +328,7 @@ export function HomeEnquiryForm() {
         <div>
           <label
             htmlFor="home-phone"
-            className="block text-[15px] font-semibold text-navy"
+            className="block font-mono text-[11px] uppercase tracking-[0.12em] text-graphite"
           >
             Phone *
           </label>
@@ -405,25 +346,77 @@ export function HomeEnquiryForm() {
             }`}
           />
           {fieldErrors.contactNumber && (
-            <p className="mt-1.5 text-[14px] text-[#B3261E]">
+            <p className="mt-1.5 text-[13.5px] text-[#B3261E]">
               {fieldErrors.contactNumber}
             </p>
           )}
         </div>
       </div>
 
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-7">
+        <div>
+          <label
+            htmlFor="home-audience"
+            className="block font-mono text-[11px] uppercase tracking-[0.12em] text-graphite"
+          >
+            Organisation Type *
+          </label>
+          <div className="relative mt-1.5">
+            <select
+              id="home-audience"
+              value={form.organisationType}
+              onChange={(e) =>
+                updateField(
+                  "organisationType",
+                  e.target.value as OrganisationTypeValue
+                )
+              }
+              className="block w-full appearance-none bg-white border-b border-border-grey px-0 py-2.5 pr-8 text-[16px] text-navy transition-colors focus:border-navy focus:outline-none"
+            >
+              {AUDIENCE_OPTIONS.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+            <ChevronDown
+              className="pointer-events-none absolute right-1 top-1/2 h-4 w-4 -translate-y-1/2 text-navy"
+              aria-hidden="true"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label
+            htmlFor="home-location"
+            className="block font-mono text-[11px] uppercase tracking-[0.12em] text-graphite"
+          >
+            Project Location{" "}
+            <span className="normal-case text-graphite/60">(Optional)</span>
+          </label>
+          <input
+            id="home-location"
+            type="text"
+            placeholder="City, corridor, or nearest station"
+            value={form.projectLocation}
+            onChange={(e) => updateField("projectLocation", e.target.value)}
+            className={inputClass}
+          />
+        </div>
+      </div>
+
       <div>
         <label
           htmlFor="home-challenge"
-          className="block text-[15px] font-semibold text-navy"
+          className="block font-mono text-[11px] uppercase tracking-[0.12em] text-graphite"
         >
-          Connectivity Challenge *
+          Description of the Connectivity Challenge *
         </label>
         <textarea
           id="home-challenge"
-          rows={4}
+          rows={3}
           required
-          placeholder="Briefly describe the station distance, road or rail barrier, or partnership scope."
+          placeholder="Outline the development context, nearby metro station, road or physical barriers, or partnership scope."
           value={form.description}
           onChange={(e) => updateField("description", e.target.value)}
           aria-invalid={Boolean(fieldErrors.description)}
@@ -432,17 +425,17 @@ export function HomeEnquiryForm() {
           }`}
         />
         {fieldErrors.description && (
-          <p className="mt-1.5 text-[14px] text-[#B3261E]">
+          <p className="mt-1.5 text-[13.5px] text-[#B3261E]">
             {fieldErrors.description}
           </p>
         )}
       </div>
 
-      <div className="pt-2">
+      <div className="pt-2 flex flex-col sm:flex-row sm:items-center gap-4">
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-energy-orange px-8 py-4 text-[16px] font-semibold text-white transition-colors duration-200 hover:bg-[#D96E12] disabled:opacity-65 disabled:cursor-not-allowed cursor-pointer"
+          className="inline-flex items-center justify-center gap-2.5 bg-energy-orange px-7 py-3.5 text-[15.5px] font-semibold text-white transition-colors duration-200 hover:bg-[#DC6F12] disabled:opacity-65 disabled:cursor-not-allowed cursor-pointer"
         >
           {isSubmitting ? (
             <>
@@ -451,8 +444,8 @@ export function HomeEnquiryForm() {
             </>
           ) : (
             <>
-              Request a Connectivity Discussion
-              <Send className="h-4 w-4" aria-hidden="true" />
+              Discuss Your Development
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </>
           )}
         </button>

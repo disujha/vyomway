@@ -1,553 +1,560 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  Building2,
-  Landmark,
-  Handshake,
-  Check,
-  Compass,
-  Layers,
-  Clock3,
-  FileText,
-} from "lucide-react";
-import { SectionHeading } from "@/components/SectionHeading";
+import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { InteractiveCorridorDiagram } from "@/components/InteractiveCorridorDiagram";
 import { HomeFaq } from "@/components/HomeFaq";
 import { HomeEnquiryForm } from "@/components/HomeEnquiryForm";
 
-const AUDIENCE_PATHS = [
+const AUDIENCE_PATHWAYS = [
   {
-    icon: Building2,
-    title: "Real-Estate & Township Developers",
-    benefit:
-      "Turn nearby metro proximity into safe, sheltered daily access for residents and commercial tenants.",
-    cta: "For Developers",
+    label: "Real Estate & Township Developers",
+    summary: "Explore connectivity opportunities around your development.",
     href: "/developers",
+    linkText: "For Developers",
   },
   {
-    icon: Landmark,
-    title: "Public Authorities & Transit Agencies",
-    benefit:
-      "Explore last-mile pedestrian links, multimodal access, and structured private-sector station interfaces.",
-    cta: "Public Infrastructure",
+    label: "Public Authorities & Transport Agencies",
+    summary: "Discuss pedestrian access and integrated urban infrastructure.",
     href: "/public-infrastructure",
+    linkText: "Public Infrastructure",
   },
   {
-    icon: Handshake,
-    title: "Engineering & EPC Partners",
-    benefit:
-      "Collaborate across structural, bridge, architecture, MEP, safety, and civil execution packages.",
-    cta: "Explore Partnerships",
+    label: "Engineering & EPC Partners",
+    summary:
+      "Explore specialist engineering and implementation collaboration.",
     href: "/partnerships",
+    linkText: "Partnerships",
   },
 ];
 
-const COMPACT_SOLUTIONS = [
-  {
-    title: "Elevated Walkways & Skywalks",
-    image: "/images/elevated-walkway.webp",
-    alt: "Illustrative elevated covered steel-and-glass pedestrian walkway over an Indian urban avenue",
-    points: [
-      "Weather-protected pedestrian bridges across arterial roads",
-      "Direct concourse-to-development elevated alignment",
-      "Accessible entry cores with lifts and escalators",
-    ],
-    href: "/solutions#elevated-walkways",
-    tag: "Illustrative",
-  },
-  {
-    title: "Integrated Access Infrastructure",
-    image: "/images/integrated-access-terminal.webp",
-    alt: "Illustrative modern passenger access terminal with glass lifts, escalators, and covered walkway",
-    points: [
-      "Passenger lifts, heavy-duty escalators, and travellators",
-      "Sheltered transfer terminals across elevation changes",
-      "Coordinated circulation, lighting, and upkeep access",
-    ],
-    href: "/solutions#integrated-access",
-    tag: "Illustrative",
-  },
-  {
-    title: "Automated Passenger Systems",
-    image: "/images/automated-passenger-system.webp",
-    alt: "Illustrative exploratory elevated guided passenger cabin linking a metro station and township",
-    points: [
-      "Dedicated elevated guideway concepts for longer spans",
-      "Evaluated only where walking infrastructure falls short",
-      "Exploratory — subject to feasibility and approvals",
-    ],
-    href: "/solutions#automated-systems",
-    tag: "Exploratory · Illustrative",
-  },
-  {
-    title: "Custom Connectivity Infrastructure",
-    image: "/images/urban-infrastructure-future.webp",
-    alt: "Illustrative integrated Indian urban district with multi-level walkways and transit hub",
-    points: [
-      "Hybrid pedestrian and assisted-access combinations",
-      "Bespoke spans navigating flyovers, rail lines, or drains",
-      "Phased integration around multi-parcel masterplans",
-    ],
-    href: "/solutions#custom-infrastructure",
-    tag: "Illustrative",
-  },
-];
-
-const FOUR_STEP_PROCESS = [
+const EDITORIAL_SOLUTIONS = [
   {
     num: "01",
-    title: "Understand",
-    body: "Define the connectivity gap, commuter profile, development phasing, and stakeholder objectives.",
+    title: "Elevated Walkways & Skywalks",
+    body: "Elevated pedestrian links, covered walkways, pedestrian bridges and skywalks connecting transport stations and urban destinations across congested surface corridors.",
+    image: "/images/elevated-walkway.webp",
+    alt: "Architectural view of a covered steel-and-glass elevated pedestrian walkway spanning an Indian urban avenue",
+    caption: "Illustrative — Elevated covered pedestrian span",
+    href: "/solutions#elevated-walkways",
   },
   {
     num: "02",
-    title: "Assess",
-    body: "Review corridor distance, physical barriers, right-of-way, elevation, and feasible infrastructure options.",
+    title: "Integrated Access Infrastructure",
+    body: "Lifts, escalators, travellators, covered connections and integrated passenger circulation designed to remove friction between street, concourse and podium levels.",
+    image: "/images/integrated-access-terminal.webp",
+    alt: "Interior architectural view of a passenger access terminal with glass lifts, escalators, and covered pedestrian corridor",
+    caption: "Illustrative — Multi-level passenger access terminal",
+    href: "/solutions#integrated-access",
   },
   {
     num: "03",
-    title: "Design & Approve",
-    body: "Structure multidisciplinary engineering briefs, authority interfaces, and statutory approval pathways.",
+    title: "Automated Passenger Systems",
+    body: "Site-specific advanced passenger transport concepts explored where distance, alignment or grade constraints suggest a dedicated guided system may be appropriate. Technology selection and feasibility remain strictly site-dependent and subject to engineering and regulatory review.",
+    image: "/images/automated-passenger-system.webp",
+    alt: "Engineering visualisation of a compact elevated guided passenger cabin along a concrete and steel guideway",
+    caption: "Illustrative · Exploratory — Subject to feasibility & approvals",
+    href: "/solutions#automated-systems",
+  },
+  {
+    num: "04",
+    title: "Custom Connectivity Infrastructure",
+    body: "Hybrid and specialised infrastructure solutions developed around site geography, phased township masterplans, access requirements and complex engineering constraints.",
+    image: "/images/township-connectivity.webp",
+    alt: "Aerial site view of a contemporary Indian township integrated with an adjacent elevated metro corridor",
+    caption: "Illustrative — Masterplan-integrated corridor connection",
+    href: "/solutions#custom-infrastructure",
+  },
+];
+
+const FRAMEWORK_STEPS = [
+  {
+    num: "01",
+    title: "Understand the Site",
+    body: "Understand the development, transport proximity, physical barriers, access points and project objectives.",
+  },
+  {
+    num: "02",
+    title: "Assess the Options",
+    body: "Examine possible alignments, infrastructure alternatives, site constraints and preliminary feasibility.",
+  },
+  {
+    num: "03",
+    title: "Develop the Solution",
+    body: "Coordinate the appropriate structural, civil, architectural, transport and systems engineering inputs.",
   },
   {
     num: "04",
     title: "Coordinate Delivery",
-    body: "Align qualified specialist consultants, manufacturers, and EPC contractors through execution and handover.",
+    body: "Bring together relevant stakeholders, specialist contractors and implementation arrangements.",
   },
 ];
 
-const WHY_VYOMWAY_THREE = [
-  {
-    icon: Compass,
-    title: "Problem-First, Not Product-Led",
-    body: "We evaluate your site and passenger movement objectively—recommending walkways, access cores, hybrid links, or exploratory systems strictly on technical and commercial fit.",
-  },
-  {
-    icon: Layers,
-    title: "Single-Point Multidisciplinary Integration",
-    body: "Urban connections cross structural, architectural, vertical transport, land, and authority boundaries. We align these moving parts into one structured development plan.",
-  },
-  {
-    icon: Clock3,
-    title: "Designed for Operations & Lifecycle Reliability",
-    body: "Every concept weighs universal accessibility, monsoon and heat resilience, maintainability, and clear post-handover upkeep alongside initial capital cost.",
-  },
-];
-
-const FIRST_DISCUSSION_DELIVERABLES = [
+const CORE_PRINCIPLES = [
   {
     num: "01",
-    title: "Initial Corridor & Barrier Review",
-    body: "A practical walk-through of the distance, road or rail barriers, and metro station entry geometry around your site.",
+    title: "Problem First, Not Product Led",
+    body: "We begin by understanding the site and its connectivity requirements instead of pushing a predefined infrastructure solution.",
   },
   {
     num: "02",
-    title: "Shortlisted Infrastructure Options",
-    body: "An honest view of which connectivity pathway—elevated walkway, integrated access core, hybrid link, or exploratory concept—merits deeper study.",
+    title: "Multidisciplinary Engineering",
+    body: "We consider the relationship between transport, structural, architectural, civil and systems engineering requirements.",
   },
   {
     num: "03",
-    title: "Key Land, Authority & Risk Map",
-    body: "Early visibility into right-of-way interfaces, statutory dependencies, and engineering inputs needed before committing design budgets.",
+    title: "Designed for Implementation",
+    body: "We consider practical project constraints, stakeholders, specialist capabilities and long-term operating requirements.",
+  },
+];
+
+const FIRST_DISCUSSION_OUTPUTS = [
+  {
+    num: "01",
+    title: "Connectivity Opportunity Brief",
+    body: "A summary of the project, access problem and intended outcome.",
+  },
+  {
+    num: "02",
+    title: "Preliminary Route Assessment",
+    body: "Possible connections and major physical constraints.",
+  },
+  {
+    num: "03",
+    title: "Infrastructure Alternatives",
+    body: "Walkway, integrated access, automated system or hybrid options.",
   },
   {
     num: "04",
-    title: "Clear Feasibility Next-Step Scope",
-    body: "A concrete outline of what a formal site survey, alignment study, and indicative cost evaluation would cover.",
+    title: "Implementation Considerations",
+    body: "Initial engineering, stakeholder and approval dependencies.",
+  },
+  {
+    num: "05",
+    title: "Next-Stage Recommendation",
+    body: "Further studies and specialist inputs that may be required.",
   },
 ];
 
 export default function HomePage() {
   return (
     <>
-      {/* 1. HERO */}
+      {/* 1. ARCHITECTURAL HERO */}
       <section className="relative bg-navy text-white overflow-hidden">
-        <div className="relative min-h-[560px] sm:min-h-[620px] lg:min-h-[680px] flex items-center">
+        <div className="relative min-h-[580px] sm:min-h-[640px] lg:min-h-[700px] flex items-center">
           <Image
             src="/images/hero-urban-connectivity.webp"
-            alt="Illustrative architectural visualisation of a modern Indian metro station connected to a residential township by an elevated covered skywalk"
+            alt="Modern Indian metro station connected to a contemporary residential development through an elevated covered pedestrian link"
             fill
             priority
             sizes="100vw"
             className="object-cover object-center"
           />
-          {/* Stronger dark contrast scrim for crisp readability across mobile & desktop */}
           <div
-            className="absolute inset-0 bg-gradient-to-r from-[#04162E]/96 via-[#062246]/90 to-[#082B55]/55"
-            aria-hidden="true"
-          />
-          <div
-            className="absolute inset-0 bg-gradient-to-t from-[#04162E]/80 via-transparent to-[#04162E]/35"
+            className="absolute inset-0 bg-gradient-to-r from-[#051B38]/92 via-[#082B55]/82 to-[#082B55]/35"
             aria-hidden="true"
           />
 
-          <div className="relative mx-auto w-full max-w-[1380px] px-5 sm:px-8 lg:px-10 py-16 sm:py-24 lg:py-28">
-            <div className="max-w-2xl lg:max-w-3xl">
-              <p className="text-[13px] font-bold uppercase tracking-[0.16em] text-[#8AD0F5]">
-                Urban Infrastructure &middot; Mobility &middot; Project Integration
-              </p>
-
-              <h1 className="mt-4 font-heading text-[36px] sm:text-[50px] lg:text-[60px] font-bold leading-[1.06] tracking-[-0.025em] text-white">
-                Connect Your Development to the Metro.
+          <div className="relative mx-auto w-full max-w-[1220px] px-5 sm:px-8 py-20 sm:py-24 lg:py-28">
+            <div className="max-w-[680px]">
+              <h1 className="font-heading text-[40px] sm:text-[52px] lg:text-[62px] font-bold leading-[1.06] tracking-[-0.03em] text-white">
+                Connect Your Development
+                <br className="hidden sm:inline" /> to the Metro.
               </h1>
 
-              <p className="mt-5 text-[17px] sm:text-[19px] leading-[1.65] text-white/95 max-w-2xl">
-                VYOMWAY plans and integrates covered skywalks, vertical access
-                infrastructure, and guided passenger systems linking urban
-                developments with metro stations and transport hubs.
-              </p>
+              <div className="mt-7 space-y-4 text-[16.5px] sm:text-[17.5px] leading-[1.68] text-white/90 max-w-[600px]">
+                <p>
+                  We help developers explore and develop infrastructure
+                  connections between residential and commercial destinations
+                  and the urban transport networks around them.
+                </p>
+                <p className="text-white/80">
+                  From elevated pedestrian links to integrated access systems,
+                  we bring together the planning, engineering and specialist
+                  capabilities needed to move a connectivity opportunity
+                  forward.
+                </p>
+              </div>
 
-              <div className="mt-8 flex flex-col sm:flex-row gap-4">
+              <div className="mt-10 flex flex-col sm:flex-row sm:items-center gap-4">
                 <a
                   href="#project-enquiry"
-                  className="inline-flex items-center justify-center gap-2.5 bg-energy-orange px-7 py-4 text-[16px] font-semibold text-white transition-colors duration-200 hover:bg-[#D96E12]"
+                  className="inline-flex items-center justify-center gap-2.5 bg-energy-orange px-7 py-4 text-[15.5px] font-semibold text-white transition-colors duration-200 hover:bg-[#DC6F12]"
                 >
-                  Request a Connectivity Discussion
+                  Discuss Your Development
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <Link
                   href="/solutions"
-                  className="inline-flex items-center justify-center gap-2 border-2 border-white/85 bg-navy/55 px-7 py-4 text-[16px] font-semibold text-white backdrop-blur-xs transition-colors duration-200 hover:bg-white hover:text-navy"
+                  className="inline-flex items-center justify-center border border-white/70 px-7 py-4 text-[15.5px] font-medium text-white transition-colors duration-200 hover:bg-white hover:text-navy"
                 >
-                  View Solutions
+                  Explore Solutions
                 </Link>
               </div>
             </div>
           </div>
-
-          <span className="absolute bottom-3 right-4 sm:right-8 bg-navy/80 px-2.5 py-1 text-[11px] font-medium tracking-[0.06em] uppercase text-white/80">
-            Illustrative
-          </span>
         </div>
       </section>
 
-      {/* 2. THREE AUDIENCE CARDS DIRECTLY BELOW HERO */}
+      {/* 2. SIMPLIFIED THREE-COLUMN AUDIENCE STRIP (NO CARDS, THIN VERTICAL SEPARATORS) */}
       <section
-        aria-label="Choose your path"
-        className="bg-light-grey border-b border-border-grey py-10 sm:py-12"
+        aria-label="Audience pathways"
+        className="bg-white border-b border-border-grey"
       >
-        <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {AUDIENCE_PATHS.map((card) => {
-              const Icon = card.icon;
-              return (
-                <div
-                  key={card.title}
-                  className="bg-white border border-border-grey border-t-3 border-t-navy p-6 sm:p-7 flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="flex items-center gap-3">
-                      <Icon
-                        className="h-5 w-5 text-infra-blue shrink-0"
-                        aria-hidden="true"
-                      />
-                      <h2 className="font-heading text-[18px] sm:text-[19px] font-bold text-navy leading-snug">
-                        {card.title}
-                      </h2>
-                    </div>
-                    <p className="mt-3 text-[16px] leading-[1.65] text-graphite">
-                      {card.benefit}
-                    </p>
-                  </div>
-                  <div className="mt-6">
-                    <Link
-                      href={card.href}
-                      className="inline-flex items-center gap-2 border border-navy bg-white px-5 py-2.5 text-[15px] font-semibold text-navy transition-colors hover:bg-navy hover:text-white"
-                    >
-                      {card.cta}
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </Link>
-                  </div>
+        <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-border-grey">
+            {AUDIENCE_PATHWAYS.map((item) => (
+              <div
+                key={item.label}
+                className="py-8 md:py-9 md:px-8 first:md:pl-0 last:md:pr-0 flex flex-col justify-between gap-4"
+              >
+                <div>
+                  <h2 className="font-mono text-[11px] font-medium uppercase tracking-[0.13em] text-navy">
+                    {item.label}
+                  </h2>
+                  <p className="mt-2.5 text-[16px] leading-[1.6] text-graphite">
+                    {item.summary}
+                  </p>
                 </div>
+                <Link
+                  href={item.href}
+                  className="inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-infra-blue hover:text-navy transition-colors w-fit"
+                >
+                  <span>{item.linkText}</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. CONNECTIVITY PROBLEM — EDITORIAL PHOTOGRAPHIC DIPTYCH */}
+      <section className="bg-white py-20 lg:py-28">
+        <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
+          <Reveal>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
+              <div className="lg:col-span-7">
+                <h2 className="font-heading text-[32px] sm:text-[38px] lg:text-[42px] font-bold leading-[1.12] text-navy">
+                  A Metro Station Is Only as Accessible
+                  <br className="hidden lg:inline" /> as Its Last Connection.
+                </h2>
+              </div>
+              <div className="lg:col-span-5">
+                <p className="text-[16.5px] leading-[1.7] text-graphite">
+                  Connectivity is not simply about distance. It is about how
+                  people move between places.
+                </p>
+              </div>
+            </div>
+          </Reveal>
+
+          <Reveal delayMs={70}>
+            <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+              <figure>
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-light-grey">
+                  <Image
+                    src="/images/connectivity-challenge.webp"
+                    alt="Indian metro viaduct separated from an adjoining residential township by a congested arterial road"
+                    fill
+                    loading="lazy"
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover"
+                  />
+                </div>
+                <figcaption className="mt-5 pt-4 border-t border-border-grey">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <h3 className="font-heading text-[22px] font-semibold text-navy">
+                      Disconnected Access
+                    </h3>
+                    <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-graphite/65">
+                      Illustrative
+                    </span>
+                  </div>
+                  <p className="mt-2.5 text-[16px] leading-[1.68] text-graphite">
+                    A nearby metro station often remains inconvenient to reach
+                    because of multi-lane road crossings, physical barriers,
+                    weather exposure, or fragmented pedestrian routes.
+                  </p>
+                </figcaption>
+              </figure>
+
+              <figure>
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-light-grey">
+                  <Image
+                    src="/images/people-connected-city.webp"
+                    alt="Everyday Indian commuters, families, and senior citizens walking through a bright, covered elevated pedestrian walkway"
+                    fill
+                    loading="lazy"
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover"
+                  />
+                </div>
+                <figcaption className="mt-5 pt-4 border-t border-navy/30">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <h3 className="font-heading text-[22px] font-semibold text-navy">
+                      Integrated Connection
+                    </h3>
+                    <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-graphite/65">
+                      Illustrative
+                    </span>
+                  </div>
+                  <p className="mt-2.5 text-[16px] leading-[1.68] text-graphite">
+                    Planned elevated infrastructure creates a calmer, direct,
+                    and weather-protected pedestrian journey linking rapid
+                    transit to the surrounding urban community.
+                  </p>
+                </figcaption>
+              </figure>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 4. SOLUTIONS — EDITORIAL ALTERNATING ASYMMETRIC LAYOUT (ZERO CARDS) */}
+      <section className="bg-light-grey border-y border-border-grey py-20 lg:py-28">
+        <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
+          <Reveal>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end pb-14 border-b border-border-grey">
+              <div className="lg:col-span-6">
+                <h2 className="font-heading text-[32px] sm:text-[38px] lg:text-[42px] font-bold leading-[1.12] text-navy">
+                  Infrastructure Matched
+                  <br className="hidden sm:inline" /> to Each Site.
+                </h2>
+              </div>
+              <div className="lg:col-span-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <p className="text-[16.5px] leading-[1.7] text-graphite max-w-md">
+                  Different locations call for different approaches. We evaluate
+                  the connectivity requirement before identifying the
+                  appropriate infrastructure solution.
+                </p>
+                <Link
+                  href="/compare-solutions"
+                  className="inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-infra-blue hover:text-navy transition-colors whitespace-nowrap shrink-0"
+                >
+                  Compare Solutions
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          </Reveal>
+
+          <div className="divide-y divide-border-grey">
+            {EDITORIAL_SOLUTIONS.map((sol, idx) => {
+              const imageLeft = idx % 2 === 0;
+              return (
+                <Reveal key={sol.num}>
+                  <article className="py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+                    <div
+                      className={`lg:col-span-7 ${
+                        imageLeft ? "lg:order-1" : "lg:order-2"
+                      }`}
+                    >
+                      <figure>
+                        <div className="relative aspect-[16/10] w-full overflow-hidden bg-white">
+                          <Image
+                            src={sol.image}
+                            alt={sol.alt}
+                            fill
+                            loading="lazy"
+                            sizes="(max-width: 1024px) 100vw, 58vw"
+                            className="object-cover"
+                          />
+                        </div>
+                        <figcaption className="mt-2.5 font-mono text-[11px] uppercase tracking-[0.08em] text-graphite/70">
+                          {sol.caption}
+                        </figcaption>
+                      </figure>
+                    </div>
+
+                    <div
+                      className={`lg:col-span-5 ${
+                        imageLeft ? "lg:order-2" : "lg:order-1"
+                      }`}
+                    >
+                      <span className="font-mono text-[12px] font-medium text-infra-blue">
+                        {sol.num}
+                      </span>
+                      <h3 className="mt-3 font-heading text-[24px] sm:text-[28px] font-bold leading-[1.2] text-navy">
+                        {sol.title}
+                      </h3>
+                      <p className="mt-4 text-[16.5px] leading-[1.72] text-graphite">
+                        {sol.body}
+                      </p>
+                      <div className="mt-6">
+                        <Link
+                          href={sol.href}
+                          className="inline-flex items-center gap-2 text-[15px] font-semibold text-navy hover:text-infra-blue transition-colors"
+                        >
+                          Explore Solution
+                          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                        </Link>
+                      </div>
+                    </div>
+                  </article>
+                </Reveal>
               );
             })}
           </div>
         </div>
       </section>
 
-      {/* 3. PROBLEM: SIDE-BY-SIDE BEFORE / AFTER (DIFFERENT VIEWPOINTS) */}
-      <section className="bg-white py-16 sm:py-20 lg:py-24">
-        <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10">
+      {/* 5. ARCHITECTURAL PASSENGER JOURNEY ILLUSTRATION */}
+      <section className="bg-white py-20 lg:py-28">
+        <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
           <Reveal>
-            <SectionHeading
-              eyebrow="The Connectivity Gap"
-              title="A Metro Station Is Only as Accessible as Its Last Connection."
-              description="Proximity does not equal access. Busy arterial roads, rail lines, drains, and broken footpaths often separate developments from nearby transit."
-            />
-          </Reveal>
-
-          <Reveal delayMs={70}>
-            <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-8">
-              <figure className="border border-border-grey bg-light-grey flex flex-col">
-                <div className="relative aspect-[16/10] w-full overflow-hidden">
-                  <Image
-                    src="/images/connectivity-challenge.webp"
-                    alt="Illustrative scene of an Indian metro station separated from a residential township by a congested multi-lane road"
-                    fill
-                    loading="lazy"
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover"
-                  />
-                  <span className="absolute top-3 left-3 bg-graphite/95 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-white">
-                    Before &middot; Disconnected
-                  </span>
-                  <span className="absolute bottom-3 right-3 bg-navy/80 px-2.5 py-0.5 text-[11px] uppercase tracking-[0.06em] text-white/90">
-                    Illustrative
-                  </span>
-                </div>
-                <figcaption className="p-6">
-                  <h3 className="font-heading text-[20px] font-bold text-navy">
-                    Fragmented Street Access
-                  </h3>
-                  <p className="mt-2 text-[16px] leading-[1.68] text-graphite">
-                    Nearby rapid transit remains inconvenient when commuters
-                    must cross multi-lane traffic, exposed roadsides, and
-                    indirect boundaries on foot.
-                  </p>
-                </figcaption>
-              </figure>
-
-              <figure className="border border-navy/25 bg-white flex flex-col">
-                <div className="relative aspect-[16/10] w-full overflow-hidden">
-                  <Image
-                    src="/images/elevated-walkway.webp"
-                    alt="Illustrative covered elevated steel-and-glass pedestrian walkway linking a metro corridor across an urban boulevard"
-                    fill
-                    loading="lazy"
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover"
-                  />
-                  <span className="absolute top-3 left-3 bg-navy px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-white">
-                    After &middot; Connected
-                  </span>
-                  <span className="absolute bottom-3 right-3 bg-navy/80 px-2.5 py-0.5 text-[11px] uppercase tracking-[0.06em] text-white/90">
-                    Illustrative
-                  </span>
-                </div>
-                <figcaption className="p-6">
-                  <h3 className="font-heading text-[20px] font-bold text-navy">
-                    Integrated Elevated Connection
-                  </h3>
-                  <p className="mt-2 text-[16px] leading-[1.68] text-graphite">
-                    A covered, grade-separated connection with vertical access
-                    delivers direct, sheltered, and predictable everyday
-                    movement.
-                  </p>
-                </figcaption>
-              </figure>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* 4. SOLUTIONS: FOUR COMPACT IMAGE CARDS (3 POINTS EACH) + LINK TO COMPARE SOLUTIONS */}
-      <section className="bg-light-grey border-y border-border-grey py-16 sm:py-20 lg:py-24">
-        <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10">
-          <Reveal>
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-              <SectionHeading
-                eyebrow="Solutions"
-                title="Infrastructure Matched to Each Site."
-                description="We start with the connectivity problem—not a fixed product—and evaluate four core pathways."
-              />
-              <Link
-                href="/compare-solutions"
-                className="inline-flex items-center gap-2 border border-navy bg-white px-6 py-3.5 text-[15px] font-semibold text-navy transition-colors hover:bg-navy hover:text-white shrink-0 self-start lg:self-end"
-              >
-                Compare Solutions
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
+            <div className="max-w-2xl">
+              <h2 className="font-heading text-[32px] sm:text-[38px] lg:text-[42px] font-bold leading-[1.12] text-navy">
+                One Continuous Journey
+                <br className="hidden sm:inline" /> From Station to Development.
+              </h2>
+              <p className="mt-5 text-[16.5px] leading-[1.72] text-graphite">
+                The journey between a transport station and a destination should
+                be considered as one connected experience, not a series of
+                disconnected access points.
+              </p>
             </div>
           </Reveal>
 
           <Reveal delayMs={70}>
-            <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-              {COMPACT_SOLUTIONS.map((sol) => (
-                <article
-                  key={sol.title}
-                  className="bg-white border border-border-grey flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-light-grey">
-                      <Image
-                        src={sol.image}
-                        alt={sol.alt}
-                        fill
-                        loading="lazy"
-                        sizes="(max-width: 768px) 100vw, 50vw"
-                        className="object-cover"
-                      />
-                      <span className="absolute bottom-3 right-3 bg-navy/85 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-white">
-                        {sol.tag}
-                      </span>
-                    </div>
-                    <div className="p-6 sm:p-7">
-                      <h3 className="font-heading text-[21px] font-bold text-navy">
-                        {sol.title}
-                      </h3>
-                      <ul className="mt-4 space-y-2.5">
-                        {sol.points.map((point) => (
-                          <li
-                            key={point}
-                            className="flex items-start gap-2.5 text-[16px] leading-[1.55] text-graphite"
-                          >
-                            <Check
-                              className="h-4 w-4 text-infra-blue shrink-0 mt-1.5"
-                              aria-hidden="true"
-                            />
-                            <span>{point}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                  <div className="px-6 sm:px-7 pb-6 pt-2">
-                    <Link
-                      href={sol.href}
-                      className="inline-flex items-center gap-2 text-[15px] font-semibold text-navy hover:text-infra-blue transition-colors"
-                    >
-                      View Details
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </Link>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* 5. ONE INTERACTIVE DIAGRAM: METRO -> WALKWAY -> ACCESS CORE -> DEVELOPMENT */}
-      <section className="bg-white py-16 sm:py-20 lg:py-24">
-        <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10">
-          <Reveal>
-            <SectionHeading
-              eyebrow="How It Connects"
-              title="One Continuous Journey From Station to Development."
-              description="Every successful link integrates four elements—concourse tie-in, elevated span, vertical access core, and destination arrival."
-            />
-          </Reveal>
-
-          <Reveal delayMs={70}>
-            <div className="mt-10">
+            <div className="mt-14">
               <InteractiveCorridorDiagram />
             </div>
           </Reveal>
         </div>
       </section>
 
-      {/* 6. PROCESS: ONE 4-STEP TIMELINE */}
-      <section className="bg-light-grey border-y border-border-grey py-16 sm:py-20 lg:py-24">
-        <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10">
+      {/* 6. PROJECT DEVELOPMENT FRAMEWORK — LARGE NUMBERS, HAIRLINE RULE, NO CARDS */}
+      <section className="bg-white border-t border-border-grey py-20 lg:py-28">
+        <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
           <Reveal>
-            <SectionHeading
-              eyebrow="How We Work"
-              title="Four Clear Steps From Site Problem to Coordinated Delivery."
-              description="VYOMWAY leads project scoping, feasibility, and integration—and coordinates licensed specialist engineering consultants, technology providers, and EPC contractors for design sign-offs and construction."
-            />
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end">
+              <div className="lg:col-span-7">
+                <h2 className="font-heading text-[32px] sm:text-[38px] lg:text-[42px] font-bold leading-[1.12] text-navy">
+                  Four Steps From Site Problem
+                  <br className="hidden sm:inline" /> to Coordinated Delivery.
+                </h2>
+              </div>
+              <div className="lg:col-span-5">
+                <p className="text-[15.5px] leading-[1.68] text-graphite">
+                  VYOMWAY structures each phase alongside qualified engineering
+                  consultants, technology providers and EPC contractors.
+                </p>
+              </div>
+            </div>
           </Reveal>
 
           <Reveal delayMs={70}>
-            <ol className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {FOUR_STEP_PROCESS.map((step) => (
-                <li
-                  key={step.num}
-                  className="bg-white border border-border-grey p-6 sm:p-7"
-                >
-                  <div className="flex items-center justify-between pb-4 border-b border-border-grey">
-                    <span className="inline-flex h-9 w-9 items-center justify-center bg-navy font-mono text-[13px] font-bold text-white">
+            <div className="mt-14 relative">
+              {/* Single horizontal desktop rule */}
+              <div
+                className="hidden lg:block h-[1px] w-full bg-border-grey mb-10"
+                aria-hidden="true"
+              />
+              <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
+                {FRAMEWORK_STEPS.map((step) => (
+                  <li
+                    key={step.num}
+                    className="border-t lg:border-t-0 border-border-grey pt-6 lg:pt-0"
+                  >
+                    <span className="block font-heading text-[44px] lg:text-[52px] font-light leading-none tracking-[-0.04em] text-navy/25">
                       {step.num}
                     </span>
-                    <span className="h-[2px] w-10 bg-infra-blue" aria-hidden="true" />
-                  </div>
-                  <h3 className="mt-5 font-heading text-[20px] font-bold text-navy">
-                    {step.title}
-                  </h3>
-                  <p className="mt-2.5 text-[16px] leading-[1.68] text-graphite">
-                    {step.body}
-                  </p>
-                </li>
-              ))}
-            </ol>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* 7. WHY VYOMWAY: 3 FOCUSED POINTS */}
-      <section className="bg-navy text-white py-16 sm:py-20 lg:py-24">
-        <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10">
-          <Reveal>
-            <SectionHeading
-              eyebrow="Why VYOMWAY"
-              title="Three Reasons Project Teams Engage Us Early."
-              theme="dark"
-            />
-          </Reveal>
-
-          <Reveal delayMs={70}>
-            <div className="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-px bg-white/15 border border-white/15">
-              {WHY_VYOMWAY_THREE.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <div key={item.title} className="bg-navy p-8 sm:p-9">
-                    <Icon
-                      className="h-6 w-6 text-[#79C4EC]"
-                      aria-hidden="true"
-                    />
-                    <h3 className="mt-5 font-heading text-[21px] font-bold text-white">
-                      {item.title}
+                    <h3 className="mt-5 font-heading text-[21px] font-semibold text-navy">
+                      {step.title}
                     </h3>
-                    <p className="mt-3 text-[16px] leading-[1.7] text-white/82">
-                      {item.body}
+                    <p className="mt-3 text-[16px] leading-[1.7] text-graphite">
+                      {step.body}
                     </p>
-                  </div>
-                );
-              })}
+                  </li>
+                ))}
+              </ol>
             </div>
           </Reveal>
         </div>
       </section>
 
-      {/* 8. WHAT YOU GET FROM A FIRST DISCUSSION */}
-      <section className="bg-white py-16 sm:py-20 lg:py-24">
-        <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10">
+      {/* 7. WHY VYOMWAY — DEEP NAVY EDITORIAL BAND */}
+      <section className="bg-navy text-white py-20 lg:py-28">
+        <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
           <Reveal>
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-              <div className="lg:col-span-5">
-                <SectionHeading
-                  eyebrow="First Conversation"
-                  title="What You Get From a First Discussion."
-                  description="An initial technical call is structured to give your team practical clarity on whether a dedicated connectivity link is worth pursuing."
-                />
-                <div className="mt-8 flex items-center gap-3 text-[15px] text-graphite bg-light-grey border border-border-grey p-4">
-                  <FileText
-                    className="h-5 w-5 text-infra-blue shrink-0"
-                    aria-hidden="true"
-                  />
-                  <span>
-                    Practical, site-specific input—no sales pitch for a single
-                    hardware product.
-                  </span>
-                </div>
-              </div>
+            <div className="max-w-3xl">
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#79C4EC]">
+                Project Philosophy
+              </p>
+              <h2 className="mt-4 font-heading text-[32px] sm:text-[38px] lg:text-[44px] font-bold leading-[1.12] text-white">
+                Better Infrastructure Begins With Better Project Thinking.
+              </h2>
+            </div>
+          </Reveal>
 
-              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
-                {FIRST_DISCUSSION_DELIVERABLES.map((item) => (
-                  <div
-                    key={item.num}
-                    className="border border-border-grey bg-light-grey/60 p-6 sm:p-7"
-                  >
-                    <span className="font-mono text-[13px] font-bold text-infra-blue">
+          <Reveal delayMs={70}>
+            <div className="mt-14 border-t border-white/15 divide-y divide-white/15">
+              {CORE_PRINCIPLES.map((item) => (
+                <div
+                  key={item.num}
+                  className="py-9 lg:py-11 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-10 items-baseline"
+                >
+                  <div className="lg:col-span-1">
+                    <span className="font-mono text-[13px] text-energy-orange">
                       {item.num}
                     </span>
-                    <h3 className="mt-3 font-heading text-[19px] font-bold text-navy">
+                  </div>
+                  <div className="lg:col-span-4">
+                    <h3 className="font-heading text-[22px] sm:text-[24px] font-semibold text-white leading-snug">
                       {item.title}
                     </h3>
-                    <p className="mt-2.5 text-[16px] leading-[1.68] text-graphite">
+                  </div>
+                  <div className="lg:col-span-7">
+                    <p className="text-[16.5px] leading-[1.75] text-white/78 max-w-2xl">
                       {item.body}
                     </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 8. FIRST DISCUSSION — EDITORIAL LEFT HEADING + NUMBERED RIGHT LIST */}
+      <section className="bg-white py-20 lg:py-28">
+        <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
+          <Reveal>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+              <div className="lg:col-span-5 lg:sticky lg:top-28">
+                <h2 className="font-heading text-[32px] sm:text-[38px] lg:text-[42px] font-bold leading-[1.12] text-navy">
+                  What You Get From
+                  <br className="hidden sm:inline" /> a First Discussion.
+                </h2>
+                <p className="mt-5 text-[16.5px] leading-[1.72] text-graphite">
+                  A preliminary discussion helps establish whether a
+                  connectivity opportunity is worth developing further and what
+                  information may be required to assess it.
+                </p>
+                <p className="mt-6 pt-6 border-t border-border-grey text-[14px] leading-[1.68] text-graphite/85">
+                  Detailed site surveys, structural feasibility, and engineering
+                  studies may require a separately scoped engagement.
+                </p>
+              </div>
+
+              <div className="lg:col-span-7 border-t border-border-grey divide-y divide-border-grey">
+                {FIRST_DISCUSSION_OUTPUTS.map((output) => (
+                  <div
+                    key={output.num}
+                    className="py-6 sm:py-7 grid grid-cols-12 gap-4 items-baseline"
+                  >
+                    <span className="col-span-2 sm:col-span-1 font-mono text-[12px] font-medium text-infra-blue">
+                      {output.num}
+                    </span>
+                    <div className="col-span-10 sm:col-span-11">
+                      <h3 className="font-heading text-[20px] font-semibold text-navy">
+                        {output.title}
+                      </h3>
+                      <p className="mt-1.5 text-[16px] leading-[1.68] text-graphite">
+                        {output.body}
+                      </p>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -556,19 +563,55 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 10. FAQ (Section 9 Team & Experience omitted per instruction as verified details were not supplied) */}
-      <section className="bg-light-grey border-y border-border-grey py-16 sm:py-20 lg:py-24">
-        <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10">
+      {/* 9. EDITORIAL STRUCTURAL INTERLUDE — VARIED PHOTOGRAPHIC TEXTURE */}
+      <section
+        aria-label="Engineering precision context"
+        className="bg-light-grey border-y border-border-grey"
+      >
+        <div className="mx-auto max-w-[1220px] px-5 sm:px-8 py-14 lg:py-16">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-center">
+            <div className="md:col-span-7 relative aspect-[16/9] overflow-hidden bg-white">
+              <Image
+                src="/images/engineering-integration.webp"
+                alt="Infrastructure engineers and architects reviewing structural bridge drawings and a site model"
+                fill
+                loading="lazy"
+                sizes="(max-width: 768px) 100vw, 58vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="md:col-span-5 relative aspect-[4/3] md:aspect-[16/12] overflow-hidden bg-white">
+              <Image
+                src="/images/structural-engineering.webp"
+                alt="Close-up architectural detail of deep-navy structural steel bridge girders, bolted connections, and concrete pier"
+                fill
+                loading="lazy"
+                sizes="(max-width: 768px) 100vw, 42vw"
+                className="object-cover"
+              />
+            </div>
+          </div>
+          <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.1em] text-graphite/70">
+            Multidisciplinary design review &amp; structural detailing &middot; Illustrative
+          </p>
+        </div>
+      </section>
+
+      {/* 10. REFINED FAQ — MINIMAL ARCHITECTURAL ACCORDION */}
+      <section className="bg-white py-20 lg:py-28">
+        <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
           <Reveal>
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
               <div className="lg:col-span-4">
-                <SectionHeading
-                  eyebrow="Key Questions"
-                  title="Practical Answers Before You Commit."
-                  description="Straightforward context on costs, phasing, statutory approvals, land interfaces, and long-term maintenance."
-                />
+                <h2 className="font-heading text-[32px] sm:text-[36px] font-bold leading-[1.15] text-navy">
+                  Common Project Questions
+                </h2>
+                <p className="mt-4 text-[16px] leading-[1.7] text-graphite">
+                  Practical context on land interfaces, funding, mode selection,
+                  approvals, and starting an assessment.
+                </p>
               </div>
-              <div className="lg:col-span-8 bg-white border border-border-grey px-6 sm:px-8">
+              <div className="lg:col-span-8">
                 <HomeFaq />
               </div>
             </div>
@@ -576,36 +619,42 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 11. SHORT ENQUIRY FORM */}
+      {/* 11. DEVELOPER CONVERSION & ENQUIRY SECTION */}
       <section
         id="project-enquiry"
-        className="bg-white py-16 sm:py-20 lg:py-24 scroll-mt-24"
+        className="bg-light-grey border-t border-border-grey py-20 lg:py-28 scroll-mt-24"
       >
-        <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10">
+        <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
           <Reveal>
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
               <div className="lg:col-span-5">
-                <SectionHeading
-                  eyebrow="Start a Discussion"
-                  title="Request a Connectivity Discussion."
-                  description="Share your site location and connectivity challenge. We will review the surrounding transit context and follow up to schedule an introductory conversation."
-                />
-                <div className="mt-8 border-t border-border-grey pt-6 space-y-3 text-[16px] text-graphite">
-                  <p>
-                    Need to share detailed corridor specifications or project
-                    stage?{" "}
-                    <Link
-                      href="/contact"
-                      className="font-semibold text-navy underline decoration-infra-blue underline-offset-4 hover:text-infra-blue transition-colors"
-                    >
-                      Use our full project assessment form
-                    </Link>
-                    .
+                <h2 className="font-heading text-[32px] sm:text-[38px] lg:text-[42px] font-bold leading-[1.12] text-navy">
+                  Have a Connectivity Challenge Around Your Development?
+                </h2>
+                <p className="mt-5 text-[16.5px] leading-[1.72] text-graphite">
+                  Whether you are planning a township, developing a commercial
+                  destination or evaluating access to a nearby transport hub,
+                  VYOMWAY welcomes discussions around potential connectivity
+                  opportunities.
+                </p>
+
+                <div className="mt-8 pt-6 border-t border-border-grey flex flex-col sm:flex-row lg:flex-col items-start gap-4">
+                  <Link
+                    href="/contact"
+                    className="inline-flex items-center gap-2 text-[15px] font-semibold text-navy hover:text-infra-blue transition-colors"
+                  >
+                    Submit a Full Project Enquiry
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                  <p className="text-[14px] text-graphite">
+                    Prefer to share project stage, approximate station distance,
+                    and full technical parameters? Use our structured project
+                    brief form.
                   </p>
                 </div>
               </div>
 
-              <div className="lg:col-span-7">
+              <div className="lg:col-span-7 bg-white border border-border-grey p-7 sm:p-10">
                 <HomeEnquiryForm />
               </div>
             </div>

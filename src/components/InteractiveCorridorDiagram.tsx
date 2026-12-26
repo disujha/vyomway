@@ -1,304 +1,271 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, ArrowDown } from "lucide-react";
 
-interface CorridorNode {
+interface JourneyPoint {
   id: string;
-  step: string;
-  label: string;
-  shortRole: string;
-  explanation: string;
-  keyElements: string[];
+  index: string;
+  title: string;
+  annotation: string;
+  detail: string;
 }
 
-const CORRIDOR_NODES: CorridorNode[] = [
+const JOURNEY_POINTS: JourneyPoint[] = [
   {
     id: "metro-station",
-    step: "01",
-    label: "Metro Station",
-    shortRole: "Concourse tie-in",
-    explanation:
-      "Connects at concourse or entry level so commuters transition out of the station without descending to congested street footpaths.",
-    keyElements: [
-      "Station concourse or exit interface",
-      "Transit authority coordination",
-      "Clear passenger wayfinding",
-    ],
+    index: "01",
+    title: "Metro Station",
+    annotation: "CONCOURSE INTERFACE",
+    detail:
+      "Departure begins at concourse or entry level, avoiding unnecessary descent to congested street footpaths.",
   },
   {
-    id: "walkway",
-    step: "02",
-    label: "Walkway",
-    shortRole: "Grade-separated span",
-    explanation:
-      "A covered elevated corridor (or exploratory guided span where distance requires) carries people safely above arterial roads, rail lines, or drains.",
-    keyElements: [
-      "Weather & heat protection",
-      "Engineered road clearances",
-      "Natural daylight & ventilation",
-    ],
+    id: "pedestrian-connection",
+    index: "02",
+    title: "Pedestrian Connection",
+    annotation: "ELEVATED CORRIDOR",
+    detail:
+      "A sheltered, grade-separated span carries daily foot traffic safely across arterial roads, rail lines, or urban drains.",
   },
   {
-    id: "access-core",
-    step: "03",
-    label: "Access Core",
-    shortRole: "Vertical circulation",
-    explanation:
-      "Lifts, escalators, stairs, and sheltered transfer zones ensure barrier-free movement for senior citizens, families, and peak-hour commuters.",
-    keyElements: [
-      "Passenger lifts & escalators",
-      "Barrier-free ramps & tactile paths",
-      "Power, lighting & upkeep planning",
-    ],
+    id: "access-transfer",
+    index: "03",
+    title: "Access / Transfer Point",
+    annotation: "VERTICAL CIRCULATION",
+    detail:
+      "Integrated lifts, escalators, and sheltered transfer zones reconcile level differences cleanly for every commuter.",
   },
   {
     id: "development",
-    step: "04",
-    label: "Development",
-    shortRole: "Direct arrival",
-    explanation:
-      "Lands cleanly at the township podium, commercial plaza, or urban destination—turning nearby metro proximity into practical daily access.",
-    keyElements: [
-      "Sheltered arrival plaza",
-      "Boundary & security integration",
-      "Direct internal walkway link",
-    ],
+    index: "04",
+    title: "Development",
+    annotation: "DESTINATION ARRIVAL",
+    detail:
+      "Direct landing at the township boundary, podium, or commercial plaza completes a continuous urban journey.",
   },
 ];
 
-function NodeGraphic({ id, active }: { id: string; active: boolean }) {
-  const stroke = active ? "#FFFFFF" : "#082B55";
-  const accent = active ? "#79C4EC" : "#0879B9";
+function ArchitecturalMicroDrawing({
+  id,
+  active,
+}: {
+  id: string;
+  active: boolean;
+}) {
+  const primary = "#082B55";
+  const accent = active ? "#0879B9" : "#7D8B99";
+  const highlight = active ? "#F58220" : "#0879B9";
 
   switch (id) {
     case "metro-station":
       return (
-        <svg viewBox="0 0 64 44" className="h-10 w-14" aria-hidden="true">
-          <rect x="6" y="10" width="52" height="20" fill="none" stroke={stroke} strokeWidth="2.2" />
-          <line x1="2" y1="30" x2="62" y2="30" stroke={stroke} strokeWidth="2.2" />
-          <line x1="16" y1="30" x2="16" y2="41" stroke={stroke} strokeWidth="2.5" />
-          <line x1="48" y1="30" x2="48" y2="41" stroke={stroke} strokeWidth="2.5" />
-          <rect x="14" y="15" width="10" height="9" fill={accent} fillOpacity="0.35" stroke={accent} strokeWidth="1.4" />
-          <rect x="27" y="15" width="10" height="9" fill={accent} fillOpacity="0.35" stroke={accent} strokeWidth="1.4" />
-          <rect x="40" y="15" width="10" height="9" fill={accent} fillOpacity="0.35" stroke={accent} strokeWidth="1.4" />
-          <polygon points="4,10 60,10 54,4 10,4" fill={accent} />
+        <svg viewBox="0 0 120 76" className="h-[68px] w-[108px]" aria-hidden="true">
+          {/* Isometric-inspired architectural metro concourse elevation */}
+          <line x1="6" y1="68" x2="114" y2="68" stroke="#CBD4DD" strokeWidth="1" />
+          <path d="M 16 46 L 104 46 L 104 22 L 16 22 Z" fill="#FFFFFF" stroke={primary} strokeWidth="1.4" />
+          <path d="M 10 22 L 110 22 L 102 12 L 18 12 Z" fill={primary} fillOpacity={active ? "0.1" : "0.04"} stroke={primary} strokeWidth="1.2" />
+          <line x1="28" y1="46" x2="28" y2="68" stroke={primary} strokeWidth="2" />
+          <line x1="92" y1="46" x2="92" y2="68" stroke={primary} strokeWidth="2" />
+          {/* Glazed concourse bays */}
+          <rect x="26" y="27" width="16" height="13" fill="none" stroke={accent} strokeWidth="1.1" />
+          <rect x="52" y="27" width="16" height="13" fill="none" stroke={accent} strokeWidth="1.1" />
+          <rect x="78" y="27" width="16" height="13" fill="none" stroke={accent} strokeWidth="1.1" />
+          {/* Concourse datum line */}
+          <line x1="16" y1="42" x2="104" y2="42" stroke={highlight} strokeWidth="1.5" />
         </svg>
       );
-    case "walkway":
+    case "pedestrian-connection":
       return (
-        <svg viewBox="0 0 64 44" className="h-10 w-14" aria-hidden="true">
-          <rect x="4" y="14" width="56" height="14" fill="none" stroke={stroke} strokeWidth="2.2" />
-          <line x1="4" y1="11" x2="60" y2="11" stroke={accent} strokeWidth="2.4" />
-          <line x1="16" y1="14" x2="16" y2="28" stroke={accent} strokeWidth="1.5" />
-          <line x1="28" y1="14" x2="28" y2="28" stroke={accent} strokeWidth="1.5" />
-          <line x1="40" y1="14" x2="40" y2="28" stroke={accent} strokeWidth="1.5" />
-          <line x1="52" y1="14" x2="52" y2="28" stroke={accent} strokeWidth="1.5" />
-          <line x1="14" y1="28" x2="10" y2="41" stroke={stroke} strokeWidth="2.5" />
-          <line x1="50" y1="28" x2="54" y2="41" stroke={stroke} strokeWidth="2.5" />
+        <svg viewBox="0 0 120 76" className="h-[68px] w-[108px]" aria-hidden="true">
+          <line x1="6" y1="68" x2="114" y2="68" stroke="#CBD4DD" strokeWidth="1" />
+          {/* Roadway dashed marker beneath span */}
+          <line x1="34" y1="65" x2="86" y2="65" stroke="#9AA5B1" strokeWidth="1.2" strokeDasharray="4 4" />
+          {/* Pier supports */}
+          <path d="M 24 44 L 19 68" stroke={primary} strokeWidth="1.8" />
+          <path d="M 96 44 L 101 68" stroke={primary} strokeWidth="1.8" />
+          {/* Covered truss span */}
+          <rect x="10" y="25" width="100" height="19" fill="#FFFFFF" stroke={primary} strokeWidth="1.4" />
+          <line x1="10" y1="21" x2="110" y2="21" stroke={accent} strokeWidth="1.4" />
+          {/* Diagonal architectural truss lines */}
+          <path d="M 18 44 L 34 25 L 50 44 L 66 25 L 82 44 L 98 25" fill="none" stroke={accent} strokeWidth="1" />
+          {/* Deck route highlight */}
+          <line x1="10" y1="44" x2="110" y2="44" stroke={highlight} strokeWidth="1.8" />
         </svg>
       );
-    case "access-core":
+    case "access-transfer":
       return (
-        <svg viewBox="0 0 64 44" className="h-10 w-14" aria-hidden="true">
-          <rect x="8" y="6" width="48" height="34" fill="none" stroke={stroke} strokeWidth="2.2" />
-          <rect x="14" y="11" width="14" height="24" fill={accent} fillOpacity="0.22" stroke={accent} strokeWidth="1.6" />
-          <rect x="17" y="18" width="8" height="10" fill={stroke} />
-          <line x1="34" y1="14" x2="50" y2="34" stroke={stroke} strokeWidth="3" />
-          <line x1="34" y1="14" x2="50" y2="34" stroke={accent} strokeWidth="1.2" />
+        <svg viewBox="0 0 120 76" className="h-[68px] w-[108px]" aria-hidden="true">
+          <line x1="6" y1="68" x2="114" y2="68" stroke="#CBD4DD" strokeWidth="1" />
+          {/* Terminal pavilion frame */}
+          <rect x="20" y="16" width="80" height="52" fill="#FFFFFF" stroke={primary} strokeWidth="1.4" />
+          <line x1="14" y1="16" x2="106" y2="16" stroke={primary} strokeWidth="2" />
+          {/* Lift core */}
+          <rect x="30" y="22" width="22" height="46" fill={accent} fillOpacity="0.08" stroke={accent} strokeWidth="1.2" />
+          <rect x="35" y="34" width="12" height="14" fill="none" stroke={highlight} strokeWidth="1.5" />
+          {/* Escalator diagonal */}
+          <line x1="62" y1="30" x2="90" y2="62" stroke={primary} strokeWidth="2.2" />
+          <line x1="62" y1="25" x2="90" y2="57" stroke={accent} strokeWidth="1" />
         </svg>
       );
     default:
       return (
-        <svg viewBox="0 0 64 44" className="h-10 w-14" aria-hidden="true">
-          <rect x="8" y="6" width="22" height="34" fill="none" stroke={stroke} strokeWidth="2.2" />
-          <rect x="34" y="14" width="22" height="26" fill="none" stroke={stroke} strokeWidth="2.2" />
-          <line x1="13" y1="13" x2="25" y2="13" stroke={accent} strokeWidth="2" />
-          <line x1="13" y1="20" x2="25" y2="20" stroke={accent} strokeWidth="2" />
-          <line x1="13" y1="27" x2="25" y2="27" stroke={accent} strokeWidth="2" />
-          <line x1="39" y1="21" x2="51" y2="21" stroke={accent} strokeWidth="2" />
-          <line x1="39" y1="28" x2="51" y2="28" stroke={accent} strokeWidth="2" />
+        <svg viewBox="0 0 120 76" className="h-[68px] w-[108px]" aria-hidden="true">
+          <line x1="6" y1="68" x2="114" y2="68" stroke="#CBD4DD" strokeWidth="1" />
+          {/* Entry canopy */}
+          <line x1="14" y1="54" x2="36" y2="54" stroke={highlight} strokeWidth="1.8" />
+          <line x1="25" y1="54" x2="25" y2="68" stroke={accent} strokeWidth="1.2" />
+          {/* Primary residential / commercial tower */}
+          <rect x="36" y="14" width="34" height="54" fill="#FFFFFF" stroke={primary} strokeWidth="1.4" />
+          {[22, 30, 38, 46, 54].map((y) => (
+            <line key={y} x1="42" y1={y} x2="64" y2={y} stroke={accent} strokeWidth="1.1" />
+          ))}
+          {/* Secondary urban block */}
+          <rect x="76" y="28" width="30" height="40" fill={primary} fillOpacity={active ? "0.08" : "0.03"} stroke={primary} strokeWidth="1.4" />
+          {[36, 44, 52].map((y) => (
+            <line key={y} x1="82" y1={y} x2="100" y2={y} stroke={accent} strokeWidth="1.1" />
+          ))}
         </svg>
       );
   }
 }
 
 export function InteractiveCorridorDiagram() {
-  const [activeId, setActiveId] = useState<string>(CORRIDOR_NODES[0].id);
-  const activeNode =
-    CORRIDOR_NODES.find((node) => node.id === activeId) || CORRIDOR_NODES[0];
+  const [activeId, setActiveId] = useState<string>(JOURNEY_POINTS[0].id);
+  const activePoint =
+    JOURNEY_POINTS.find((point) => point.id === activeId) || JOURNEY_POINTS[0];
 
   return (
-    <div className="bg-white border border-border-grey">
-      <div className="px-6 sm:px-8 py-5 border-b border-border-grey flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <div>
-          <p className="text-[12px] font-bold uppercase tracking-[0.16em] text-infra-blue">
-            Interactive Connectivity System
-          </p>
-          <h3 className="mt-1 font-heading text-[20px] sm:text-[22px] font-bold text-navy">
-            Metro Station &rarr; Walkway &rarr; Access Core &rarr; Development
-          </h3>
-        </div>
-        <span className="text-[14px] text-graphite">
-          Hover or tap any stage to inspect
-        </span>
-      </div>
-
-      {/* Desktop Horizontal Interactive Flow (lg+) */}
-      <div className="hidden lg:block p-8">
+    <div className="w-full">
+      {/* Desktop Horizontal Fine-Line Architectural Illustration */}
+      <div className="hidden lg:block">
         <div
-          className="grid grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr] items-center gap-3"
+          className="relative pt-2 pb-8"
           role="tablist"
-          aria-label="Connectivity stages"
+          aria-label="Continuous station-to-development journey"
         >
-          {CORRIDOR_NODES.map((node, idx) => {
-            const isActive = node.id === activeId;
-            return (
-              <div key={node.id} className="contents">
+          {/* Continuous architectural route hairline */}
+          <div
+            className="absolute left-[10%] right-[10%] top-[106px] h-[1px] bg-border-grey"
+            aria-hidden="true"
+          />
+          <div
+            className="absolute left-[10%] right-[10%] top-[106px] h-[1px] border-t border-dashed border-infra-blue/50"
+            aria-hidden="true"
+          />
+
+          <div className="grid grid-cols-4 gap-8 relative">
+            {JOURNEY_POINTS.map((point) => {
+              const isActive = point.id === activeId;
+              return (
                 <button
+                  key={point.id}
                   type="button"
                   role="tab"
                   aria-selected={isActive}
-                  onMouseEnter={() => setActiveId(node.id)}
-                  onFocus={() => setActiveId(node.id)}
-                  onClick={() => setActiveId(node.id)}
-                  className={`text-left p-5 border transition-colors duration-200 cursor-pointer ${
-                    isActive
-                      ? "bg-navy border-navy text-white"
-                      : "bg-light-grey border-border-grey text-navy hover:border-infra-blue"
-                  }`}
+                  onMouseEnter={() => setActiveId(point.id)}
+                  onFocus={() => setActiveId(point.id)}
+                  onClick={() => setActiveId(point.id)}
+                  className="text-left group cursor-pointer focus-visible:outline-2 focus-visible:outline-infra-blue focus-visible:outline-offset-4"
                 >
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-end justify-between pb-4">
+                    <ArchitecturalMicroDrawing id={point.id} active={isActive} />
                     <span
-                      className={`font-mono text-[12px] font-bold ${
-                        isActive ? "text-[#79C4EC]" : "text-infra-blue"
+                      className={`font-mono text-[11px] font-medium transition-colors ${
+                        isActive ? "text-infra-blue" : "text-graphite/55"
                       }`}
                     >
-                      STEP {node.step}
+                      {point.index}
                     </span>
-                    <NodeGraphic id={node.id} active={isActive} />
                   </div>
-                  <p
-                    className={`mt-4 font-heading text-[18px] font-bold ${
-                      isActive ? "text-white" : "text-navy"
-                    }`}
-                  >
-                    {node.label}
-                  </p>
-                  <p
-                    className={`mt-1 text-[14px] ${
-                      isActive ? "text-white/80" : "text-graphite"
-                    }`}
-                  >
-                    {node.shortRole}
-                  </p>
-                </button>
 
-                {idx < CORRIDOR_NODES.length - 1 && (
-                  <div className="flex items-center justify-center px-1" aria-hidden="true">
-                    <ArrowRight className="h-5 w-5 text-infra-blue" />
+                  {/* Node Marker on Route Line */}
+                  <div className="relative flex items-center h-6">
+                    <span
+                      className={`h-3 w-3 rounded-full border-2 transition-colors ${
+                        isActive
+                          ? "bg-energy-orange border-energy-orange"
+                          : "bg-white border-navy group-hover:border-infra-blue"
+                      }`}
+                      aria-hidden="true"
+                    />
                   </div>
-                )}
-              </div>
-            );
-          })}
+
+                  <div className="mt-4 pr-3">
+                    <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-graphite/70">
+                      {point.annotation}
+                    </p>
+                    <p
+                      className={`mt-1.5 font-heading text-[18px] font-semibold transition-colors ${
+                        isActive
+                          ? "text-navy"
+                          : "text-navy/75 group-hover:text-navy"
+                      }`}
+                    >
+                      {point.title}
+                    </p>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        {/* Active Stage Explanation Panel */}
+        {/* Restrained Technical Note Strip */}
         <div
           role="tabpanel"
-          className="mt-6 bg-light-grey border border-border-grey border-l-4 border-l-infra-blue p-7 grid grid-cols-12 gap-8 items-center"
+          className="border-t border-border-grey pt-6 grid grid-cols-12 gap-8 items-baseline"
         >
-          <div className="col-span-7">
-            <p className="font-mono text-[12px] font-bold uppercase tracking-[0.14em] text-infra-blue">
-              Stage {activeNode.step} &middot; {activeNode.label}
-            </p>
-            <p className="mt-2 text-[16px] leading-[1.7] text-navy font-medium">
-              {activeNode.explanation}
-            </p>
+          <div className="col-span-3">
+            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-infra-blue">
+              Point {activePoint.index} &middot; {activePoint.title}
+            </span>
           </div>
-          <ul className="col-span-5 space-y-2 border-l border-border-grey pl-6">
-            {activeNode.keyElements.map((el) => (
-              <li
-                key={el}
-                className="flex items-center gap-2.5 text-[15px] text-graphite"
-              >
-                <span className="h-1.5 w-1.5 bg-infra-blue shrink-0" aria-hidden="true" />
-                <span>{el}</span>
-              </li>
-            ))}
-          </ul>
+          <p className="col-span-9 text-[16px] leading-[1.7] text-navy">
+            {activePoint.detail}
+          </p>
         </div>
       </div>
 
-      {/* Mobile & Tablet Vertical Stack (< lg) — No tiny diagrams */}
-      <div className="lg:hidden p-5 sm:p-6 space-y-3">
-        {CORRIDOR_NODES.map((node, idx) => {
-          const isActive = node.id === activeId;
+      {/* Mobile & Tablet Clean Vertical Architectural Route */}
+      <div className="lg:hidden border-t border-border-grey divide-y divide-border-grey">
+        {JOURNEY_POINTS.map((point) => {
+          const isActive = point.id === activeId;
           return (
-            <div key={node.id}>
-              <button
-                type="button"
-                aria-expanded={isActive}
-                onClick={() => setActiveId(node.id)}
-                className={`w-full text-left p-5 border transition-colors ${
-                  isActive
-                    ? "bg-navy border-navy text-white"
-                    : "bg-light-grey border-border-grey text-navy"
-                }`}
-              >
-                <div className="flex items-center justify-between gap-4">
+            <button
+              key={point.id}
+              type="button"
+              aria-expanded={isActive}
+              onClick={() => setActiveId(point.id)}
+              className="w-full py-6 text-left flex flex-col gap-4"
+            >
+              <div className="flex items-center justify-between gap-4">
+                <div className="flex items-center gap-3.5">
+                  <span
+                    className={`h-2.5 w-2.5 rounded-full shrink-0 ${
+                      isActive ? "bg-energy-orange" : "bg-navy/35"
+                    }`}
+                    aria-hidden="true"
+                  />
                   <div>
-                    <span
-                      className={`font-mono text-[12px] font-bold ${
-                        isActive ? "text-[#79C4EC]" : "text-infra-blue"
-                      }`}
-                    >
-                      STEP {node.step} &middot; {node.shortRole}
-                    </span>
-                    <p
-                      className={`mt-1 font-heading text-[19px] font-bold ${
-                        isActive ? "text-white" : "text-navy"
-                      }`}
-                    >
-                      {node.label}
+                    <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-graphite/70">
+                      {point.index} &middot; {point.annotation}
+                    </p>
+                    <p className="mt-0.5 font-heading text-[19px] font-semibold text-navy">
+                      {point.title}
                     </p>
                   </div>
-                  <NodeGraphic id={node.id} active={isActive} />
                 </div>
-
-                {isActive && (
-                  <div className="mt-4 pt-4 border-t border-white/15 space-y-3">
-                    <p className="text-[16px] leading-[1.65] text-white/90">
-                      {node.explanation}
-                    </p>
-                    <ul className="space-y-1.5">
-                      {node.keyElements.map((el) => (
-                        <li
-                          key={el}
-                          className="flex items-center gap-2.5 text-[15px] text-white/80"
-                        >
-                          <span
-                            className="h-1.5 w-1.5 bg-[#79C4EC] shrink-0"
-                            aria-hidden="true"
-                          />
-                          <span>{el}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </button>
-
-              {idx < CORRIDOR_NODES.length - 1 && (
-                <div
-                  className="flex justify-center py-1.5 text-infra-blue"
-                  aria-hidden="true"
-                >
-                  <ArrowDown className="h-4 w-4" />
+                <div className="shrink-0 scale-75 origin-right">
+                  <ArchitecturalMicroDrawing id={point.id} active={isActive} />
                 </div>
+              </div>
+
+              {isActive && (
+                <p className="pl-6 text-[16px] leading-[1.68] text-graphite">
+                  {point.detail}
+                </p>
               )}
-            </div>
+            </button>
           );
         })}
       </div>
