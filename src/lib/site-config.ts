@@ -6,6 +6,7 @@ export const SITE_CONFIG = {
   parentAttribution: "A venture of Rethela Technology.",
   domain: "vyomway.com",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://vyomway.com",
+  contactEmail: "enquiry@vyomway.com",
   ogImage: "/og-image-1200x630.png",
 } as const;
 

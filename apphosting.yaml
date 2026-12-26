@@ -47,19 +47,7 @@ env:
     availability:
       - BUILD
       - RUNTIME
-  - variable: ENQUIRY_EMAIL_INFO
-    value: info@vyomway.com
-    availability:
-      - RUNTIME
-  - variable: ENQUIRY_EMAIL_PROJECTS
-    value: projects@vyomway.com
-    availability:
-      - RUNTIME
-  - variable: ENQUIRY_EMAIL_GOVERNMENT
-    value: government@vyomway.com
-    availability:
-      - RUNTIME
-  - variable: ENQUIRY_EMAIL_PARTNERS
-    value: partners@vyomway.com
+  - variable: ENQUIRY_EMAIL_TO
+    value: enquiry@vyomway.com
     availability:
       - RUNTIME

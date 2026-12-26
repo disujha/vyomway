@@ -638,19 +638,33 @@ export default function HomePage() {
                   opportunities.
                 </p>
 
-                <div className="mt-8 pt-6 border-t border-border-grey flex flex-col sm:flex-row lg:flex-col items-start gap-4">
-                  <Link
-                    href="/contact"
-                    className="inline-flex items-center gap-2 text-[15px] font-semibold text-navy hover:text-infra-blue transition-colors"
-                  >
-                    Submit a Full Project Enquiry
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
-                  <p className="text-[14px] text-graphite">
-                    Prefer to share project stage, approximate station distance,
-                    and full technical parameters? Use our structured project
-                    brief form.
-                  </p>
+                <div className="mt-8 pt-6 border-t border-border-grey space-y-5">
+                  <div>
+                    <p className="font-mono text-[11px] uppercase tracking-[0.13em] text-graphite/75">
+                      Direct Email
+                    </p>
+                    <a
+                      href="mailto:enquiry@vyomway.com"
+                      className="mt-1 inline-block font-heading text-[20px] font-semibold text-navy hover:text-infra-blue transition-colors"
+                    >
+                      enquiry@vyomway.com
+                    </a>
+                  </div>
+
+                  <div className="space-y-2">
+                    <Link
+                      href="/contact"
+                      className="inline-flex items-center gap-2 text-[15px] font-semibold text-navy hover:text-infra-blue transition-colors"
+                    >
+                      Submit a Full Project Enquiry
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                    <p className="text-[14px] text-graphite">
+                      Prefer to share project stage, approximate station
+                      distance, and full technical parameters? Use our
+                      structured project brief form.
+                    </p>
+                  </div>
                 </div>
               </div>
 

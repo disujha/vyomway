@@ -67,7 +67,14 @@ export default function PrivacyPolicyPage() {
             </h2>
             <p className="mt-3">
               To request correction or removal of a prior enquiry submission,
-              please submit a notice through our{" "}
+              please write to{" "}
+              <a
+                href={`mailto:${SITE_CONFIG.contactEmail}`}
+                className="text-navy font-semibold underline decoration-infra-blue underline-offset-4 hover:text-infra-blue"
+              >
+                {SITE_CONFIG.contactEmail}
+              </a>{" "}
+              or submit a notice through our{" "}
               <Link
                 href="/contact"
                 className="text-navy font-semibold underline decoration-infra-blue underline-offset-4 hover:text-infra-blue"

@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { Building2, Landmark, Handshake, ShieldCheck } from "lucide-react";
+import { Building2, Landmark, Handshake, ShieldCheck, Mail } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
 import { SITE_CONFIG } from "@/lib/site-config";
 
@@ -77,6 +77,24 @@ export default function ContactPage() {
 
             {/* Institutional Discussion Guide */}
             <aside className="lg:col-span-5 xl:col-span-4 space-y-6">
+              <div className="bg-white border border-border-grey border-t-2 border-t-navy p-7 sm:p-8">
+                <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-infra-blue">
+                  Direct Email
+                </p>
+                <a
+                  href={`mailto:${SITE_CONFIG.contactEmail}`}
+                  className="mt-2 inline-flex items-center gap-2.5 font-heading text-[21px] font-bold text-navy hover:text-infra-blue transition-colors break-all"
+                >
+                  <Mail className="h-5 w-5 text-infra-blue shrink-0" aria-hidden="true" />
+                  <span>{SITE_CONFIG.contactEmail}</span>
+                </a>
+                <p className="mt-2.5 text-[14.5px] leading-relaxed text-graphite">
+                  Write directly for development connectivity enquiries,
+                  public-sector discussions, or engineering and EPC partnership
+                  introductions.
+                </p>
+              </div>
+
               <div className="bg-white border border-border-grey p-7 sm:p-8">
                 <p className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-infra-blue">
                   Who Should Connect

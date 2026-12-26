@@ -18,43 +18,12 @@ function generateReferenceId(): string {
   return `VW-${stamp}-${suffix}`;
 }
 
-function getConfiguredNotificationRecipient(
-  orgType: EnquiryInput["organisationType"],
-  requirementNature: EnquiryInput["requirementNature"]
-): string | null {
-  if (
-    orgType === "government_public_authority" ||
-    orgType === "metro_transport_organisation"
-  ) {
-    return (
-      process.env.ENQUIRY_EMAIL_GOVERNMENT ||
-      process.env.ENQUIRY_EMAIL_INFO ||
-      null
-    );
-  }
-  if (
-    orgType === "engineering_consultant" ||
-    orgType === "epc_contractor" ||
-    orgType === "technology_provider" ||
-    requirementNature === "engineering_epc_partnership"
-  ) {
-    return (
-      process.env.ENQUIRY_EMAIL_PARTNERS ||
-      process.env.ENQUIRY_EMAIL_INFO ||
-      null
-    );
-  }
-  if (
-    orgType === "real_estate_developer" ||
-    orgType === "township_commercial"
-  ) {
-    return (
-      process.env.ENQUIRY_EMAIL_PROJECTS ||
-      process.env.ENQUIRY_EMAIL_INFO ||
-      null
-    );
-  }
-  return process.env.ENQUIRY_EMAIL_INFO || null;
+function getConfiguredNotificationRecipient(): string {
+  return (
+    process.env.ENQUIRY_EMAIL_TO ||
+    process.env.ENQUIRY_EMAIL_INFO ||
+    "enquiry@vyomway.com"
+  );
 }
 
 async function dispatchConfiguredEmail(payload: {
@@ -63,10 +32,7 @@ async function dispatchConfiguredEmail(payload: {
 }): Promise<"sent" | "skipped" | "failed"> {
   const resendKey = process.env.RESEND_API_KEY;
   const webhookUrl = process.env.ENQUIRY_WEBHOOK_URL;
-  const recipient = getConfiguredNotificationRecipient(
-    payload.data.organisationType,
-    payload.data.requirementNature
-  );
+  const recipient = getConfiguredNotificationRecipient();
   const fromEmail = process.env.ENQUIRY_FROM_EMAIL;
 
   if (resendKey && recipient && fromEmail) {

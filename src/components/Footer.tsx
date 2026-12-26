@@ -123,21 +123,26 @@ export function Footer() {
             <h2 className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-white/55">
               Contact
             </h2>
-            <p className="text-[14px] leading-[1.65] text-white/75">
-              Submit project briefs and partnership enquiries through our
-              structured online desk.
-            </p>
-            <div className="space-y-2 pt-1">
+            <div className="space-y-2.5">
+              <a
+                href={`mailto:${SITE_CONFIG.contactEmail}`}
+                className="block text-[14px] font-semibold text-white hover:text-[#79C4EC] transition-colors break-all"
+              >
+                {SITE_CONFIG.contactEmail}
+              </a>
+              <p className="text-[13.5px] leading-[1.6] text-white/70">
+                Direct email for project briefs, authority discussions and
+                partnership introductions.
+              </p>
+            </div>
+            <div className="pt-1">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-white hover:text-[#79C4EC] transition-colors"
+                className="inline-flex items-center gap-1.5 text-[14px] font-medium text-white/85 hover:text-white transition-colors"
               >
-                Project Enquiry Desk
+                Project Enquiry Form
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
-              <p className="font-mono text-[12px] text-white/55">
-                {SITE_CONFIG.domain}
-              </p>
             </div>
           </div>
         </div>
