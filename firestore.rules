@@ -1,0 +1,224 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// This security rules file assumes the following data structures
+// for the VYOMWAY corporate website (vyomway.com):
+//
+// Collection: enquiries
+// Document ID: Auto-generated ID or referenceId ({enquiryId})
+// Access Model:
+//   - Public/unauthenticated visitors: CREATE only (strictly validated).
+//     No read, list, update, or delete access (protects submitter PII).
+//   - Authenticated non-admin users: CREATE only (strictly validated).
+//     No read, list, update, or delete access.
+//   - Admin users (custom claim `request.auth.token.admin == true`) or
+//     server-side Firebase Admin SDK: read, update (validated, immutable
+//     fields preserved), and delete.
+//
+// Fields:
+//   - referenceId: string (required, immutable, 6..40 chars) - unique enquiry reference ID
+//   - name: string (required, 2..120 chars) - submitter full name (PII)
+//   - organisation: string (required, 2..160 chars) - company or agency name
+//   - designation: string (required, 2..120 chars) - submitter role/title
+//   - businessEmail: string (required, 5..254 chars, valid email format) - business email (PII)
+//   - phone: string (optional, 0..30 chars) - optional contact phone number (PII)
+//   - category: string (required, enum: 'developer_township' | 'government_public' | 'engineering_epc' | 'general')
+//   - routedTo: string (required, enum paired 1:1 with category:
+//       'developer_township' -> 'projects@vyomway.com',
+//       'government_public'  -> 'government@vyomway.com',
+//       'engineering_epc'    -> 'partners@vyomway.com',
+//       'general'            -> 'info@vyomway.com')
+//   - projectLocation: string (required, 2..160 chars) - city/region/corridor
+//   - projectDescription: string (required, 10..4000 chars) - project scope/enquiry details
+//   - status: string (required; must equal 'new' on create;
+//       allowed values: 'new' | 'in_review' | 'contacted' | 'responded' | 'closed' | 'archived')
+//   - source: string (required, immutable; must equal 'vyomway.com')
+//   - createdAt: timestamp (required, immutable; must equal request.time on create)
+//
+// All other collections and subcollections are denied by default.
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the request is from an authenticated Firebase Auth user
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if the authenticated user holds a server-minted admin custom claim
+    function isAdmin() {
+      return isAuthenticated() &&
+             ('admin' in request.auth.token) &&
+             request.auth.token.admin == true;
+    }
+
+    // Check if the authenticated user owns a user-scoped resource
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Verify uid field has not been spoofed on create
+    function uidUnchanged() {
+      return !('uid' in request.resource.data) ||
+             (isAuthenticated() && request.resource.data.uid == request.auth.uid);
+    }
+
+    // Verify uid field is not modified on update
+    function uidNotModified() {
+      return !('uid' in request.resource.data) ||
+             request.resource.data.uid == resource.data.uid;
+    }
+
+    // Validate that the document contains only allowed fields
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    // Validate that all required fields exist
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    // Validate that immutable fields have not been modified on update
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // Validate a required string field's trimmed minimum length and raw maximum length
+    function validStringLength(data, field, minLen, maxLen) {
+      return data[field] is string &&
+             data[field].trim().size() >= minLen &&
+             data[field].size() <= maxLen;
+    }
+
+    // Validate an optional string field (if present, must be a string within length bounds)
+    function isValidOptionalString(data, field, minLen, maxLen) {
+      return !(field in data) ||
+             (data[field] is string &&
+              data[field].size() >= minLen &&
+              data[field].size() <= maxLen);
+    }
+
+    // Validate business email string length and basic email format
+    function isValidEmail(email) {
+      return email is string &&
+             email.size() >= 5 &&
+             email.size() <= 254 &&
+             email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$');
+    }
+
+    // Validate enquiry category and enforce strict 1:1 category-to-routedTo consistency
+    function isValidCategoryRouting(category, routedTo) {
+      return category is string &&
+             routedTo is string &&
+             (
+               (category == 'developer_township' && routedTo == 'projects@vyomway.com') ||
+               (category == 'government_public' && routedTo == 'government@vyomway.com') ||
+               (category == 'engineering_epc' && routedTo == 'partners@vyomway.com') ||
+               (category == 'general' && routedTo == 'info@vyomway.com')
+             );
+    }
+
+    // Validate allowed lifecycle status values for an enquiry
+    function isValidEnquiryStatus(status) {
+      return status is string &&
+             status in ['new', 'in_review', 'contacted', 'responded', 'closed', 'archived'];
+    }
+
+    // ===============================================================
+    // Domain Validators (Called in BOTH create and update rules)
+    // ===============================================================
+
+    function isValidEnquiry(data) {
+      let allowedFields = [
+        'referenceId',
+        'name',
+        'organisation',
+        'designation',
+        'businessEmail',
+        'phone',
+        'category',
+        'routedTo',
+        'projectLocation',
+        'projectDescription',
+        'status',
+        'source',
+        'createdAt'
+      ];
+      let requiredFields = [
+        'referenceId',
+        'name',
+        'organisation',
+        'designation',
+        'businessEmail',
+        'category',
+        'routedTo',
+        'projectLocation',
+        'projectDescription',
+        'status',
+        'source',
+        'createdAt'
+      ];
+
+      return hasOnlyAllowedFields(data, allowedFields) &&
+             hasRequiredFields(data, requiredFields) &&
+             validStringLength(data, 'referenceId', 6, 40) &&
+             validStringLength(data, 'name', 2, 120) &&
+             validStringLength(data, 'organisation', 2, 160) &&
+             validStringLength(data, 'designation', 2, 120) &&
+             isValidEmail(data.businessEmail) &&
+             isValidOptionalString(data, 'phone', 0, 30) &&
+             isValidCategoryRouting(data.category, data.routedTo) &&
+             validStringLength(data, 'projectLocation', 2, 160) &&
+             validStringLength(data, 'projectDescription', 10, 4000) &&
+             isValidEnquiryStatus(data.status) &&
+             data.source is string &&
+             data.source == 'vyomway.com' &&
+             data.createdAt is timestamp;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Corporate contact enquiries submitted from vyomway.com
+    match /enquiries/{enquiryId} {
+      // Enquiries contain PII; only admins (or server-side Admin SDK) may read or list them.
+      allow read: if isAdmin();
+
+      // Public submission allowed only when strictly matching the enquiry schema,
+      // initial status, category-to-routing mapping, length limits, and server timestamp.
+      allow create: if enquiryId.size() >= 1 &&
+                       enquiryId.size() <= 128 &&
+                       isValidEnquiry(request.resource.data) &&
+                       request.resource.data.status == 'new' &&
+                       request.resource.data.createdAt == request.time;
+
+      // Only admins may update enquiries; full schema validation and immutable field locks apply.
+      allow update: if isAdmin() &&
+                       isValidEnquiry(request.resource.data) &&
+                       areImmutableFieldsUnchanged(['referenceId', 'source', 'createdAt']);
+
+      // Only admins may delete enquiries.
+      allow delete: if isAdmin();
+    }
+
+    // ===============================================================
+    // Default Deny-All Rule
+    // ===============================================================
+
+    // Deny all read and write access to any unspecified collections or subcollections.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
