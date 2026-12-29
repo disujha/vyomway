@@ -36,7 +36,7 @@
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
     color: #082B55;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.028em;
   }
 
   :focus-visible {
@@ -48,14 +48,62 @@
 /* Subtle architectural entrance transitions */
 .reveal-base {
   opacity: 0;
-  transform: translateY(12px);
-  transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
-              transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(14px);
+  transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Horizontal editorial showcase scrollbar styling */
+.editorial-track {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.editorial-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Clean architectural Leaflet overrides */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: #F4F6F8;
+}
+
+.atlas-osm-fallback .leaflet-tile-pane {
+  filter: saturate(0.28) contrast(0.95) brightness(1.03);
+}
+
+.leaflet-control-zoom {
+  border: 1px solid #E3E8ED !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.leaflet-control-zoom a {
+  border-radius: 0 !important;
+  color: #082B55 !important;
+  font-weight: 600;
+}
+
+.leaflet-control-zoom a:hover {
+  background-color: #F4F6F8 !important;
+}
+
+.leaflet-tooltip {
+  border-radius: 0 !important;
+  border: 1px solid #082B55 !important;
+  background-color: #FFFFFF !important;
+  color: #082B55 !important;
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 8px;
+  box-shadow: 0 2px 8px rgba(8, 43, 85, 0.12) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

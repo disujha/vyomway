@@ -21,27 +21,48 @@ export const PROJECT_STAGES = [
 ] as const;
 
 export const REQUIREMENT_NATURES = [
-  { value: "metro_connectivity", label: "Metro Connectivity" },
-  { value: "elevated_walkway_skywalk", label: "Elevated Walkway / Skywalk" },
+  { value: "metro_connectivity", label: "Direct Metro Connectivity" },
+  { value: "elevated_walkway_skywalk", label: "FOB / Skywalk / Elevated Walkway" },
   {
     value: "integrated_access_infrastructure",
-    label: "Integrated Access Infrastructure",
+    label: "Covered Walkway / Integrated Development Access",
   },
   {
     value: "automated_passenger_system",
-    label: "Automated Passenger System",
+    label: "Automated Passenger / Guided System",
   },
-  { value: "custom_infrastructure", label: "Custom Infrastructure" },
+  { value: "custom_infrastructure", label: "Redevelopment / Mixed-Use Access" },
   {
     value: "engineering_epc_partnership",
-    label: "Engineering / EPC Partnership",
+    label: "Engineering / Consultant / EPC Collaboration",
   },
   { value: "other", label: "Other" },
+] as const;
+
+export const DEVELOPER_REQUEST_INTENTS = [
+  { value: "initial_discussion", label: "Initial discussion" },
+  { value: "site_walkthrough", label: "Site walkthrough" },
+  {
+    value: "preliminary_connectivity_assessment",
+    label: "Preliminary connectivity assessment",
+  },
+  { value: "paid_feasibility_proposal", label: "Paid feasibility proposal" },
+] as const;
+
+export const PREFERRED_CONTACT_METHODS = [
+  { value: "email", label: "Work email" },
+  { value: "phone", label: "Phone call" },
+  { value: "video_meeting", label: "Video meeting" },
+  { value: "in_person", label: "In-person meeting" },
 ] as const;
 
 export type OrganisationTypeValue = (typeof ORGANISATION_TYPES)[number]["value"];
 export type ProjectStageValue = (typeof PROJECT_STAGES)[number]["value"];
 export type RequirementNatureValue = (typeof REQUIREMENT_NATURES)[number]["value"];
+export type DeveloperRequestIntentValue =
+  (typeof DEVELOPER_REQUEST_INTENTS)[number]["value"];
+export type PreferredContactMethodValue =
+  (typeof PREFERRED_CONTACT_METHODS)[number]["value"];
 
 export const enquirySchema = z.object({
   fullName: z
@@ -52,7 +73,7 @@ export const enquirySchema = z.object({
   organisation: z
     .string()
     .trim()
-    .min(2, "Please enter your organisation name.")
+    .min(2, "Please enter your company or organisation name.")
     .max(160, "Organisation name must not exceed 160 characters."),
   designation: z
     .string()
@@ -73,21 +94,23 @@ export const enquirySchema = z.object({
       /^[0-9+\-\s()]+$/,
       "Contact number may contain only digits, spaces, +, -, and parentheses."
     ),
-  organisationType: z.enum(
-    [
-      "real_estate_developer",
-      "township_commercial",
-      "government_public_authority",
-      "metro_transport_organisation",
-      "engineering_consultant",
-      "epc_contractor",
-      "technology_provider",
-      "other",
-    ],
-    {
-      errorMap: () => ({ message: "Please select your organisation type." }),
-    }
-  ),
+  organisationType: z
+    .enum(
+      [
+        "real_estate_developer",
+        "township_commercial",
+        "government_public_authority",
+        "metro_transport_organisation",
+        "engineering_consultant",
+        "epc_contractor",
+        "technology_provider",
+        "other",
+      ],
+      {
+        errorMap: () => ({ message: "Please select your organisation type." }),
+      }
+    )
+    .default("real_estate_developer"),
   projectLocation: z
     .string()
     .trim()
@@ -96,8 +119,14 @@ export const enquirySchema = z.object({
   projectName: z
     .string()
     .trim()
-    .min(2, "Please enter the development or project name.")
-    .max(160, "Development or project name must not exceed 160 characters."),
+    .min(2, "Please enter the development or property name.")
+    .max(160, "Development or property name must not exceed 160 characters."),
+  metroStation: z
+    .string()
+    .trim()
+    .max(160, "Metro station name must not exceed 160 characters.")
+    .optional()
+    .default(""),
   requirementNature: z.enum(
     [
       "metro_connectivity",
@@ -110,35 +139,51 @@ export const enquirySchema = z.object({
     ],
     {
       errorMap: () => ({
-        message: "Please select the nature of the connectivity requirement.",
+        message: "Please select the type of connectivity interest.",
       }),
     }
   ),
+  requestIntent: z
+    .enum([
+      "initial_discussion",
+      "site_walkthrough",
+      "preliminary_connectivity_assessment",
+      "paid_feasibility_proposal",
+    ])
+    .optional()
+    .default("initial_discussion"),
+  preferredContactMethod: z
+    .enum(["email", "phone", "video_meeting", "in_person"])
+    .optional()
+    .default("email"),
+  proposalReferenceId: z.string().trim().max(120).optional().default(""),
   approxDistance: z
     .string()
     .trim()
     .max(100, "Approximate distance note must not exceed 100 characters.")
     .optional()
     .default(""),
-  projectStage: z.enum(
-    [
-      "concept_early_planning",
-      "development_planning",
-      "design_stage",
-      "existing_development",
-      "tender_implementation",
-      "general_enquiry",
-    ],
-    {
-      errorMap: () => ({ message: "Please select the current project stage." }),
-    }
-  ),
+  projectStage: z
+    .enum(
+      [
+        "concept_early_planning",
+        "development_planning",
+        "design_stage",
+        "existing_development",
+        "tender_implementation",
+        "general_enquiry",
+      ],
+      {
+        errorMap: () => ({ message: "Please select the current project stage." }),
+      }
+    )
+    .default("concept_early_planning"),
   description: z
     .string()
     .trim()
     .min(
       10,
-      "Please describe your connectivity requirement (at least 10 characters)."
+      "Please share a brief description of your connectivity objective (at least 10 characters)."
     )
     .max(4000, "Description must not exceed 4,000 characters."),
   website: z.string().max(0).optional().default(""),
@@ -162,5 +207,14 @@ export function getProjectStageLabel(value: ProjectStageValue): string {
 export function getRequirementNatureLabel(value: RequirementNatureValue): string {
   return (
     REQUIREMENT_NATURES.find((item) => item.value === value)?.label || "Other"
+  );
+}
+
+export function getDeveloperRequestIntentLabel(
+  value: DeveloperRequestIntentValue
+): string {
+  return (
+    DEVELOPER_REQUEST_INTENTS.find((item) => item.value === value)?.label ||
+    "Initial discussion"
   );
 }

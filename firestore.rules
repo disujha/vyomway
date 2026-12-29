@@ -50,6 +50,20 @@ rules_version = '2';
 //   - source: string (required, immutable; must equal 'vyomway.com')
 //   - createdAt: timestamp (required, immutable; must equal request.time on create)
 //
+// Community Participation & Project Engagement Collections (SERVER-SIDE ADMIN SDK ONLY):
+// All public reads and writes for the 6 engagement collections below occur exclusively
+// through server-side Next.js API routes (/api/engagement/*) using the Firebase Admin SDK,
+// and moderation is governed by the authoritative UCI ruleset in VyomWay_UCI. Direct
+// client-side Firestore access from vyomway.com is strictly denied to protect submitter
+// PII (privateContact, reporterContact, contactDetails, reporterHash) and prevent
+// client-side counter or reaction tampering:
+//   - publicProjectReactions/{reactionId}         — DENIED for all client SDKs
+//   - publicProjectComments/{commentId}           — DENIED for all client SDKs (contains privateContact PII)
+//   - publicConnectivityReports/{reportId}        — DENIED for all client SDKs (contains reporterContact PII)
+//   - publicParticipationLeads/{leadId}           — DENIED for all client SDKs (contains contactDetails PII)
+//   - publicEngagementSummaries/{projectId}       — DENIED for all client SDKs (Admin SDK transactional counters)
+//   - publicEngagementAbuseReports/{abuseReportId} — DENIED for all client SDKs (contains reporterHash)
+//
 // All other collections and subcollections are denied by default.
 //
 // ===============================================================
@@ -262,6 +276,41 @@ service cloud.firestore {
 
       // Only admins may delete enquiries.
       allow delete: if isAdmin();
+    }
+
+    // ===============================================================
+    // Community Participation & Project Engagement Collections
+    // (Server-side Firebase Admin SDK ONLY — all direct client access DENIED)
+    // ===============================================================
+
+    // Public support reactions — transactional Admin SDK writes only
+    match /publicProjectReactions/{reactionId} {
+      allow read, write: if false;
+    }
+
+    // Community improvement suggestions — contains privateContact PII; sanitized via /api/engagement/[projectId]
+    match /publicProjectComments/{commentId} {
+      allow read, write: if false;
+    }
+
+    // Public connectivity issue reports — contains reporterContact PII; server-side Admin SDK only
+    match /publicConnectivityReports/{reportId} {
+      allow read, write: if false;
+    }
+
+    // Developer & housing society participation leads — contains contactDetails PII; server-side Admin SDK only
+    match /publicParticipationLeads/{leadId} {
+      allow read, write: if false;
+    }
+
+    // Aggregated project engagement summaries — transactional Admin SDK writes only; read via /api/engagement/[projectId]
+    match /publicEngagementSummaries/{projectId} {
+      allow read, write: if false;
+    }
+
+    // Abuse/flag reports on published contributions — contains reporterHash; server-side Admin SDK only
+    match /publicEngagementAbuseReports/{abuseReportId} {
+      allow read, write: if false;
     }
 
     // ===============================================================

@@ -289,13 +289,15 @@ export function ContactForm() {
             <p className="font-semibold">{submitError.message}</p>
             {submitError.isBackendNotReady && (
               <p className="text-[13px] text-graphite">
-                Administrator setup required: Enable Cloud Firestore on the{" "}
-                <code className="font-mono text-navy">vyomway</code> Firebase
-                project and deploy{" "}
-                <code className="font-mono text-navy">firestore.rules</code>, or
-                configure <code className="font-mono text-navy">RESEND_API_KEY</code>{" "}
-                / <code className="font-mono text-navy">ENQUIRY_WEBHOOK_URL</code>{" "}
-                in <code className="font-mono text-navy">/api/enquiries</code>.
+                Our online enquiry register is temporarily unavailable. Please
+                write directly to{" "}
+                <a
+                  href="mailto:enquiry@vyomway.com"
+                  className="font-semibold text-navy underline"
+                >
+                  enquiry@vyomway.com
+                </a>{" "}
+                with your project location and requirement.
               </p>
             )}
           </div>

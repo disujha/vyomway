@@ -1,97 +1,72 @@
+"use client";
+
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { ArrowUpRight } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { SITE_CONFIG } from "@/lib/site-config";
 
-const FOOTER_SOLUTIONS = [
-  { label: "Elevated Walkways & Skywalks", href: "/solutions#elevated-walkways" },
-  { label: "Integrated Access Infrastructure", href: "/solutions#integrated-access" },
-  { label: "Automated Passenger Systems", href: "/solutions#automated-systems" },
-  { label: "Ropeways & Guided Transport", href: "/solutions#ropeways-guided" },
-  { label: "Hybrid & Custom Infrastructure", href: "/solutions#custom-infrastructure" },
-  { label: "Compare Solutions", href: "/compare-solutions" },
+const EXPLORE_LINKS = [
+  { label: "Connectivity Atlas", href: "/atlas" },
+  { label: "Metro Stations", href: "/stations" },
+  { label: "Published Opportunities", href: "/opportunities" },
+  { label: "Connectivity Solutions", href: "/solutions" },
+  { label: "Documented Precedents", href: "/precedents" },
 ];
 
-const FOOTER_EXPLORE = [
+const AUDIENCE_LINKS = [
   { label: "For Developers", href: "/developers" },
-  { label: "Our Approach", href: "/approach" },
-  { label: "Public Infrastructure", href: "/public-infrastructure" },
-  { label: "About VYOMWAY", href: "/about" },
-  { label: "Partnerships", href: "/partnerships" },
+  { label: "For Communities", href: "/participate" },
+  { label: "Public Infrastructure Context", href: "/public-infrastructure" },
+  { label: "Project Development Process", href: "/project-development" },
+  { label: "Specialist Collaboration", href: "/partnerships" },
 ];
 
-const FOOTER_ENQUIRIES = [
-  {
-    label: "Discuss a Development",
-    href: "/contact?orgType=real_estate_developer&requirement=metro_connectivity",
-  },
-  {
-    label: "Public Infrastructure Enquiry",
-    href: "/contact?orgType=government_public_authority&requirement=metro_connectivity",
-  },
-  {
-    label: "Engineering & EPC Partnerships",
-    href: "/contact?orgType=epc_contractor&requirement=engineering_epc_partnership",
-  },
-  {
-    label: "General Enquiry",
-    href: "/contact",
-  },
+const INITIATIVE_LINKS = [
+  { label: "About VYOMWAY", href: "/about" },
+  { label: "Our Approach", href: "/approach" },
+  { label: "Compare Solutions", href: "/compare-solutions" },
+  { label: "Discuss a Development", href: "/contact" },
 ];
 
 export function Footer() {
+  const pathname = usePathname();
+  if (pathname?.startsWith("/proposal/")) {
+    return null;
+  }
+
   const year = new Date().getFullYear();
 
   return (
     <footer className="bg-navy text-white border-t border-white/10">
-      <div className="mx-auto max-w-[1220px] px-5 sm:px-8 py-16 lg:py-20">
-        {/* Five-Column Institutional Footer */}
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12">
-          {/* Column 1: VYOMWAY */}
-          <div className="sm:col-span-2 lg:col-span-4 space-y-5 pr-4">
-            <BrandLogo variant="dark" showDescriptor={false} size="footer" />
-            <p className="font-heading text-[16px] font-semibold text-white">
+      <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10 py-16 lg:py-24">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+          {/* Brand Column */}
+          <div className="lg:col-span-4 space-y-6 pr-4">
+            <BrandLogo variant="dark" showDescriptor size="footer" />
+            <p className="font-heading text-[22px] font-semibold leading-[1.3] text-white max-w-sm">
               {SITE_CONFIG.tagline}
             </p>
-            <p className="text-[14.5px] leading-[1.7] text-white/72 max-w-xs">
-              Urban infrastructure and mobility solutions connecting
-              developments with the wider city.
+            <p className="text-[14.5px] leading-[1.7] text-white/70 max-w-sm">
+              Better connections between Metro stations and the places people
+              need to reach across Mumbai.
             </p>
-            <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-white/55">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/50">
               {SITE_CONFIG.parentAttribution}
             </p>
           </div>
 
-          {/* Column 2: Solutions */}
+          {/* Explore */}
           <div className="lg:col-span-2 space-y-4">
-            <h2 className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-white/55">
-              Solutions
-            </h2>
-            <ul className="space-y-2.5">
-              {FOOTER_SOLUTIONS.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="text-[14px] leading-snug text-white/80 hover:text-white transition-colors"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Column 3: Explore */}
-          <div className="lg:col-span-2 space-y-4">
-            <h2 className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-white/55">
+            <h2 className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-white/45">
               Explore
             </h2>
-            <ul className="space-y-2.5">
-              {FOOTER_EXPLORE.map((item) => (
+            <ul className="space-y-3">
+              {EXPLORE_LINKS.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-[14px] leading-snug text-white/80 hover:text-white transition-colors"
+                    className="text-[14px] text-white/80 hover:text-white transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -100,17 +75,17 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Column 4: Project Enquiries */}
-          <div className="lg:col-span-2 space-y-4">
-            <h2 className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-white/55">
-              Project Enquiries
+          {/* Audiences */}
+          <div className="lg:col-span-3 space-y-4">
+            <h2 className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-white/45">
+              Working Together
             </h2>
-            <ul className="space-y-2.5">
-              {FOOTER_ENQUIRIES.map((item) => (
-                <li key={item.label}>
+            <ul className="space-y-3">
+              {AUDIENCE_LINKS.map((item) => (
+                <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-[14px] leading-snug text-white/80 hover:text-white transition-colors"
+                    className="text-[14px] text-white/80 hover:text-white transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -119,53 +94,58 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Column 5: Contact (Verified channels only) */}
-          <div className="lg:col-span-2 space-y-4">
-            <h2 className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-white/55">
-              Contact
-            </h2>
-            <div className="space-y-2.5">
+          {/* Initiative & Direct Contact */}
+          <div className="lg:col-span-3 space-y-6">
+            <div className="space-y-4">
+              <h2 className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-white/45">
+                Initiative
+              </h2>
+              <ul className="space-y-3">
+                {INITIATIVE_LINKS.map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      className="text-[14px] text-white/80 hover:text-white transition-colors"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="pt-4 border-t border-white/12 space-y-2">
+              <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-white/45">
+                Direct Enquiries
+              </p>
               <a
                 href={`mailto:${SITE_CONFIG.contactEmail}`}
-                className="block text-[14px] font-semibold text-white hover:text-[#79C4EC] transition-colors break-all"
+                className="inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-white hover:text-[#79C4EC] transition-colors break-all"
               >
-                {SITE_CONFIG.contactEmail}
+                <span>{SITE_CONFIG.contactEmail}</span>
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               </a>
-              <p className="text-[13.5px] leading-[1.6] text-white/70">
-                Direct email for project briefs, authority discussions and
-                partnership introductions.
-              </p>
-            </div>
-            <div className="pt-1">
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-1.5 text-[14px] font-medium text-white/85 hover:text-white transition-colors"
-              >
-                Project Enquiry Form
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Link>
             </div>
           </div>
         </div>
 
-        {/* Bottom Legal & Attribution Bar */}
-        <div className="mt-14 pt-7 border-t border-white/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[13px] text-white/60">
+        {/* Independence & Legal Bar */}
+        <div className="mt-16 pt-8 border-t border-white/12 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-[12.5px] text-white/55">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <span>
               &copy; {year} {SITE_CONFIG.brand}. All rights reserved.
             </span>
-            <Link
-              href="/privacy"
-              className="hover:text-white transition-colors"
-            >
-              Privacy Policy
+            <Link href="/privacy" className="hover:text-white transition-colors">
+              Privacy
             </Link>
             <Link href="/terms" className="hover:text-white transition-colors">
               Terms
             </Link>
           </div>
-          <p className="text-white/55">
-            {SITE_CONFIG.parentAttribution}
+          <p className="max-w-xl md:text-right leading-relaxed">
+            VYOMWAY is an independent urban connectivity initiative by{" "}
+            {SITE_CONFIG.parentCompany} and is not an agency of MMRDA, BMC, or
+            any government body.
           </p>
         </div>
       </div>

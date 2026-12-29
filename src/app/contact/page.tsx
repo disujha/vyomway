@@ -1,13 +1,12 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Building2, Landmark, Handshake, ShieldCheck, Mail } from "lucide-react";
-import { ContactForm } from "@/components/ContactForm";
+import { DeveloperMeetingForm } from "@/components/DeveloperMeetingForm";
 import { SITE_CONFIG } from "@/lib/site-config";
 
 export const metadata: Metadata = {
-  title: "Contact — Discuss a Connectivity Project",
+  title: "Contact — Discuss a Development & Request a Meeting",
   description:
-    "Submit a structured connectivity project enquiry to VYOMWAY for residential townships, commercial developments, public infrastructure discussions, or engineering and EPC partnerships.",
+    "Request a developer discussion, site walkthrough, preliminary Metro connectivity assessment, or paid feasibility proposal with VYOMWAY.",
   alternates: { canonical: "/contact" },
 };
 
@@ -62,17 +61,12 @@ export default function ContactPage() {
       <section className="bg-light-grey py-16 lg:py-24">
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-            {/* Upgraded 12-Field Form */}
+            {/* Developer Meeting Enquiry Workflow */}
             <div className="lg:col-span-7 xl:col-span-8">
-              <Suspense
-                fallback={
-                  <div className="bg-white border border-border-grey p-10 text-[15px] text-graphite">
-                    Loading project enquiry form...
-                  </div>
-                }
-              >
-                <ContactForm />
-              </Suspense>
+              <DeveloperMeetingForm
+                heading="Discuss a Development With VYOMWAY"
+                subheading="Share your property, location, and nearest Metro station to request an initial discussion, site walkthrough, preliminary connectivity assessment, or paid feasibility proposal."
+              />
             </div>
 
             {/* Institutional Discussion Guide */}

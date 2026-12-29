@@ -7,7 +7,7 @@ import "./globals.css";
 
 const manrope = Manrope({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
   variable: "--font-manrope",
   display: "swap",
 });
@@ -35,25 +35,20 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
   title: {
-    default:
-      "VYOMWAY — Urban Infrastructure & Mobility | Connecting Places. Moving Cities.",
+    default: "VYOMWAY — Better Metro Connectivity for Mumbai",
     template: "%s | VYOMWAY — Urban Infrastructure & Mobility",
   },
   description:
-    "VYOMWAY helps developers and urban stakeholders plan and integrate elevated pedestrian links, access infrastructure, and mobility connections between developments and public transport networks.",
+    "The Metro is only part of the journey. VYOMWAY helps connect the places where Mumbai lives and works to the Metro network through better pedestrian infrastructure.",
   applicationName: SITE_CONFIG.brand,
   keywords: [
-    "urban infrastructure solutions India",
-    "metro station connectivity",
-    "metro last-mile connectivity infrastructure",
-    "elevated pedestrian walkways",
-    "urban skywalk infrastructure",
-    "township connectivity solutions",
-    "integrated pedestrian infrastructure",
-    "commercial development connectivity",
-    "automated passenger transportation systems",
-    "urban mobility infrastructure",
-    "infrastructure project development",
+    "Mumbai Metro pedestrian connectivity",
+    "Metro connectivity for commercial developments",
+    "FOB development Mumbai",
+    "skywalk development",
+    "covered pedestrian walkways",
+    "Metro station access Mumbai",
+    "pedestrian infrastructure project development",
     "VYOMWAY",
     "Rethela Technology",
   ],
@@ -81,9 +76,9 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: SITE_CONFIG.url,
     siteName: `${SITE_CONFIG.brand} — ${SITE_CONFIG.descriptor}`,
-    title: "VYOMWAY — Urban Infrastructure & Mobility",
+    title: "VYOMWAY — The Metro is only part of the journey.",
     description:
-      "Connect Your Development to the Metro. Problem-first urban connectivity infrastructure and project integration.",
+      "Better connections between Metro stations and the places people need to reach. Connecting Places. Moving Cities.",
     images: [
       {
         url: SITE_CONFIG.ogImage,
@@ -95,9 +90,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "VYOMWAY — Urban Infrastructure & Mobility",
+    title: "VYOMWAY — The Metro is only part of the journey.",
     description:
-      "Connecting Places. Moving Cities. Integrated connectivity infrastructure for real-estate developments and urban transport networks.",
+      "Better connections between Metro stations and the places people need to reach. Connecting Places. Moving Cities.",
     images: [SITE_CONFIG.ogImage],
   },
   robots: {
@@ -126,7 +121,7 @@ export default function RootLayout({
     logo: `${SITE_CONFIG.url}/icon-512.png`,
     slogan: SITE_CONFIG.tagline,
     description:
-      "Urban infrastructure and mobility project development organisation connecting residential developments, commercial destinations, metro stations, and public transport networks.",
+      "An urban infrastructure and mobility initiative focused on improving pedestrian connectivity between Metro stations, residential communities, commercial developments, and surrounding neighbourhoods in Mumbai.",
     parentOrganization: {
       "@type": "Organization",
       name: SITE_CONFIG.parentCompany,

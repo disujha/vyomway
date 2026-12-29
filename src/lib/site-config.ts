@@ -2,6 +2,8 @@ export const SITE_CONFIG = {
   brand: "VYOMWAY",
   descriptor: "URBAN INFRASTRUCTURE & MOBILITY",
   tagline: "Connecting Places. Moving Cities.",
+  positioning:
+    "Better connections between Metro stations and the places people need to reach.",
   parentCompany: "Rethela Technology",
   parentAttribution: "A venture of Rethela Technology.",
   domain: "vyomway.com",
@@ -10,73 +12,21 @@ export const SITE_CONFIG = {
   ogImage: "/og-image-1200x630.png",
 } as const;
 
-export interface NavChild {
-  label: string;
-  href: string;
-  description: string;
-  group?: string;
-}
-
 export interface NavItem {
   label: string;
   href: string;
-  children?: NavChild[];
 }
 
-export const SOLUTION_NAV_CHILDREN: NavChild[] = [
-  {
-    group: "Connectivity Infrastructure",
-    label: "Elevated Walkways & Skywalks",
-    href: "/solutions#elevated-walkways",
-    description: "Pedestrian bridges and covered elevated links",
-  },
-  {
-    group: "Connectivity Infrastructure",
-    label: "Integrated Access Infrastructure",
-    href: "/solutions#integrated-access",
-    description: "Lifts, escalators, travellators and access terminals",
-  },
-  {
-    group: "Passenger Transport Systems",
-    label: "Automated Passenger Systems",
-    href: "/solutions#automated-systems",
-    description: "Site-dependent automated passenger cabin concepts",
-  },
-  {
-    group: "Passenger Transport Systems",
-    label: "Ropeways & Specialised Guided Transport",
-    href: "/solutions#ropeways-guided",
-    description: "Guided transport and ropeway-based corridor evaluation",
-  },
-  {
-    group: "Integrated Project Solutions",
-    label: "Hybrid & Custom Connectivity Infrastructure",
-    href: "/solutions#custom-infrastructure",
-    description: "Site-specific hybrid and multi-parcel infrastructure",
-  },
-];
-
-export const ABOUT_NAV_CHILDREN: NavChild[] = [
-  {
-    label: "About VYOMWAY",
-    href: "/about",
-    description: "Mission, values and project-development focus",
-  },
-];
-
+/**
+ * Aggressively simplified public navigation (5 items + 1 primary CTA).
+ * Zero internal UCI terminology or competing CTA clutter.
+ */
 export const NAV_ITEMS: NavItem[] = [
-  {
-    label: "Solutions",
-    href: "/solutions",
-    children: SOLUTION_NAV_CHILDREN,
-  },
+  { label: "Home", href: "/" },
+  { label: "Connectivity Atlas", href: "/atlas" },
   { label: "For Developers", href: "/developers" },
-  { label: "Our Approach", href: "/approach" },
-  {
-    label: "About",
-    href: "/about",
-    children: ABOUT_NAV_CHILDREN,
-  },
+  { label: "For Communities", href: "/participate" },
+  { label: "About", href: "/about" },
 ];
 
 export const BRAND_COLORS = {
