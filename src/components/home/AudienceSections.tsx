@@ -797,7 +797,7 @@ export function HomepageParticipationSection({
                 how Metro access can be improved.
               </p>
               <Link
-                href="/stations"
+                href="/atlas#station-studies"
                 className="inline-flex items-center gap-2.5 bg-energy-orange px-7 py-4 text-[15px] font-semibold text-white hover:bg-[#DC6F12] transition-colors"
               >
                 Explore and Participate
@@ -810,7 +810,7 @@ export function HomepageParticipationSection({
         <Reveal delayMs={80}>
           <div className="grid grid-cols-1 md:grid-cols-3 border-t border-navy/20">
             <Link
-              href="/stations"
+              href="/atlas#station-studies"
               className="group py-8 md:pr-8 border-b md:border-b-0 md:border-r border-border-grey space-y-3 block"
             >
               <span className="font-mono text-[11.5px] font-semibold text-energy-orange">

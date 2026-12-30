@@ -101,11 +101,11 @@ export default async function StationDetailPage(props: {
 
           <div className="relative mx-auto w-full max-w-[1380px] px-5 sm:px-8 lg:px-10 py-14 sm:py-18 space-y-6">
             <Link
-              href="/stations"
+              href="/atlas#station-studies"
               className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#79C4EC] hover:text-white transition-colors"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              All Mumbai Metro Stations
+              Back to Connectivity Atlas &amp; Station Studies
             </Link>
 
             <div className="flex flex-wrap items-center gap-2.5">

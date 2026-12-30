@@ -321,7 +321,7 @@ export function HorizontalMetroShowcase({
           </div>
 
           <Link
-            href="/stations"
+            href="/atlas#station-studies"
             className="inline-flex items-center gap-2 text-[14.5px] font-semibold text-navy hover:text-infra-blue transition-colors"
           >
             View all tracked Metro stations

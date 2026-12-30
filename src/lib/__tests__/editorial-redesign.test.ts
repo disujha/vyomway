@@ -35,12 +35,12 @@ describe("VYOMWAY Editorial Redesign — Catalog Governance, Navigation & Modera
     }
   });
 
-  it("enforces simplified 5-item public navigation without internal UCI terminology", () => {
+  it("enforces simplified 5-item public navigation with MetroLink and Solutions without internal UCI terminology", () => {
     expect(NAV_ITEMS.map((i) => i.label)).toEqual([
-      "Home",
+      "MetroLink",
+      "Solutions",
       "Connectivity Atlas",
       "For Developers",
-      "For Communities",
       "About",
     ]);
     for (const item of NAV_ITEMS) {

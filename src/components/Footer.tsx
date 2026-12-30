@@ -7,26 +7,25 @@ import { BrandLogo } from "@/components/BrandLogo";
 import { SITE_CONFIG } from "@/lib/site-config";
 
 const EXPLORE_LINKS = [
+  { label: "VYOMWAY MetroLink", href: "/metrolink" },
   { label: "Connectivity Atlas", href: "/atlas" },
-  { label: "Metro Stations", href: "/stations" },
-  { label: "Published Opportunities", href: "/opportunities" },
+  { label: "Station Studies", href: "/atlas#station-studies" },
   { label: "Connectivity Solutions", href: "/solutions" },
-  { label: "Documented Precedents", href: "/precedents" },
+  { label: "Compare Solutions", href: "/solutions#compare" },
 ];
 
 const AUDIENCE_LINKS = [
   { label: "For Developers", href: "/developers" },
+  { label: "Development Process", href: "/developers#process" },
   { label: "For Communities", href: "/participate" },
-  { label: "Public Infrastructure Context", href: "/public-infrastructure" },
-  { label: "Project Development Process", href: "/project-development" },
-  { label: "Specialist Collaboration", href: "/partnerships" },
+  { label: "Public Authorities", href: "/about#public-infrastructure" },
+  { label: "Specialist & EPC Partners", href: "/about#partnerships" },
 ];
 
 const INITIATIVE_LINKS = [
   { label: "About VYOMWAY", href: "/about" },
-  { label: "Our Approach", href: "/approach" },
-  { label: "Compare Solutions", href: "/compare-solutions" },
-  { label: "Discuss a Development", href: "/contact" },
+  { label: "Our Approach", href: "/about#approach" },
+  { label: "Discuss a Project", href: "/contact" },
 ];
 
 export function Footer() {

@@ -6,9 +6,9 @@ import { DeveloperMeetingForm } from "@/components/DeveloperMeetingForm";
 import { EDITORIAL_MUMBAI_STATIONS } from "@/lib/editorial-stations";
 
 export const metadata: Metadata = {
-  title: "For Developers — Metro Connectivity Opportunities",
+  title: "For Developers — Metro Connectivity & Project Development",
   description:
-    "Explore practical pedestrian connections between your property and Mumbai Metro stations — from initial site walkthroughs to feasibility coordination.",
+    "Explore practical pedestrian connections between your property and Mumbai Metro stations — from initial site walkthroughs through our six-stage owner-side development process.",
   alternates: { canonical: "/developers" },
 };
 
@@ -17,52 +17,64 @@ const DEVELOPER_BENEFITS = [
     index: "01",
     title: "Better access for residents, employees and visitors.",
     detail:
-      "Turn proximity on a map into a safe, legible, weather-protected everyday walk between the Metro concourse and your building entrance.",
+      "Turn map proximity into a safe, legible, weather-protected everyday walk between the Metro concourse and your building entrance.",
   },
   {
     index: "02",
-    title: "Improved integration with public transport.",
+    title: "Honest evaluation before capital commitment.",
     detail:
-      "Evaluate direct Metro tie-ins, covered walkways, foot overbridges, or upgraded streetscape approaches objectively for your exact site.",
+      "We compare upgraded streets, covered walkways, direct Metro tie-ins, FOBs, and skywalks objectively — without pushing a bridge where a street works better.",
   },
   {
     index: "03",
-    title: "A structured path from concept to feasibility.",
+    title: "One owner-side partner from concept to feasibility.",
     detail:
-      "Coordinate licensed structural engineers, architects, traffic planners, and statutory approval pathways before major capital commitment.",
+      "Coordinate licensed structural engineers, architects, traffic planners, and statutory approval pathways cleanly before tender or construction.",
   },
 ];
 
-const ENGAGEMENT_STEPS = [
+const DEVELOPMENT_STAGES = [
   {
     step: "01",
-    title: "Property and access assessment",
+    title: "Opportunity screening",
     detail:
-      "Inspect your development, nearest Metro station exits, walking routes, road crossings, and frontage constraints on the ground.",
+      "Review Metro station proximity, property scale, and major physical barriers to confirm whether an on-site assessment is worthwhile.",
+    output: "Clear screening brief separating verified site facts from assumptions.",
   },
   {
     step: "02",
-    title: "Connectivity alternatives",
+    title: "Site & route walkthrough",
     detail:
-      "Compare upgraded streets, covered walkways, direct Metro links, FOBs, and skywalks objectively — without assuming every site needs a bridge.",
+      "Walk the actual station exits, road crossings, footpaths, level differences, and property frontage conditions on the ground.",
+    output: "Documented pedestrian route observations and site constraints.",
   },
   {
     step: "03",
-    title: "Preliminary design and feasibility",
+    title: "Connectivity alternatives",
     detail:
-      "Develop architectural concepts, preliminary engineering briefs, demand context, and realistic cost frameworks with qualified specialists.",
+      "Frame and compare practical options — at-grade footpaths, covered walkways, direct links, FOBs, or skywalks — as preliminary concepts.",
+    output: "Comparative option set weighing usability, landings, and trade-offs.",
   },
   {
     step: "04",
-    title: "Engineering and authority coordination",
+    title: "Feasibility & cost framing",
     detail:
-      "Coordinate licensed structural engineers, surveyors, and the applicable Metro, municipal, and traffic approval pathway.",
+      "Coordinate surveys, preliminary structural inputs, pedestrian context, and realistic order-of-magnitude cost ranges with clear assumptions.",
+    output: "Structured feasibility pack and go/no-go decision inputs.",
   },
   {
     step: "05",
-    title: "Delivery planning and implementation coordination",
+    title: "Engineering & authority coordination",
     detail:
-      "Structure tender preparation, modular fabrication evaluation where suitable, quality control, and implementation coordination with qualified EPC partners.",
+      "Align licensed structural engineers, architects, Metro operators, municipal agencies, and utility owners around coherent submissions.",
+    output: "Technical briefs and statutory NOC requirement tracker.",
+  },
+  {
+    step: "06",
+    title: "Delivery planning & coordination",
+    detail:
+      "Support owner-side EPC tender preparation, modular fabrication evaluation where suitable, and site-interface coordination through handover.",
+    output: "Structured implementation roadmap with appointed EPC partners.",
   },
 ];
 
@@ -108,7 +120,7 @@ export default async function DevelopersPage(props: {
             </h1>
             <p className="text-[18px] sm:text-[20px] leading-[1.58] text-white/88 max-w-2xl">
               VYOMWAY works with developers and property owners to identify,
-              assess and develop suitable pedestrian connections to Metro
+              assess, and develop practical pedestrian connections to Metro
               infrastructure.
             </p>
             <div className="pt-2 flex flex-wrap items-center gap-4">
@@ -120,10 +132,10 @@ export default async function DevelopersPage(props: {
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
               <Link
-                href="/atlas"
+                href="/metrolink"
                 className="inline-flex items-center gap-2 border border-white/45 px-6 py-4 text-[15px] font-semibold text-white hover:bg-white hover:text-navy transition-colors"
               >
-                Explore Connectivity Atlas
+                Explore VYOMWAY MetroLink
               </Link>
             </div>
             <p className="pt-4 border-t border-white/15 font-mono text-[11px] text-white/65">
@@ -182,7 +194,6 @@ export default async function DevelopersPage(props: {
             ))}
           </div>
 
-          {/* Grounded Commercial Disclaimer */}
           <div className="border-l-4 border-navy bg-light-grey p-5 flex items-start gap-3">
             <Info
               className="h-5 w-5 text-navy shrink-0 mt-0.5"
@@ -199,42 +210,60 @@ export default async function DevelopersPage(props: {
         </div>
       </section>
 
-      {/* Four-Step Developer Journey */}
-      <section className="bg-light-grey py-20 lg:py-28 border-b border-border-grey">
+      {/* Six-Stage Owner-Side Project Development Process (Consolidated from /project-development) */}
+      <section
+        id="process"
+        className="bg-light-grey py-20 lg:py-28 border-b border-border-grey scroll-mt-20"
+      >
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10 space-y-12">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="max-w-2xl">
+            <div className="max-w-3xl">
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-infra-blue">
-                Owner-Side Coordination
+                Owner-Side Project Development &middot; Six Stages
               </p>
               <h2 className="mt-4 font-heading text-[34px] sm:text-[48px] font-bold leading-[1.06] tracking-[-0.03em] text-navy">
-                From initial site walk to structured feasibility.
+                From initial site walk to buildable project.
               </h2>
+              <p className="mt-4 text-[16.5px] leading-[1.62] text-graphite max-w-2xl">
+                Metro pedestrian connections stall when treated as quick
+                sketches or generic tenders. We manage the owner-side
+                progression cleanly before major capital is committed.
+              </p>
             </div>
             <Link
-              href="/project-development"
+              href="/about#governance"
               className="inline-flex items-center gap-2 text-[14.5px] font-semibold text-navy hover:text-energy-orange transition-colors shrink-0"
             >
-              Read full six-stage development framework
+              See role boundaries &amp; governance
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-5">
-            {ENGAGEMENT_STEPS.map((s) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {DEVELOPMENT_STAGES.map((s) => (
               <div
                 key={s.step}
-                className="bg-white border border-border-grey border-t-2 border-t-navy p-6 space-y-3"
+                className="bg-white border border-border-grey border-t-3 border-t-navy p-6 sm:p-7 flex flex-col justify-between gap-5"
               >
-                <span className="font-mono text-[11.5px] font-bold text-energy-orange">
-                  STAGE {s.step}
-                </span>
-                <h3 className="font-heading text-[20px] font-bold text-navy">
-                  {s.title}
-                </h3>
-                <p className="text-[14.5px] leading-[1.65] text-graphite">
-                  {s.detail}
-                </p>
+                <div className="space-y-2.5">
+                  <span className="font-mono text-[11.5px] font-bold text-energy-orange">
+                    STAGE {s.step}
+                  </span>
+                  <h3 className="font-heading text-[21px] font-bold text-navy">
+                    {s.title}
+                  </h3>
+                  <p className="text-[14.5px] leading-[1.65] text-graphite">
+                    {s.detail}
+                  </p>
+                </div>
+                <div className="pt-3.5 border-t border-border-grey">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-infra-blue font-semibold block">
+                    Key Output
+                  </span>
+                  <p className="mt-1 text-[13.5px] text-navy font-medium leading-snug">
+                    {s.output}
+                  </p>
+                </div>
               </div>
             ))}
           </div>
@@ -242,7 +271,10 @@ export default async function DevelopersPage(props: {
       </section>
 
       {/* Developer Enquiry Workflow */}
-      <section id="developer-enquiry" className="bg-white py-20 lg:py-28 scroll-mt-24">
+      <section
+        id="developer-enquiry"
+        className="bg-white py-20 lg:py-28 scroll-mt-24"
+      >
         <div className="mx-auto max-w-[940px] px-5 sm:px-8">
           <DeveloperMeetingForm
             defaultMetroStation={defaultStationName}

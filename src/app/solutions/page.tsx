@@ -4,6 +4,10 @@ import Link from "next/link";
 import { ArrowRight, AlertTriangle } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { CtaBand } from "@/components/CtaBand";
+import { SectionHeading } from "@/components/SectionHeading";
+import { Reveal } from "@/components/Reveal";
+import { SolutionComparisonFramework } from "@/components/SolutionComparisonFramework";
+import { SolutionSelectionDiagram } from "@/components/diagrams/TechnicalDiagrams";
 
 export const metadata: Metadata = {
   title: "Connectivity Solutions — FOBs, Skywalks & Direct Metro Access",
@@ -170,7 +174,16 @@ export default function SolutionsPage() {
                   at-grade footpath continuity, shaded walkways, upgraded
                   signalised crossings, or redesigned internal site circulation
                 </strong>
-                , we say so plainly during screening and feasibility.
+                , we say so plainly during screening and feasibility. Where
+                site conditions genuinely justify a grade-separated elevated
+                link, explore our flagship modular concept,{" "}
+                <Link
+                  href="/metrolink"
+                  className="font-semibold text-navy underline decoration-urban-green underline-offset-4 hover:text-infra-blue transition-colors"
+                >
+                  VYOMWAY MetroLink
+                </Link>
+                .
               </p>
             </div>
           </div>
@@ -187,17 +200,17 @@ export default function SolutionsPage() {
               className="bg-white border border-border-grey overflow-hidden scroll-mt-24"
             >
               <div className="grid grid-cols-1 lg:grid-cols-12">
-                <div className="lg:col-span-5 flex flex-col justify-between bg-light-grey/40 border-b lg:border-b-0 lg:border-r border-border-grey">
-                  <div className="relative aspect-[16/10] w-full overflow-hidden">
+                <div className="lg:col-span-5 flex flex-col bg-navy border-b lg:border-b-0 lg:border-r border-border-grey">
+                  <div className="relative aspect-[16/10] lg:aspect-auto lg:flex-1 lg:min-h-[420px] w-full overflow-hidden">
                     <Image
                       src={sol.image}
                       alt={`Illustrative preliminary concept of ${sol.title}`}
                       fill
                       sizes="(max-width: 1024px) 100vw, 42vw"
-                      className="object-cover"
+                      className="object-cover object-center"
                     />
                   </div>
-                  <p className="px-4 py-2.5 text-[11px] text-graphite border-t border-border-grey bg-white">
+                  <p className="px-4 py-2.5 text-[11px] text-graphite border-t border-border-grey bg-white shrink-0">
                     Illustrative preliminary concept — subject to site survey,
                     engineering assessment and statutory approvals.
                   </p>
@@ -271,14 +284,38 @@ export default function SolutionsPage() {
         </div>
       </section>
 
+      {/* Objective Pathway Comparison (Consolidated from /compare-solutions) */}
+      <section
+        id="compare"
+        className="bg-white border-t border-border-grey py-18 lg:py-24 scroll-mt-24"
+      >
+        <div className="mx-auto max-w-[1260px] px-5 sm:px-8 space-y-12">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Compare Infrastructure Pathways"
+              title="Choosing the Right Connection Without Product Bias."
+              description="No single structure fits every site. Suitability depends on distance, road barriers, passenger demand, right-of-way space, station geometry, approvals, and long-term maintenance."
+            />
+          </Reveal>
+
+          <Reveal delayMs={60}>
+            <SolutionComparisonFramework />
+          </Reveal>
+
+          <Reveal delayMs={90}>
+            <SolutionSelectionDiagram />
+          </Reveal>
+        </div>
+      </section>
+
       <CtaBand
         eyebrow="Next Step"
         headline="Unsure Which Connectivity Option Fits Your Site?"
         description="Start with an introductory discussion or preliminary site assessment to evaluate at-grade, covered, and elevated alternatives against real physical and statutory constraints."
-        primaryLabel="Discuss a Development"
+        primaryLabel="Discuss a Project"
         primaryHref="/contact"
-        secondaryLabel="Project Development Process"
-        secondaryHref="/project-development"
+        secondaryLabel="How Projects Proceed"
+        secondaryHref="/developers#process"
       />
     </>
   );

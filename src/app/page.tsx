@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { EditorialHero } from "@/components/home/EditorialHero";
 import { HorizontalMetroShowcase } from "@/components/home/HorizontalMetroShowcase";
+import { MetroLinkShowcase } from "@/components/home/MetroLinkShowcase";
 import {
   AuthoritiesEditorialSection,
   DevelopersEditorialSection,
@@ -103,6 +104,9 @@ export default async function HomePage() {
 
       {/* SECTION 07 — SOLUTIONS TYPOLOGY GALLERY */}
       <SolutionsEditorialSection />
+
+      {/* SECTION 07b — FLAGSHIP PRODUCT: VYOMWAY METROLINK */}
+      <MetroLinkShowcase />
 
       {/* SECTION 08 — THE ENGINEERING DIFFERENCE */}
       <EngineeringDifferenceSection />
