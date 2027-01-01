@@ -172,6 +172,80 @@ export function ConnectivityProblemSection() {
                   sizes="(max-width: 1380px) 100vw, 1380px"
                   className="object-cover object-center"
                 />
+
+                {/* Editable Pedestrian-Route Gap Overlay (Desktop & Tablet, external to photograph) */}
+                <svg
+                  viewBox="0 0 1000 476"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                  className="hidden md:block absolute inset-0 h-full w-full pointer-events-none"
+                >
+                  {/* Interrupted pedestrian path from building edge across arterial road to station */}
+                  <path
+                    d="M 175 348 Q 375 390 568 242"
+                    fill="none"
+                    stroke="#F58220"
+                    strokeWidth="3.2"
+                    strokeDasharray="9 7"
+                  />
+                  {/* Building edge node */}
+                  <circle
+                    cx="175"
+                    cy="348"
+                    r="6.5"
+                    fill="#082B55"
+                    stroke="#FFFFFF"
+                    strokeWidth="2"
+                  />
+                  {/* Road barrier marker */}
+                  <circle
+                    cx="392"
+                    cy="340"
+                    r="6.5"
+                    fill="#F58220"
+                    stroke="#FFFFFF"
+                    strokeWidth="2"
+                  />
+                  {/* Metro station node */}
+                  <circle
+                    cx="568"
+                    cy="242"
+                    r="6.5"
+                    fill="#1E6B52"
+                    stroke="#FFFFFF"
+                    strokeWidth="2"
+                  />
+                </svg>
+
+                <div className="hidden md:block absolute inset-0 pointer-events-none">
+                  <div className="absolute left-[11%] bottom-[29%] bg-[#051D3B]/90 border border-white/25 px-3 py-1.5 text-white shadow-md">
+                    <span className="font-mono text-[9.5px] uppercase tracking-[0.14em] text-[#79C4EC] block">
+                      Origin
+                    </span>
+                    <span className="font-heading text-[12.5px] font-bold">
+                      Adjacent Buildings
+                    </span>
+                  </div>
+
+                  <div className="absolute left-[33%] bottom-[13%] bg-[#051D3B]/92 border border-energy-orange px-3 py-1.5 text-white shadow-md">
+                    <span className="font-mono text-[9.5px] uppercase tracking-[0.14em] text-energy-orange block">
+                      Access Barrier
+                    </span>
+                    <span className="font-heading text-[12.5px] font-bold">
+                      Busy Arterial Road &amp; Detour
+                    </span>
+                  </div>
+
+                  <div className="absolute left-[54%] top-[33%] bg-urban-green/95 border border-white/30 px-3 py-1.5 text-white shadow-md">
+                    <span className="font-mono text-[9.5px] uppercase tracking-[0.14em] text-white/80 block">
+                      Destination
+                    </span>
+                    <span className="font-heading text-[12.5px] font-bold">
+                      Metro Station
+                    </span>
+                  </div>
+                </div>
+
                 <span className="absolute bottom-3 left-3 bg-[#051D3B]/84 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-white/90">
                   Illustrative metropolitan street context
                 </span>

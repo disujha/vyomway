@@ -50,10 +50,18 @@ describe("VYOMWAY Editorial Redesign — Catalog Governance, Navigation & Modera
     const allSubLabels = NAV_ITEMS.flatMap(
       (item) => item.children?.map((c) => c.label) ?? []
     );
-    expect(allSubLabels).toContain("MetroLink");
-    expect(allSubLabels).toContain("Connectivity Atlas");
-    expect(allSubLabels).toContain("For Developers");
-    expect(allSubLabels).toContain("For Public Authorities");
+    expect(allSubLabels).toEqual([
+      "Access Solutions",
+      "MetroLink",
+      "Engineering Capabilities",
+      "Connectivity Atlas",
+      "Project Opportunities",
+      "For Developers",
+      "For Public Authorities",
+      "Infrastructure Partners",
+      "About VYOMWAY",
+      "Our Approach",
+    ]);
 
     for (const item of NAV_ITEMS) {
       expect(item.label.toLowerCase()).not.toContain("uci");

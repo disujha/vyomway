@@ -54,7 +54,7 @@ export interface NavItem {
 
 export const SOLUTIONS_SUBNAV: NavSubItem[] = [
   {
-    label: "Metro Access Solutions",
+    label: "Access Solutions",
     href: "/solutions",
     note: "Site-appropriate FOBs, building links, covered walkways, and corridors",
     icon: "solutions",

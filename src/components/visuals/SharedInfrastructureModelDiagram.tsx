@@ -712,67 +712,80 @@ export function SharedInfrastructureSimpleModel() {
         </div>
       </div>
 
-      {/* Part B: Two Separate Financial Stages (Initial Capital vs Long-Term Operations) */}
+      {/* Part B: Three Explicit Roles & Two Separate Financial Stages */}
       <div className="p-6 sm:p-8 lg:p-10 bg-light-grey/50 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-navy font-semibold">
-            Two Distinct Financial Stages
+            Capital, Coordination &amp; Long-Term Operations
           </p>
           <span className="font-mono text-[10.5px] text-steel-grey">
-            Construction capital and annual maintenance are structured separately
+            Initial development capital and recurring operations are structured separately
           </span>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {/* Stage 1: Initial Capital */}
-          <div className="bg-white border border-border-grey border-l-4 border-l-navy p-6 space-y-4">
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-navy">
-                Stage 01 &middot; One-Time Development Cost
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          {/* 1: Initial Capital */}
+          <div className="bg-white border border-border-grey border-t-3 border-t-navy p-5 sm:p-6 flex flex-col justify-between gap-4">
+            <div className="space-y-2">
+              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-navy">
+                01 &middot; Initial Development
               </span>
-              <span className="font-mono text-[10px] uppercase tracking-[0.1em] px-2 py-0.5 bg-light-grey text-navy">
-                Capital Phase
-              </span>
+              <h4 className="font-heading text-[20px] font-bold text-navy">
+                Initial Capital
+              </h4>
+              <p className="text-[14px] leading-[1.62] text-graphite">
+                Participating developers and property owners contribute towards
+                agreed shared infrastructure costs.
+              </p>
             </div>
-            <h4 className="font-heading text-[21px] font-bold text-navy">
-              Initial Capital
-            </h4>
-            <p className="text-[14.5px] leading-[1.62] text-graphite">
-              Participating developers and building owners contribute towards
-              the agreed infrastructure development cost.
-            </p>
-            <div className="pt-2 border-t border-border-grey flex items-center gap-3 font-mono text-[11.5px] text-navy">
-              <span className="bg-light-grey border border-border-grey px-3 py-1.5 font-semibold">
+            <div className="pt-3 border-t border-border-grey flex flex-wrap items-center gap-2 font-mono text-[10.5px] text-navy">
+              <span className="bg-light-grey border border-border-grey px-2 py-1 font-semibold">
                 Participating owners
               </span>
               <span className="text-energy-orange font-bold" aria-hidden="true">
                 &rarr;
               </span>
-              <span className="bg-navy text-white px-3 py-1.5 font-semibold">
-                Shared infrastructure build
+              <span className="bg-navy text-white px-2 py-1 font-semibold">
+                Shared build
               </span>
             </div>
           </div>
 
-          {/* Stage 2: Long-Term Operations */}
-          <div className="bg-white border border-border-grey border-l-4 border-l-urban-green p-6 space-y-4">
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-urban-green">
-                Stage 02 &middot; Annual Lifecycle Care
+          {/* 2: VYOMWAY Coordination */}
+          <div className="bg-navy text-white border border-navy p-5 sm:p-6 flex flex-col justify-between gap-4">
+            <div className="space-y-2">
+              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#8CD9BE]">
+                02 &middot; Development &amp; Management
               </span>
-              <span className="font-mono text-[10px] uppercase tracking-[0.1em] px-2 py-0.5 bg-urban-green-soft text-urban-green">
-                Operating Phase
-              </span>
+              <h4 className="font-heading text-[20px] font-bold text-white">
+                VYOMWAY
+              </h4>
+              <p className="text-[14px] leading-[1.62] text-white/82">
+                Coordinates opportunity identification, project structuring,
+                engineering, delivery arrangements and operating frameworks.
+              </p>
             </div>
-            <h4 className="font-heading text-[21px] font-bold text-navy">
-              Long-Term Operations
-            </h4>
-            <p className="text-[14.5px] leading-[1.62] text-graphite">
-              Contracted maintenance contributions, supplemented where possible
-              by permitted advertising and retail revenue, help support ongoing
-              operations.
+            <p className="pt-3 border-t border-white/15 font-mono text-[10.5px] text-[#79C4EC]">
+              Technical, commercial &amp; statutory alignment
             </p>
-            <div className="pt-2 border-t border-border-grey flex flex-wrap items-center gap-1.5 font-mono text-[10.5px] text-navy">
+          </div>
+
+          {/* 3: Long-Term Operations */}
+          <div className="bg-white border border-border-grey border-t-3 border-t-urban-green p-5 sm:p-6 flex flex-col justify-between gap-4">
+            <div className="space-y-2">
+              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-urban-green">
+                03 &middot; Recurring Lifecycle Care
+              </span>
+              <h4 className="font-heading text-[20px] font-bold text-navy">
+                Long-Term Operations
+              </h4>
+              <p className="text-[14px] leading-[1.62] text-graphite">
+                Contracted maintenance contributions, supplemented where
+                permitted by advertising and retail revenues, may support
+                ongoing operations.
+              </p>
+            </div>
+            <div className="pt-3 border-t border-border-grey flex flex-wrap items-center gap-1.5 font-mono text-[10.5px] text-navy">
               <span className="bg-light-grey border border-border-grey px-2 py-1 font-semibold">
                 Maintenance base
               </span>
@@ -784,11 +797,19 @@ export function SharedInfrastructureSimpleModel() {
                 &rarr;
               </span>
               <span className="bg-urban-green text-white px-2 py-1 font-semibold">
-                Operations &amp; upkeep
+                Operations
               </span>
             </div>
           </div>
         </div>
+
+        <p className="text-[12px] leading-relaxed text-graphite">
+          <strong className="text-navy">Proposed operating framework:</strong>{" "}
+          Commercial permissions, advertising rights, and retail revenues are
+          not automatic or guaranteed. VYOMWAY does not claim existing
+          concessions, statutory commercial permissions, or executed operating
+          agreements.
+        </p>
       </div>
     </div>
   );
@@ -952,9 +973,10 @@ export function CommercialOperationsSupportDiagram({
         }`}
       >
         Commercial permissions for advertising and retail must be secured
-        separately under applicable regulations. Commercial revenue is
-        supplementary and is not guaranteed to cover all annual operating
-        expenses.
+        separately under applicable regulations and are not automatic.
+        Commercial revenue is supplementary, is not guaranteed to cover all
+        annual operating expenses, and VYOMWAY does not claim existing
+        concessions or operating agreements.
       </p>
     </div>
   );

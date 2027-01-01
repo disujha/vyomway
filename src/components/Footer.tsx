@@ -7,7 +7,7 @@ import { BrandLogo } from "@/components/BrandLogo";
 import { SITE_CONFIG } from "@/lib/site-config";
 
 const SOLUTIONS_LINKS = [
-  { label: "Metro Access Solutions", href: "/solutions" },
+  { label: "Access Solutions", href: "/solutions" },
   { label: "VYOMWAY MetroLink", href: "/metrolink" },
   { label: "Engineering Capabilities", href: "/metrolink#technical-drawings" },
   { label: "Compare Pathways", href: "/solutions#compare" },
