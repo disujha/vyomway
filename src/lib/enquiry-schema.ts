@@ -56,6 +56,30 @@ export const PREFERRED_CONTACT_METHODS = [
   { value: "in_person", label: "In-person meeting" },
 ] as const;
 
+export const DEVELOPMENT_TYPES = [
+  { value: "residential", label: "Residential Development / Housing Society" },
+  { value: "commercial_office", label: "Commercial / IT Park / Office Tower" },
+  { value: "mixed_use", label: "Mixed-Use Development" },
+  { value: "township", label: "Integrated Township" },
+  { value: "retail_hospitality", label: "Retail / Mall / Hospitality" },
+  { value: "institutional", label: "Institutional / Healthcare / Campus" },
+  { value: "other", label: "Other" },
+] as const;
+
+export const NEIGHBOURING_BENEFIT_OPTIONS = [
+  { value: "yes_multiple", label: "Yes — neighbouring developments may also benefit" },
+  { value: "possibly", label: "Possibly — needs corridor assessment" },
+  { value: "single_property", label: "Primarily our development" },
+  { value: "unsure", label: "Not sure yet" },
+] as const;
+
+export const SHARED_FUNDING_INTEREST_OPTIONS = [
+  { value: "open_to_shared", label: "Open to shared multi-developer funding" },
+  { value: "anchor_participant", label: "Interested in participating as an anchor" },
+  { value: "exploring_models", label: "Exploring funding & commercial structures" },
+  { value: "not_applicable", label: "Not applicable / Institutional enquiry" },
+] as const;
+
 export type OrganisationTypeValue = (typeof ORGANISATION_TYPES)[number]["value"];
 export type ProjectStageValue = (typeof PROJECT_STAGES)[number]["value"];
 export type RequirementNatureValue = (typeof REQUIREMENT_NATURES)[number]["value"];
@@ -63,6 +87,11 @@ export type DeveloperRequestIntentValue =
   (typeof DEVELOPER_REQUEST_INTENTS)[number]["value"];
 export type PreferredContactMethodValue =
   (typeof PREFERRED_CONTACT_METHODS)[number]["value"];
+export type DevelopmentTypeValue = (typeof DEVELOPMENT_TYPES)[number]["value"];
+export type NeighbouringBenefitValue =
+  (typeof NEIGHBOURING_BENEFIT_OPTIONS)[number]["value"];
+export type SharedFundingInterestValue =
+  (typeof SHARED_FUNDING_INTEREST_OPTIONS)[number]["value"];
 
 export const enquirySchema = z.object({
   fullName: z
@@ -157,6 +186,31 @@ export const enquirySchema = z.object({
     .optional()
     .default("email"),
   proposalReferenceId: z.string().trim().max(120).optional().default(""),
+  developmentType: z
+    .enum([
+      "residential",
+      "commercial_office",
+      "mixed_use",
+      "township",
+      "retail_hospitality",
+      "institutional",
+      "other",
+    ])
+    .optional()
+    .default("mixed_use"),
+  neighbouringPropertiesBenefit: z
+    .enum(["yes_multiple", "possibly", "single_property", "unsure"])
+    .optional()
+    .default("possibly"),
+  sharedFundingInterest: z
+    .enum([
+      "open_to_shared",
+      "anchor_participant",
+      "exploring_models",
+      "not_applicable",
+    ])
+    .optional()
+    .default("exploring_models"),
   approxDistance: z
     .string()
     .trim()

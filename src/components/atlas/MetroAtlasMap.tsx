@@ -150,20 +150,18 @@ export function MetroAtlasMap({
 
     // 1. Metro Network Corridor Lines
     if (showMetroNetwork) {
-      if (!compact) {
-        for (const line of MUMBAI_METRO_CORRIDOR_LINES) {
-          L.polyline(
-            line.coordinates.map((c) => [c.lat, c.lng] as [number, number]),
-            {
-              color: line.color,
-              weight: 3,
-              opacity: line.status === "Operational" ? 0.72 : 0.55,
-              dashArray: line.status === "Under construction" ? "6, 6" : undefined,
-            }
-          )
-            .bindTooltip(`${line.name} (${line.status})`)
-            .addTo(overlayGroup);
-        }
+      for (const line of MUMBAI_METRO_CORRIDOR_LINES) {
+        L.polyline(
+          line.coordinates.map((c) => [c.lat, c.lng] as [number, number]),
+          {
+            color: line.color,
+            weight: compact ? 2.5 : 3,
+            opacity: line.status === "Operational" ? 0.72 : 0.55,
+            dashArray: line.status === "Under construction" ? "6, 6" : undefined,
+          }
+        )
+          .bindTooltip(`${line.name} (${line.status})`)
+          .addTo(overlayGroup);
       }
 
       for (const s of visibleStations) {
@@ -368,11 +366,38 @@ export function MetroAtlasMap({
             ref={containerRef}
             className={`w-full z-0 ${isCartoTile ? "" : "atlas-osm-fallback"} ${
               compact
-                ? "h-[380px] min-h-[380px]"
+                ? "h-[410px] sm:h-[440px] min-h-[410px]"
                 : "h-[460px] sm:h-[540px] lg:h-[600px] min-h-[460px]"
             }`}
             aria-label="Interactive Mumbai Metro Connectivity Atlas"
           />
+
+          {/* Compact Mode Selected Station Micro-Bar */}
+          {compact && selected && (
+            <div className="border-t border-border-grey bg-[#F8FAFC] px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-[13px]">
+              <div>
+                <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-infra-blue block">
+                  {selected.kind === "station" ? "Selected Station" : "Selected Opportunity"}
+                </span>
+                <strong className="font-heading text-[15px] text-navy">
+                  {selected.kind === "station"
+                    ? `${selected.item.stationName} · ${selected.item.metroLine}`
+                    : selected.item.title}
+                </strong>
+              </div>
+              <Link
+                href={
+                  selected.kind === "station"
+                    ? `/stations/${selected.item.slug}`
+                    : `/opportunities/${selected.item.slug}`
+                }
+                className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-navy hover:text-energy-orange transition-colors"
+              >
+                Inspect profile
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+          )}
 
           {/* Simple Minimal Legend */}
           <div className="border-t border-border-grey bg-white px-4 py-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-[12px] text-graphite">

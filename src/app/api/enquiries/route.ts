@@ -278,6 +278,10 @@ export async function POST(request: Request) {
       requestIntent: data.requestIntent || "initial_discussion",
       preferredContactMethod: data.preferredContactMethod || "email",
       proposalReferenceId: data.proposalReferenceId || "",
+      developmentType: data.developmentType || "mixed_use",
+      neighbouringPropertiesBenefit:
+        data.neighbouringPropertiesBenefit || "possibly",
+      sharedFundingInterest: data.sharedFundingInterest || "exploring_models",
       approxDistance: data.approxDistance || "",
       projectStage: data.projectStage,
       description: data.description,

@@ -4,12 +4,21 @@ import { useState, type FormEvent } from "react";
 import { AlertCircle, CheckCircle2, Loader2, Send } from "lucide-react";
 import {
   DEVELOPER_REQUEST_INTENTS,
+  DEVELOPMENT_TYPES,
+  NEIGHBOURING_BENEFIT_OPTIONS,
   PREFERRED_CONTACT_METHODS,
+  PROJECT_STAGES,
   REQUIREMENT_NATURES,
+  SHARED_FUNDING_INTEREST_OPTIONS,
   enquirySchema,
   type DeveloperRequestIntentValue,
+  type DevelopmentTypeValue,
+  type NeighbouringBenefitValue,
+  type OrganisationTypeValue,
   type PreferredContactMethodValue,
+  type ProjectStageValue,
   type RequirementNatureValue,
+  type SharedFundingInterestValue,
 } from "@/lib/enquiry-schema";
 import { SITE_CONFIG } from "@/lib/site-config";
 
@@ -19,9 +28,11 @@ interface DeveloperMeetingFormProps {
   defaultMetroStation?: string;
   defaultLocation?: string;
   defaultIntent?: DeveloperRequestIntentValue;
+  defaultOrganisationType?: OrganisationTypeValue;
   proposalReferenceId?: string;
   heading?: string;
   subheading?: string;
+  submitLabel?: string;
 }
 
 export function DeveloperMeetingForm({
@@ -30,9 +41,11 @@ export function DeveloperMeetingForm({
   defaultMetroStation = "",
   defaultLocation = "",
   defaultIntent = "initial_discussion",
+  defaultOrganisationType = "real_estate_developer",
   proposalReferenceId = "",
-  heading = "Request a Developer Discussion",
-  subheading = "Share your property and nearest Metro station to arrange an introductory call, site walkthrough, preliminary connectivity assessment, or paid feasibility proposal.",
+  heading = "Explore a Shared Metro Access Project",
+  subheading = "Share your development context, nearest metro station, and interest in collaborative funding to arrange an introductory discussion or preliminary assessment.",
+  submitLabel = "Submit Project Enquiry",
 }: DeveloperMeetingFormProps) {
   const [fullName, setFullName] = useState("");
   const [organisation, setOrganisation] = useState(defaultOrganisation);
@@ -40,6 +53,15 @@ export function DeveloperMeetingForm({
   const [projectName, setProjectName] = useState(defaultDevelopmentName);
   const [projectLocation, setProjectLocation] = useState(defaultLocation);
   const [metroStation, setMetroStation] = useState(defaultMetroStation);
+  const [developmentType, setDevelopmentType] =
+    useState<DevelopmentTypeValue>("mixed_use");
+  const [projectStage, setProjectStage] = useState<ProjectStageValue>(
+    "concept_early_planning"
+  );
+  const [neighbouringPropertiesBenefit, setNeighbouringPropertiesBenefit] =
+    useState<NeighbouringBenefitValue>("yes_multiple");
+  const [sharedFundingInterest, setSharedFundingInterest] =
+    useState<SharedFundingInterestValue>("open_to_shared");
   const [requirementNature, setRequirementNature] =
     useState<RequirementNatureValue>("metro_connectivity");
   const [requestIntent, setRequestIntent] =
@@ -67,15 +89,18 @@ export function DeveloperMeetingForm({
       designation,
       workEmail,
       contactNumber,
-      organisationType: "real_estate_developer" as const,
+      organisationType: defaultOrganisationType,
       projectLocation,
       projectName,
       metroStation,
+      developmentType,
+      projectStage,
+      neighbouringPropertiesBenefit,
+      sharedFundingInterest,
       requirementNature,
       requestIntent,
       preferredContactMethod,
       proposalReferenceId,
-      projectStage: "concept_early_planning" as const,
       description,
       website,
     };
@@ -127,19 +152,22 @@ export function DeveloperMeetingForm({
 
   if (submittedRef) {
     return (
-      <div className="bg-white border border-border-grey border-t-4 border-t-infra-blue p-7 sm:p-9 space-y-4">
+      <div className="bg-white border border-border-grey border-t-4 border-t-urban-green p-7 sm:p-9 space-y-4">
         <div className="flex items-center gap-2.5 text-navy">
-          <CheckCircle2 className="h-6 w-6 text-emerald-700 shrink-0" />
-          <h3 className="font-heading text-[20px] font-bold">
-            Developer Meeting Request Recorded
+          <CheckCircle2 className="h-6 w-6 text-urban-green shrink-0" />
+          <h3 className="font-heading text-[22px] font-bold">
+            Project Enquiry Recorded
           </h3>
         </div>
-        <p className="text-[14.5px] leading-relaxed text-graphite">
-          Thank you. Your request has been logged in VYOMWAY&apos;s project
+        <p className="text-[15px] leading-relaxed text-graphite">
+          Thank you. Your enquiry has been logged in VYOMWAY&apos;s project
           register under reference{" "}
-          <span className="font-mono font-semibold text-navy">{submittedRef}</span>.
-          Our project-development team will review your site and Metro context
-          and follow up via your preferred contact channel.
+          <span className="font-mono font-semibold text-navy">
+            {submittedRef}
+          </span>
+          . Our project-development team will review your property, metro
+          station context, and shared-infrastructure potential and follow up via
+          your preferred contact channel.
         </p>
         <p className="text-[13px] text-graphite/80">
           Direct email:{" "}
@@ -161,10 +189,10 @@ export function DeveloperMeetingForm({
       className="bg-white border border-border-grey border-t-4 border-t-navy p-6 sm:p-8 space-y-5"
     >
       <div>
-        <h3 className="font-heading text-[22px] font-bold text-navy">
+        <h3 className="font-heading text-[23px] sm:text-[26px] font-bold text-navy">
           {heading}
         </h3>
-        <p className="mt-1.5 text-[14px] leading-relaxed text-graphite">
+        <p className="mt-1.5 text-[14.5px] leading-relaxed text-graphite">
           {subheading}
         </p>
       </div>
@@ -172,7 +200,7 @@ export function DeveloperMeetingForm({
       {/* Request Intent Selector */}
       <div>
         <label className="block font-mono text-[11px] uppercase tracking-[0.12em] text-navy font-semibold">
-          What would you like to request? *
+          What would you like to explore? *
         </label>
         <div className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           {DEVELOPER_REQUEST_INTENTS.map((opt) => {
@@ -208,10 +236,29 @@ export function DeveloperMeetingForm({
         />
       </div>
 
+      {/* Organisation & Contact Identity */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div>
           <label className="block text-[12.5px] font-semibold text-navy">
-            Name *
+            Organisation *
+          </label>
+          <input
+            type="text"
+            value={organisation}
+            onChange={(e) => setOrganisation(e.target.value)}
+            placeholder="Developer / Society / Agency"
+            required
+            className="mt-1 w-full border border-border-grey px-3 py-2 text-[14px] text-navy focus:border-infra-blue focus:outline-none"
+          />
+          {fieldErrors.organisation && (
+            <p className="mt-1 text-[12px] text-red-700">
+              {fieldErrors.organisation}
+            </p>
+          )}
+        </div>
+        <div>
+          <label className="block text-[12.5px] font-semibold text-navy">
+            Contact Name *
           </label>
           <input
             type="text"
@@ -221,22 +268,9 @@ export function DeveloperMeetingForm({
             className="mt-1 w-full border border-border-grey px-3 py-2 text-[14px] text-navy focus:border-infra-blue focus:outline-none"
           />
           {fieldErrors.fullName && (
-            <p className="mt-1 text-[12px] text-red-700">{fieldErrors.fullName}</p>
-          )}
-        </div>
-        <div>
-          <label className="block text-[12.5px] font-semibold text-navy">
-            Company *
-          </label>
-          <input
-            type="text"
-            value={organisation}
-            onChange={(e) => setOrganisation(e.target.value)}
-            required
-            className="mt-1 w-full border border-border-grey px-3 py-2 text-[14px] text-navy focus:border-infra-blue focus:outline-none"
-          />
-          {fieldErrors.organisation && (
-            <p className="mt-1 text-[12px] text-red-700">{fieldErrors.organisation}</p>
+            <p className="mt-1 text-[12px] text-red-700">
+              {fieldErrors.fullName}
+            </p>
           )}
         </div>
         <div>
@@ -252,15 +286,18 @@ export function DeveloperMeetingForm({
             className="mt-1 w-full border border-border-grey px-3 py-2 text-[14px] text-navy focus:border-infra-blue focus:outline-none"
           />
           {fieldErrors.designation && (
-            <p className="mt-1 text-[12px] text-red-700">{fieldErrors.designation}</p>
+            <p className="mt-1 text-[12px] text-red-700">
+              {fieldErrors.designation}
+            </p>
           )}
         </div>
       </div>
 
+      {/* Property & Metro Context */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div>
           <label className="block text-[12.5px] font-semibold text-navy">
-            Development / Property *
+            Development Name *
           </label>
           <input
             type="text"
@@ -270,7 +307,9 @@ export function DeveloperMeetingForm({
             className="mt-1 w-full border border-border-grey px-3 py-2 text-[14px] text-navy focus:border-infra-blue focus:outline-none"
           />
           {fieldErrors.projectName && (
-            <p className="mt-1 text-[12px] text-red-700">{fieldErrors.projectName}</p>
+            <p className="mt-1 text-[12px] text-red-700">
+              {fieldErrors.projectName}
+            </p>
           )}
         </div>
         <div>
@@ -293,22 +332,107 @@ export function DeveloperMeetingForm({
         </div>
         <div>
           <label className="block text-[12.5px] font-semibold text-navy">
-            Nearest Metro Station (if known)
+            Potential Metro Station
           </label>
           <input
             type="text"
             value={metroStation}
             onChange={(e) => setMetroStation(e.target.value)}
-            placeholder="e.g. Chakala / SEEPZ Metro"
+            placeholder="Nearest operational or planned station"
             className="mt-1 w-full border border-border-grey px-3 py-2 text-[14px] text-navy focus:border-infra-blue focus:outline-none"
           />
         </div>
       </div>
 
+      {/* Development Type & Stage */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label className="block text-[12.5px] font-semibold text-navy">
-            Type of Connectivity Interest *
+            Development Type *
+          </label>
+          <select
+            value={developmentType}
+            onChange={(e) =>
+              setDevelopmentType(e.target.value as DevelopmentTypeValue)
+            }
+            className="mt-1 w-full border border-border-grey bg-white px-3 py-2 text-[14px] text-navy focus:border-infra-blue focus:outline-none"
+          >
+            {DEVELOPMENT_TYPES.map((t) => (
+              <option key={t.value} value={t.value}>
+                {t.label}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <label className="block text-[12.5px] font-semibold text-navy">
+            Development Stage *
+          </label>
+          <select
+            value={projectStage}
+            onChange={(e) =>
+              setProjectStage(e.target.value as ProjectStageValue)
+            }
+            className="mt-1 w-full border border-border-grey bg-white px-3 py-2 text-[14px] text-navy focus:border-infra-blue focus:outline-none"
+          >
+            {PROJECT_STAGES.map((s) => (
+              <option key={s.value} value={s.value}>
+                {s.label}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      {/* Shared Infrastructure & Collaborative Funding Signals */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label className="block text-[12.5px] font-semibold text-navy">
+            Could neighbouring properties also benefit?
+          </label>
+          <select
+            value={neighbouringPropertiesBenefit}
+            onChange={(e) =>
+              setNeighbouringPropertiesBenefit(
+                e.target.value as NeighbouringBenefitValue
+              )
+            }
+            className="mt-1 w-full border border-border-grey bg-white px-3 py-2 text-[14px] text-navy focus:border-infra-blue focus:outline-none"
+          >
+            {NEIGHBOURING_BENEFIT_OPTIONS.map((opt) => (
+              <option key={opt.value} value={opt.value}>
+                {opt.label}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <label className="block text-[12.5px] font-semibold text-navy">
+            Interest in shared funding?
+          </label>
+          <select
+            value={sharedFundingInterest}
+            onChange={(e) =>
+              setSharedFundingInterest(
+                e.target.value as SharedFundingInterestValue
+              )
+            }
+            className="mt-1 w-full border border-border-grey bg-white px-3 py-2 text-[14px] text-navy focus:border-infra-blue focus:outline-none"
+          >
+            {SHARED_FUNDING_INTEREST_OPTIONS.map((opt) => (
+              <option key={opt.value} value={opt.value}>
+                {opt.label}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      {/* Connectivity Interest & Contact Preference */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label className="block text-[12.5px] font-semibold text-navy">
+            Connectivity Interest *
           </label>
           <select
             value={requirementNature}
@@ -346,6 +470,7 @@ export function DeveloperMeetingForm({
         </div>
       </div>
 
+      {/* Contact Details */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label className="block text-[12.5px] font-semibold text-navy">
@@ -359,7 +484,9 @@ export function DeveloperMeetingForm({
             className="mt-1 w-full border border-border-grey px-3 py-2 text-[14px] text-navy focus:border-infra-blue focus:outline-none"
           />
           {fieldErrors.workEmail && (
-            <p className="mt-1 text-[12px] text-red-700">{fieldErrors.workEmail}</p>
+            <p className="mt-1 text-[12px] text-red-700">
+              {fieldErrors.workEmail}
+            </p>
           )}
         </div>
         <div>
@@ -384,18 +511,20 @@ export function DeveloperMeetingForm({
 
       <div>
         <label className="block text-[12.5px] font-semibold text-navy">
-          Brief Description *
+          Brief Project Context *
         </label>
         <textarea
           rows={3}
           value={description}
           onChange={(e) => setDescription(e.target.value)}
-          placeholder="Outline the property context, pedestrian barrier to the Metro station, and whether the development is existing, under construction, or in planning..."
+          placeholder="Outline the development location, distance or barrier to the Metro station, and whether neighbouring buildings may share interest..."
           required
           className="mt-1 w-full border border-border-grey px-3 py-2 text-[14px] text-navy focus:border-infra-blue focus:outline-none"
         />
         {fieldErrors.description && (
-          <p className="mt-1 text-[12px] text-red-700">{fieldErrors.description}</p>
+          <p className="mt-1 text-[12px] text-red-700">
+            {fieldErrors.description}
+          </p>
         )}
       </div>
 
@@ -432,7 +561,7 @@ export function DeveloperMeetingForm({
           ) : (
             <>
               <Send className="h-4 w-4" />
-              Submit Request
+              {submitLabel}
             </>
           )}
         </button>

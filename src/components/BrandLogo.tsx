@@ -58,7 +58,7 @@ export function BrandLogo({
               isDark ? "text-[#A7CBE4]" : "text-graphite/80"
             }`}
           >
-            Urban Infrastructure &amp; Mobility
+            Metro Access Infrastructure
           </span>
         )}
       </span>
@@ -72,7 +72,7 @@ export function BrandLogo({
   return (
     <Link
       href={href}
-      aria-label="VYOMWAY — Urban Infrastructure & Mobility Home"
+      aria-label="VYOMWAY — Metro Access Infrastructure Home"
       className="inline-flex items-center focus-visible:outline-2 focus-visible:outline-infra-blue focus-visible:outline-offset-4"
     >
       {content}

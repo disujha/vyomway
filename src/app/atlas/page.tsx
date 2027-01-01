@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Compass, Info, MapPin, TrainFront } from "lucide-react";
 import { getUnifiedPublicAtlasData } from "@/lib/public-catalog";
@@ -13,11 +14,45 @@ import {
 } from "@/components/public/PublicationPrimitives";
 
 export const metadata: Metadata = {
-  title: "Mumbai Metro Connectivity Atlas & Station Studies",
+  title: "Connectivity Atlas & Opportunities — Metro Access Screening",
   description:
-    "Interactive public map of selected Mumbai Metro corridors, focus station studies, verified connections, and published pedestrian connectivity opportunities.",
+    "Explore VYOMWAY's Connectivity Atlas — an opportunity-identification map tracking metro stations, nearby developments, pedestrian access gaps, and candidate shared-infrastructure corridors.",
+  keywords: [
+    "metro station connectivity",
+    "metro pedestrian access",
+    "shared pedestrian infrastructure",
+    "metro connectivity atlas",
+    "urban transit access opportunities",
+  ],
   alternates: { canonical: "/atlas" },
 };
+
+const OPPORTUNITY_CATEGORIES = [
+  {
+    code: "01",
+    title: "Multi-Development Shared Links",
+    detail:
+      "Station precincts where two or more neighbouring residential or commercial developments share a common road barrier and can benefit from one coordinated pedestrian spine.",
+  },
+  {
+    code: "02",
+    title: "Direct Station-to-Building Ties",
+    detail:
+      "Adjoining commercial towers, business parks, or mixed-use podiums where direct concourse-level or sheltered frontage links merit preliminary technical review.",
+  },
+  {
+    code: "03",
+    title: "Arterial Crossing & Step-Free Gaps",
+    detail:
+      "High-traffic roads separating residential catchments from station entries where grade-separated crossings, lifts, or safe signalised corridors are needed.",
+  },
+  {
+    code: "04",
+    title: "Footpath & Feeder Friction Zones",
+    detail:
+      "Short-distance station approaches experiencing broken footpaths, monsoon exposure, or heavy short-trip auto-rickshaw dependence.",
+  },
+];
 
 export default async function AtlasPage() {
   const [atlas, precedentsRes] = await Promise.all([
@@ -28,40 +63,103 @@ export default async function AtlasPage() {
 
   return (
     <>
-      <section className="bg-navy text-white py-16 sm:py-22">
-        <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-          <div className="max-w-3xl">
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#79C4EC]">
-              Mumbai Metropolitan Region &middot; Public Connectivity Atlas
+      {/* Contextual Aerial Architectural Hero */}
+      <section className="relative bg-navy-dark text-white overflow-hidden">
+        <div className="relative min-h-[460px] sm:min-h-[540px] flex items-end">
+          <Image
+            src="/images/vw-process-identify.webp"
+            alt="Elevated aerial urban view of a metro station surrounded by residential towers, commercial buildings, and arterial avenues illustrating connectivity opportunity identification"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+          <div
+            className="absolute inset-0 bg-gradient-to-r from-[#051B38]/92 via-[#051B38]/68 to-[#051B38]/28"
+            aria-hidden="true"
+          />
+          <div
+            className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[#051B38]/95 via-[#051B38]/58 to-transparent"
+            aria-hidden="true"
+          />
+
+          <div className="relative mx-auto w-full max-w-[1380px] px-5 sm:px-8 lg:px-10 py-14 sm:py-20">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+              <div className="max-w-3xl">
+                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#8CD9BE]">
+                  Connectivity Atlas &amp; Opportunity Identification
+                </p>
+                <h1 className="mt-4 font-heading text-[38px] sm:text-[54px] lg:text-[68px] font-extrabold leading-[1.02] tracking-[-0.035em] text-white">
+                  Mapping Shared Metro Access Opportunities.
+                </h1>
+                <p className="mt-5 text-[17px] sm:text-[18.5px] leading-[1.6] text-white/86 max-w-2xl">
+                  An interactive geographic screening capability tracking metro
+                  stations, nearby residential and commercial developments,
+                  pedestrian accessibility gaps, and candidate shared-access
+                  corridors.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-3 shrink-0">
+                <Link
+                  href="/developers"
+                  className="inline-flex items-center gap-2 border border-white/45 bg-[#051D3B]/45 px-5 py-3.5 text-[14px] font-semibold text-white hover:bg-white hover:text-navy transition-colors"
+                >
+                  For Developers
+                </Link>
+                <Link
+                  href="/participate"
+                  className="inline-flex items-center gap-2 bg-energy-orange px-6 py-3.5 text-[14px] font-semibold text-white hover:bg-[#DC6F12] transition-colors"
+                >
+                  Report a Connectivity Gap
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+            <p className="mt-8 pt-4 border-t border-white/18 font-mono text-[11px] text-white/65">
+              Illustrative aerial urban context above; interactive map below uses
+              real geographic corridor data. Listings identify opportunities for
+              study and do not imply technical feasibility, commercial
+              viability, or statutory approval.
             </p>
-            <h1 className="mt-4 font-heading text-[38px] sm:text-[54px] lg:text-[68px] font-extrabold leading-[1.02] tracking-[-0.03em] text-white">
-              See the city between the stations.
-            </h1>
-            <p className="mt-5 text-[17px] sm:text-[18.5px] leading-[1.6] text-white/82 max-w-2xl">
-              Explore selected Mumbai Metro stations, corridor context, verified
-              connections, and published connectivity opportunities in one
-              place.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3 shrink-0">
-            <Link
-              href="/developers"
-              className="inline-flex items-center gap-2 border border-white/45 px-5 py-3.5 text-[14px] font-semibold text-white hover:bg-white hover:text-navy transition-colors"
-            >
-              For Developers
-            </Link>
-            <Link
-              href="/participate"
-              className="inline-flex items-center gap-2 bg-energy-orange px-6 py-3.5 text-[14px] font-semibold text-white hover:bg-[#DC6F12] transition-colors"
-            >
-              Report a Connectivity Issue
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
           </div>
         </div>
       </section>
 
-      <section className="bg-light-grey py-10 sm:py-14 border-b border-border-grey">
+      {/* Opportunity Categories Strip */}
+      <section className="bg-white py-14 border-b border-border-grey">
+        <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10 space-y-8">
+          <div className="max-w-3xl">
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-infra-blue font-semibold">
+              What the Atlas Evaluates
+            </p>
+            <h2 className="mt-2 font-heading text-[28px] sm:text-[36px] font-bold leading-[1.1] tracking-[-0.025em] text-navy">
+              Opportunity categories screened around metro stations.
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {OPPORTUNITY_CATEGORIES.map((cat) => (
+              <div
+                key={cat.code}
+                className="border border-border-grey border-t-2 border-t-navy bg-light-grey/40 p-5 space-y-2"
+              >
+                <span className="font-mono text-[11px] font-bold text-energy-orange">
+                  {cat.code}
+                </span>
+                <h3 className="font-heading text-[18px] font-bold text-navy leading-snug">
+                  {cat.title}
+                </h3>
+                <p className="text-[14px] leading-relaxed text-graphite">
+                  {cat.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Interactive Geographic Atlas Map */}
+      <section className="bg-light-grey py-12 sm:py-16 border-b border-border-grey">
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10 space-y-8">
           <MetroAtlasMap
             stations={atlas.stations}
@@ -74,26 +172,26 @@ export default async function AtlasPage() {
           <div className="bg-white border border-border-grey p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="max-w-3xl space-y-1.5">
               <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-infra-blue">
-                Data Transparency
+                Opportunity-Identification Scope &amp; Transparency
               </p>
               <p className="text-[14.5px] leading-relaxed text-graphite">
                 {atlas.sourceStatus === "uci_live"
-                  ? "Showing live verified public records published by VYOMWAY alongside founder-approved Mumbai focus stations. Internal scoring and private ownership details are never published."
-                  : "Showing founder-approved Mumbai Metro focus stations currently under connectivity assessment. Additional verified opportunities appear automatically as they are cleared for public release."}
+                  ? "Showing live verified public records published by VYOMWAY alongside approved corridor station assessments. Inclusion in the Atlas identifies an opportunity for further evaluation and never implies technical feasibility, commercial viability, or statutory approval."
+                  : "Showing approved station assessments currently documented for preliminary connectivity screening. Additional verified opportunities appear automatically as they are cleared for public release. Inclusion never implies approval or feasibility."}
               </p>
             </div>
             <a
               href="#station-studies"
               className="inline-flex items-center gap-2 text-[14.5px] font-semibold text-navy hover:text-energy-orange transition-colors shrink-0"
             >
-              Jump to station studies ({atlas.showcaseStations.length})
+              Inspect station assessments ({atlas.showcaseStations.length})
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
         </div>
       </section>
 
-      {/* Station Connectivity Studies Directly Embedded on /atlas */}
+      {/* Individual Station Assessments (Kept separate from corporate homepage positioning) */}
       <section
         id="station-studies"
         className="bg-white py-16 sm:py-22 scroll-mt-20 border-b border-border-grey"
@@ -101,20 +199,20 @@ export default async function AtlasPage() {
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10 space-y-10">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-3xl">
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-infra-blue">
-                Mumbai Metro Focus Corridors &middot; Station Studies
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-infra-blue font-semibold">
+                Station-Level Opportunity Assessments
               </p>
-              <h2 className="mt-3 font-heading text-[32px] sm:text-[44px] lg:text-[54px] font-bold leading-[1.05] tracking-[-0.03em] text-navy">
-                Where Mumbai needs better connections.
+              <h2 className="mt-3 font-heading text-[32px] sm:text-[44px] lg:text-[52px] font-bold leading-[1.05] tracking-[-0.03em] text-navy">
+                Individual station access observations.
               </h2>
-              <p className="mt-4 text-[16.5px] sm:text-[17.5px] leading-[1.6] text-graphite max-w-2xl">
-                Each station profile summarises verified transit context,
-                observed walking conditions, and conceptual improvements while
-                clearly flagging what still needs site verification.
+              <p className="mt-4 text-[16.5px] leading-[1.6] text-graphite max-w-2xl">
+                Each station page documents local transit context, observed
+                footpaths and crossing barriers, potential beneficiary clusters,
+                and what remains to be verified on site.
               </p>
             </div>
             <span className="font-mono text-[11.5px] uppercase tracking-[0.14em] text-steel-grey shrink-0">
-              {atlas.showcaseStations.length} Published Station Studies
+              {atlas.showcaseStations.length} Published Station Profiles
             </span>
           </div>
 
@@ -162,11 +260,17 @@ export default async function AtlasPage() {
                     </h3>
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13.5px] text-graphite">
                       <span className="inline-flex items-center gap-1">
-                        <MapPin className="h-3.5 w-3.5 text-infra-blue" aria-hidden="true" />
+                        <MapPin
+                          className="h-3.5 w-3.5 text-infra-blue"
+                          aria-hidden="true"
+                        />
                         {opp.locationLabel}
                       </span>
                       <span className="inline-flex items-center gap-1">
-                        <Compass className="h-3.5 w-3.5 text-energy-orange" aria-hidden="true" />
+                        <Compass
+                          className="h-3.5 w-3.5 text-energy-orange"
+                          aria-hidden="true"
+                        />
                         {opp.metroStationName}
                       </span>
                     </div>
@@ -208,7 +312,10 @@ export default async function AtlasPage() {
                 Documented urban connectivity precedents.
               </h2>
               <p className="flex items-start gap-2 text-[14px] text-graphite">
-                <Info className="h-4 w-4 text-infra-blue shrink-0 mt-0.5" aria-hidden="true" />
+                <Info
+                  className="h-4 w-4 text-infra-blue shrink-0 mt-0.5"
+                  aria-hidden="true"
+                />
                 <span>
                   Independent third-party projects documented from public
                   sources for reference context — not VYOMWAY projects.
@@ -250,7 +357,10 @@ export default async function AtlasPage() {
                         Transit Interface
                       </span>
                       <strong className="text-navy inline-flex items-center gap-1">
-                        <TrainFront className="h-3.5 w-3.5 text-infra-blue" aria-hidden="true" />
+                        <TrainFront
+                          className="h-3.5 w-3.5 text-infra-blue"
+                          aria-hidden="true"
+                        />
                         {prec.transportConnection}
                       </strong>
                     </div>

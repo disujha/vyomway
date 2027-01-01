@@ -79,6 +79,8 @@ const QUICK_JUMP_LINKS = [
   { href: "#design-configurator", label: "Configurator" },
   { href: "#structural-alternatives", label: "Span Options" },
   { href: "#technical-drawings", label: "CAD Drawings" },
+  { href: "#commercial-planning", label: "Commercial Planning" },
+  { href: "#vyomway-insight", label: "Lifecycle & Insight" },
   { href: "#material-schedule", label: "Materials" },
   { href: "#implementation-workflow", label: "Workflow" },
   { href: "#document-centre", label: "Documents" },
@@ -368,7 +370,7 @@ export default function MetroLinkPage() {
                   aria-hidden="true"
                 />
                 <p className="font-mono text-[11px] sm:text-[12px] uppercase tracking-[0.2em] text-[#8CD9BE]">
-                  Master Reference Concept ML-01 &middot; Interactive Engineering Showcase
+                  VYOMWAY Engineering Platform &middot; Reference Concept ML-01
                 </p>
               </div>
 
@@ -377,14 +379,14 @@ export default function MetroLinkPage() {
               </h1>
 
               <p className="mt-5 font-heading text-[22px] sm:text-[28px] lg:text-[34px] font-semibold leading-[1.18] tracking-[-0.02em] text-white/95">
-                Connecting Cities. Engineering Better Journeys.
+                Modular Engineering for Shared Metro Access.
               </p>
 
               <p className="mt-4 max-w-[660px] text-[16.5px] sm:text-[18.5px] leading-[1.6] text-white/84">
-                A modular elevated pedestrian connectivity system designed to
-                bring metro stations, commercial developments and urban
-                destinations closer through safe, accessible and
-                climate-responsive infrastructure.
+                MetroLink is VYOMWAY&apos;s modular elevated pedestrian
+                engineering platform — deployed where site conditions warrant a
+                grade-separated connection linking buildings, public streets,
+                and metro concourses with lifecycle maintainability built in.
               </p>
 
               <p className="mt-3 font-mono text-[12px] tracking-[0.06em] text-[#8CD9BE]">
@@ -426,6 +428,93 @@ export default function MetroLinkPage() {
                 Proposed architectural &amp; preliminary engineering reference &mdash; not certified for construction
               </span>
             </div>
+          </div>
+        </div>
+      </section>
+
+          {/* =====================================================================
+          01B — ARCHITECTURAL PERSPECTIVES (EXTERIOR · PEDESTRIAN · AERIAL)
+      ===================================================================== */}
+      <section className="bg-white py-16 lg:py-20 border-b border-border-grey">
+        <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10 space-y-8">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div className="max-w-3xl">
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-infra-blue font-semibold">
+                Architectural Perspectives &middot; Station, Street &amp; Corridor Context
+              </p>
+              <h2 className="mt-2 font-heading text-[28px] sm:text-[38px] font-bold leading-[1.08] tracking-[-0.025em] text-navy">
+                Three views of an integrated metro-access structure.
+              </h2>
+            </div>
+            <p className="font-mono text-[11px] text-steel-grey shrink-0">
+              Concept visualisations &mdash; complementary to the interactive 3D
+              model below
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <figure className="border border-border-grey bg-light-grey/40 overflow-hidden">
+              <div className="relative aspect-[16/10] w-full">
+                <Image
+                  src="/images/metrolink/hero-exterior.webp"
+                  alt="Overall architectural rendering showing an integrated metro-linked elevated pedestrian structure connecting a metro station to a commercial building"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 33vw"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="p-4 space-y-1">
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-infra-blue">
+                  01 &middot; Overall Architectural View
+                </span>
+                <p className="text-[13.5px] text-graphite">
+                  Slender curved canopy and modular steel framing spanning cleanly
+                  from station concourse to building frontage.
+                </p>
+              </figcaption>
+            </figure>
+
+            <figure className="border border-border-grey bg-light-grey/40 overflow-hidden">
+              <div className="relative aspect-[16/10] w-full">
+                <Image
+                  src="/images/metrolink/interior-perspective.webp"
+                  alt="Pedestrian-eye-level architectural rendering showing daylight, natural ventilation, tactile paving, and comfortable commuter movement inside MetroLink"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 33vw"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="p-4 space-y-1">
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-urban-green">
+                  02 &middot; Pedestrian-Eye-Level Experience
+                </span>
+                <p className="text-[13.5px] text-graphite">
+                  Daylight-filled, cross-ventilated walking deck with tactile
+                  paving, monsoon protection, and clear sightlines.
+                </p>
+              </figcaption>
+            </figure>
+
+            <figure className="border border-border-grey bg-light-grey/40 overflow-hidden">
+              <div className="relative aspect-[16/10] w-full">
+                <Image
+                  src="/images/metrolink/aerial-view.webp"
+                  alt="Aerial architectural rendering showing the spatial relationship between a metro station, arterial road, surrounding buildings, and elevated pedestrian infrastructure"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 33vw"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="p-4 space-y-1">
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-energy-orange">
+                  03 &middot; Aerial Urban Integration
+                </span>
+                <p className="text-[13.5px] text-graphite">
+                  Spatial relationship uniting the metro station, street-level
+                  vertical access cores, and surrounding urban plots.
+                </p>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>
@@ -880,15 +969,138 @@ export default function MetroLinkPage() {
       </section>
 
       {/* =====================================================================
-          12 — VYOMWAY INSIGHT (LIGHT)
+          11B — COMMERCIAL INFRASTRUCTURE PLANNING (WHITE)
       ===================================================================== */}
-      <section className="bg-light-grey py-20 lg:py-28 border-b border-border-grey">
+      <section
+        id="commercial-planning"
+        className="bg-white py-20 lg:py-28 scroll-mt-20 border-b border-border-grey"
+      >
+        <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10 space-y-12">
+          <Reveal>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-end">
+              <div className="lg:col-span-7">
+                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-infra-blue font-semibold">
+                  Commercial Infrastructure Planning &middot; Engineering &amp; O&amp;M Alignment
+                </p>
+                <h2 className="mt-4 font-heading text-[36px] sm:text-[50px] lg:text-[62px] font-bold leading-[1.03] tracking-[-0.03em] text-navy">
+                  Engineering That Accounts for Permitted Commercial Interfaces.
+                </h2>
+              </div>
+              <div className="lg:col-span-5 lg:pb-1">
+                <p className="text-[16.5px] leading-[1.62] text-graphite">
+                  Where separately permitted by relevant authorities, discreet
+                  advertising surfaces and compact landing retail zones are
+                  planned into the architectural envelope early — never bolted
+                  onto pedestrian walkways after construction.
+                </p>
+              </div>
+            </div>
+          </Reveal>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <Reveal delayMs={50}>
+              <figure className="border border-border-grey bg-light-grey/40 overflow-hidden h-full flex flex-col">
+                <div className="relative aspect-[16/10] w-full">
+                  <Image
+                    src="/images/vw-commercial-advertising.webp"
+                    alt="Concept visualisation of recessed architectural advertising panels and a clean vertical digital display integrated into an elevated metro walkway"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover"
+                  />
+                  <span className="absolute bottom-3 left-3 bg-[#051D3B]/84 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-white/90">
+                    Concept visualisation &middot; Integrated media bay
+                  </span>
+                </div>
+                <figcaption className="p-6 space-y-2 flex-1">
+                  <h3 className="font-heading text-[22px] font-bold text-navy">
+                    Structural &amp; Electrical Readiness for Urban Media
+                  </h3>
+                  <p className="text-[14.5px] leading-relaxed text-graphite">
+                    Recessed panel mounts, concealed power/data conduits, and
+                    wind-load allowances protect walkway width, sightlines, and
+                    daylighting while avoiding post-handover retrofits.
+                  </p>
+                </figcaption>
+              </figure>
+            </Reveal>
+
+            <Reveal delayMs={85}>
+              <figure className="border border-border-grey bg-light-grey/40 overflow-hidden h-full flex flex-col">
+                <div className="relative aspect-[16/10] w-full">
+                  <Image
+                    src="/images/integrated-access-terminal.webp"
+                    alt="Concept visualisation of a spacious covered metro landing interface separating primary pedestrian movement from perimeter convenience retail zones"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover"
+                  />
+                  <span className="absolute bottom-3 left-3 bg-[#051D3B]/84 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-white/90">
+                    Concept visualisation &middot; Landing interface zoning
+                  </span>
+                </div>
+                <figcaption className="p-6 space-y-2 flex-1">
+                  <h3 className="font-heading text-[22px] font-bold text-navy">
+                    Safety-First Circulation &amp; Retail Zoning
+                  </h3>
+                  <p className="text-[14.5px] leading-relaxed text-graphite">
+                    Any proposed retail kiosk is strictly confined to widened
+                    landings or private building interfaces — preserving full
+                    fire-egress widths, barrier-free accessible routes, and
+                    unobstructed peak commuter flow.
+                  </p>
+                </figcaption>
+              </figure>
+            </Reveal>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 border-t border-border-grey pt-8 text-[14px]">
+            <div className="space-y-1.5">
+              <p className="font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-navy">
+                01 &middot; Passenger Flow &amp; Safety First
+              </p>
+              <p className="text-graphite leading-relaxed">
+                Emergency exits, lift approaches, tactile strips, and peak
+                directional walkways remain strictly clear of commercial
+                fixtures.
+              </p>
+            </div>
+            <div className="space-y-1.5">
+              <p className="font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-infra-blue">
+                02 &middot; Regulatory &amp; Policy Compliance
+              </p>
+              <p className="text-graphite leading-relaxed">
+                Advertising and retail rights depend on separate municipal and
+                metro-agency permissions and are never assumed automatically.
+              </p>
+            </div>
+            <div className="space-y-1.5">
+              <p className="font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-urban-green">
+                03 &middot; Linked to Lifecycle Upkeep
+              </p>
+              <p className="text-graphite leading-relaxed">
+                Where approved, supplementary commercial revenue is structured
+                alongside contracted owner contributions to support long-term
+                operations.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          12 — LIFECYCLE AND OPERATIONS: VYOMWAY INSIGHT (LIGHT)
+      ===================================================================== */}
+      <section
+        id="vyomway-insight"
+        className="bg-light-grey py-20 lg:py-28 scroll-mt-20 border-b border-border-grey"
+      >
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10 space-y-12">
           <Reveal>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-end">
               <div className="lg:col-span-7">
                 <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-urban-green font-semibold">
-                  VYOMWAY INSIGHT &middot; Proposed Digital Monitoring Concept
+                  Lifecycle &amp; Operations &middot; VYOMWAY INSIGHT
                 </p>
                 <h2 className="mt-4 font-heading text-[36px] sm:text-[50px] lg:text-[62px] font-bold leading-[1.03] tracking-[-0.03em] text-navy">
                   Infrastructure That Can Be Monitored Throughout Its Life.
@@ -896,10 +1108,40 @@ export default function MetroLinkPage() {
               </div>
               <div className="lg:col-span-5 lg:pb-1">
                 <p className="text-[16.5px] leading-[1.62] text-graphite">
-                  A proposed asset-operations layer bringing structural
-                  vibration trends, footfall patterns, lighting circuits, lift
-                  availability, drainage alerts, and inspection records into one
-                  disciplined engineering view.
+                  Connecting structural engineering, commercial planning, and
+                  long-term asset care — bringing structural condition
+                  monitoring, footfall analytics, lift availability, lighting,
+                  drainage, maintenance inspections, and operational reporting
+                  into one disciplined lifecycle view.
+                </p>
+              </div>
+            </div>
+          </Reveal>
+
+          <Reveal delayMs={50}>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-white border border-border-grey p-5 sm:p-6">
+              <div className="lg:col-span-5 relative aspect-[16/10] w-full overflow-hidden">
+                <Image
+                  src="/images/vw-operations-monitoring.webp"
+                  alt="Infrastructure operations engineers monitoring pedestrian walkway status maps, lift uptime, lighting, and inspection logs in a contemporary studio"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="object-cover"
+                />
+              </div>
+              <div className="lg:col-span-7 space-y-3">
+                <span className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-urban-green font-semibold">
+                  Engineering &rarr; Commercial Planning &rarr; Managed Operations
+                </span>
+                <h3 className="font-heading text-[24px] font-bold text-navy leading-snug">
+                  Operations Designed Into the Structure From Day One
+                </h3>
+                <p className="text-[15px] leading-relaxed text-graphite">
+                  Every structural inspection hatch, sensor conduit, lift
+                  telemetry contact, and concealed drainage cleanout on ML-01 is
+                  coordinated so ongoing maintenance remains predictable,
+                  auditable, and transparent to participating property owners
+                  and authorities.
                 </p>
               </div>
             </div>

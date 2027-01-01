@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, AlertTriangle } from "lucide-react";
-import { PageHero } from "@/components/PageHero";
 import { CtaBand } from "@/components/CtaBand";
 import { SectionHeading } from "@/components/SectionHeading";
 import { Reveal } from "@/components/Reveal";
@@ -10,152 +9,198 @@ import { SolutionComparisonFramework } from "@/components/SolutionComparisonFram
 import { SolutionSelectionDiagram } from "@/components/diagrams/TechnicalDiagrams";
 
 export const metadata: Metadata = {
-  title: "Connectivity Solutions — FOBs, Skywalks & Direct Metro Access",
+  title: "Metro Access Solutions — FOBs, Building Links & Pedestrian Corridors",
   description:
-    "Explore Metro pedestrian connectivity solutions for private developments: direct Metro links, Foot Over Bridges (FOBs), skywalks, covered walkways, elevated connections, and integrated development access.",
+    "VYOMWAY evaluates site-appropriate metro access infrastructure — from elevated foot overbridges and building-integrated connections to covered pedestrian walkways, step-free access systems, and integrated urban corridors.",
+  keywords: [
+    "metro access infrastructure",
+    "elevated foot overbridges",
+    "building-to-metro connectivity",
+    "covered pedestrian walkways",
+    "step-free metro access",
+    "integrated pedestrian connections",
+  ],
   alternates: { canonical: "/solutions" },
 };
 
 const SOLUTIONS = [
   {
-    id: "direct-metro",
-    code: "A",
-    title: "Direct Metro Connectivity",
-    image: "/images/hero-urban-connectivity.webp",
-    problem:
-      "Commercial towers, retail centres, and mixed-use developments adjacent to a Metro station often lose pedestrian convenience when commuters must exit to congested streets, cross service roads, and re-enter at ground level.",
-    appropriate:
-      "Properties immediately adjoining or across a single carriageway from an operational, under-construction, or planned Metro station where concourse-level or direct entry integration is physically viable.",
-    constraints: [
-      "Existing station concourse structural capacity and fare-gate geometry",
-      "Property boundary setback, podium floor elevation, and public vs private access control",
-      "Underground utilities, stormwater drains, and fire-tender movement clearances",
-    ],
-    dependencies: [
-      "Metro rail authority / operator interface review and direct-connectivity policy terms",
-      "Licensed structural engineering assessment for station tie-in loads and movement joints",
-      "Municipal building-plan and fire-egress compliance review",
-    ],
-  },
-  {
     id: "fobs",
-    code: "B",
-    title: "Foot Over Bridges (FOBs)",
-    image: "/images/elevated-walkway.webp",
+    code: "01",
+    title: "Elevated Foot Overbridges",
+    image: "/images/metrolink/model-urban.webp",
+    imageAlt:
+      "Concept visualisation of a contemporary elevated pedestrian foot overbridge integrated with an Indian urban metro station and spanning a wide multi-lane arterial highway",
     problem:
-      "High-speed arterial highways, expressways, or railway lines physically sever developments from nearby Metro stations, creating dangerous surface crossings and long detours.",
-    appropriate:
-      "Sites separated from a Metro station by a major arterial road or linear barrier where at-grade signalised crossing cannot deliver safe, continuous pedestrian movement.",
-    constraints: [
-      "Required vertical road clearance, span length, and intermediate pier placement",
-      "Available landing footprint on both public right-of-way and private property edges",
-      "Stair, lift, and ramp space required for barrier-free universal accessibility",
-    ],
-    dependencies: [
-      "Road-owning agency (municipal corporation, PWD, MSRDC, or urban authority) right-of-way NOC",
-      "Traffic police temporary construction staging and clearance approvals",
-      "Licensed bridge/structural design, geotechnical investigation, and proof checking",
-    ],
+      "High-speed multi-lane arterial roads, expressways, or rail corridors physically sever residential neighbourhoods and office clusters from adjacent metro stations, creating unsafe surface crossings and long detours.",
+    suitable:
+      "Station precincts separated from high-density developments by wide carriageways where signalised at-grade crossings cannot safely or continuously serve peak pedestrian flows.",
+    engineering:
+      "Clear vehicular headroom envelopes, pier placement avoiding underground utilities, modular steel erection windows to reduce road disruption, and coastal corrosion protection.",
+    accessibility:
+      "Paired glazed passenger lifts and covered staircases with tactile guidance strips, anti-skid decking, continuous dual handrails, and clear sightlines at both landings.",
+    maintenance:
+      "Preventive lift AMC contracts, concealed roof gutter clearing before monsoon, protective coating inspections, luminaire upkeep, and structured housekeeping.",
   },
   {
-    id: "skywalks",
-    code: "C",
-    title: "Skywalks",
-    image: "/images/township-connectivity.webp",
+    id: "building-links",
+    legacyId: "direct-metro",
+    code: "02",
+    title: "Building-Integrated Metro Connections",
+    image: "/images/vw-solutions-building-link.webp",
+    imageAlt:
+      "Concept visualisation of a residential and commercial building podium directly connected to an elevated metro station via a covered pedestrian corridor",
     problem:
-      "Multi-block commercial districts and high-density station precincts often suffer from broken footpaths, encroached margins, and severe monsoon and heat exposure along longer walking links.",
-    appropriate:
-      "Corridors linking a Metro hub with multiple adjoining commercial buildings, business parks, or a multi-phase township where sustained pedestrian volume justifies a sheltered elevated corridor.",
-    constraints: [
-      "Visual impact, daylighting, and adjacent façade privacy clearances",
-      "Multiple land-parcel interfaces, utility corridors, and vertical access spacing",
-      "Long-term operations, housekeeping, lighting, security, and lift maintenance governance",
-    ],
-    dependencies: [
-      "Urban development authority and municipal corridor clearances",
-      "Multi-stakeholder land/easement agreements where crossing third-party frontages",
-      "Structural, architectural, MEP, and pedestrian circulation engineering coordination",
-    ],
+      "Developments sitting directly beside or opposite a metro station lose everyday transit convenience when commuters must descend to busy service roads, walk around compound walls, and climb back up to the concourse.",
+    suitable:
+      "Commercial towers, residential podiums, and mixed-use developments adjacent to or across a single carriageway from an operational, under-construction, or planned metro station.",
+    engineering:
+      "Structural movement joints separating building and bridge frames, station concourse tie-in load verification, security shutter and turnstile demarcation, and fire-egress compliance.",
+    accessibility:
+      "Level concourse-to-podium alignment eliminating unnecessary grade changes, wide barrier-free entry doors, emergency lighting, and intuitive wayfinding.",
+    maintenance:
+      "Clear interface demarcation between building facility management and shared corridor operations covering glazing cleaning, joint checks, lighting, and security coordination.",
   },
   {
-    id: "covered-links",
-    code: "D",
-    title: "Covered Pedestrian Links",
-    image: "/images/integrated-access-terminal.webp",
+    id: "covered-walkways",
+    legacyId: "covered-links",
+    code: "03",
+    title: "Covered Pedestrian Walkways",
+    image: "/images/metrolink/interior-perspective.webp",
+    imageAlt:
+      "Concept visualisation of a modern weather-protected elevated pedestrian walkway featuring natural daylighting strips, open-sided perforated side screens, and comfortable circulation",
     problem:
-      "Even where walking distance is short and no major highway divides the site, intense summer heat and heavy monsoon rain deter daily office workers and visitors from walking to the Metro.",
-    appropriate:
-      "Short-to-medium links along private setbacks, internal campus roads, or permitted public edges where weather protection and safe continuous paving solve the core barrier without a heavy bridge structure.",
-    constraints: [
-      "Setback rules, emergency vehicle clearance heights, and tree preservation",
-      "Drainage runoff management and continuous lighting/CCTV coverage",
-      "Clear delineation between private campus edges and municipal footpath right-of-way",
-    ],
-    dependencies: [
-      "Municipal setback and architectural canopy permissions where applicable",
-      "Coordinated landscape, drainage, lighting, and accessibility design",
-      "Traffic calming or raised table crossings where crossing internal/service driveways",
-    ],
+      "Intense summer heat and heavy seasonal monsoon rain deter commuters from walking even short distances between nearby buildings and metro stations.",
+    suitable:
+      "Elevated skywalk spans or at-grade setback corridors serving sustained daily footfall where thermal comfort, cross-ventilation, and continuous rain shelter are decisive.",
+    engineering:
+      "Lightweight curved roof framing with natural daylighting strips, open-sided perforated aluminium screens balancing rain deflection with airflow, and controlled stormwater downpipes.",
+    accessibility:
+      "Unobstructed walking widths, continuous tactile paving, slip-resistant stone or aggregate decks, comfortable handrail heights, and even dusk-to-dawn LED lighting.",
+    maintenance:
+      "Replaceable modular facade panels, washable anti-skid flooring, pre-monsoon drainage flushing, and periodic electrical and luminaire driver checks.",
   },
   {
-    id: "elevated-links",
-    code: "E",
-    title: "Elevated Pedestrian Connections",
-    image: "/images/engineering-integration.webp",
+    id: "station-links",
+    legacyId: "elevated-links",
+    code: "04",
+    title: "Station-to-Development Links",
+    image: "/images/metrolink/podium-interface.webp",
+    imageAlt:
+      "Concept visualisation of a station-to-development pedestrian link integrating a metro station concourse cleanly with nearby mixed-use buildings",
     problem:
-      "Complex urban grade differences, elevated podium levels, or multi-level transit interchanges force pedestrians up and down multiple stair flights between station and lobby.",
-    appropriate:
-      "Sites where matching concourse and podium elevations eliminates repeated grade changes and where structural feasibility, span geometry, and commercial economics genuinely justify elevated construction.",
-    constraints: [
-      "Differential foundation settlement between existing buildings and new structural supports",
-      "Seismic and wind load separation joints at building and station interfaces",
-      "Lifecycle capital, lift/escalator reliability, and structural inspection obligations",
-    ],
-    dependencies: [
-      "Independent licensed structural engineer and geotechnical specialist sign-off",
-      "Metro authority and municipal structural stability / NOC clearances",
-      "Appointed bridge/civil EPC contractor and independent safety audit",
-    ],
+      "Multi-building precincts and business parks near a metro station often face fragmented approaches where each plot attempts an isolated exit without coordinated circulation.",
+    suitable:
+      "Shared infrastructure opportunities where a single elevated concourse link can branch cleanly to serve two or more neighbouring residential or commercial developments.",
+    engineering:
+      "Early interface coordination with metro rail operators on unpaid concourse connectivity, modular branching structural geometry, and phased tie-in provisions for neighbouring plots.",
+    accessibility:
+      "Step-free horizontal continuity from station concourse to participating building lobbies alongside public street-level vertical access cores where required by authorities.",
+    maintenance:
+      "Contracted multi-owner operations governance distributing upkeep across participating developments, supplemented where separately permitted by commercial media or landing interfaces.",
   },
   {
-    id: "integrated-access",
-    code: "F",
-    title: "Integrated Pedestrian Access for New Developments",
-    image: "/images/structural-engineering.webp",
+    id: "step-free",
+    code: "05",
+    title: "Step-Free Access Systems",
+    image: "/images/metrolink/vertical-lift.webp",
+    imageAlt:
+      "Concept visualisation of an integrated glazed vertical passenger lift tower and barrier-free street plaza connecting ground level to an elevated metro-access walkway",
     problem:
-      "Retrofitting a Metro connection into a completed building is substantially harder and more expensive than planning structural provisions, arrival plazas, and vertical cores during masterplanning.",
-    appropriate:
-      "New commercial developments, IT parks, mixed-use projects, and redevelopment plots near operational or upcoming Metro stations while design and statutory plans are still flexible.",
-    constraints: [
-      "Coordinating Metro authority station alignment schedules with developer tower phasing",
-      "Reserving structural knock-out panels, lobby circulation, and accessible lift capacity early",
-      "Balancing public commuter flow with private building security and access turnstiles",
-    ],
-    dependencies: [
-      "Early coordination between project architect, structural consultant, and traffic planner",
-      "Alignment with local DCPR / urban development rules and Metro direct-access policies",
-      "Phased commissioning plan synced with building occupation and Metro opening dates",
-    ],
+      "Conventional stair-only foot overbridges exclude senior citizens, wheelchair users, parents with strollers, and travellers with luggage, forcing vulnerable pedestrians onto busy roads.",
+    suitable:
+      "Every grade-separated metro-access node and urban level-change interface where universal public accessibility is an essential design requirement.",
+    engineering:
+      "Glazed weather-sealed structural steel lift shafts for passive security, heavy-duty public-rated elevators, standby power/rescue systems, and gentle ramp geometry where footprint allows.",
+    accessibility:
+      "Full barrier-free compliance from street footpath to elevated deck — wide landings, braille/audible lift controls, tactile warning tiles, and sheltered waiting zones.",
+    maintenance:
+      "Real-time lift availability telemetry, rapid-response elevator AMC agreements, daily glass and cab housekeeping, and scheduled safety interlock testing.",
+  },
+  {
+    id: "urban-corridors",
+    legacyId: "skywalks",
+    code: "06",
+    title: "Integrated Urban Pedestrian Corridors",
+    image: "/images/vw-solutions-pedestrian-corridor.webp",
+    imageAlt:
+      "Illustrative architectural rendering of an integrated urban pedestrian corridor linking landscaped public spaces, mixed-use developments, and elevated metro transit infrastructure",
+    problem:
+      "Dense transit precincts suffer when streetscapes, public plazas, private setbacks, and elevated metro links are planned separately without continuous pedestrian legibility.",
+    suitable:
+      "Multi-block station districts, townships, and redevelopment corridors where combining shaded street-level plazas with selective elevated spans creates a cohesive walking network.",
+    engineering:
+      "Integrated urban design combining streetscape drainage, tree preservation, utility corridors, raised pedestrian crossings, lighting, and elevated modular structures where barriers demand them.",
+    accessibility:
+      "Continuous kerb-free footpaths, shaded seating pockets, clear multimodal wayfinding, and safe separation between pedestrian movement and vehicular drop-off zones.",
+    maintenance:
+      "Coordinated precinct-level operations covering street lighting, landscaping, paving repairs, lift uptime, security monitoring, and shared stakeholder reporting.",
   },
 ];
 
 export default function SolutionsPage() {
   return (
     <>
-      <PageHero
-        eyebrow="Connectivity Solutions"
-        headline="Practical Pedestrian Connections Around Metro Infrastructure."
-        description="Every site has different geometry, road barriers, building levels, and authority boundaries. We evaluate direct Metro links, FOBs, skywalks, covered walkways, and at-grade options objectively before recommending a structural path."
-        imageSrc="/images/elevated-walkway.webp"
-        imageAlt="Illustrative preliminary concept of a covered elevated pedestrian skywalk linking a commercial corridor with Metro infrastructure"
-      />
+      {/* Architectural Image-Led Hero */}
+      <section className="relative bg-navy-dark text-white overflow-hidden">
+        <div className="relative min-h-[500px] sm:min-h-[560px] flex items-end">
+          <Image
+            src="/images/vw-solutions-pedestrian-corridor.webp"
+            alt="Illustrative architectural rendering of an integrated urban pedestrian corridor linking public spaces, mixed-use developments, and elevated metro transit"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+          <div
+            className="absolute inset-0 bg-gradient-to-r from-[#051B38]/90 via-[#051B38]/60 to-[#051B38]/20"
+            aria-hidden="true"
+          />
+          <div
+            className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[#051B38]/94 via-[#051B38]/55 to-transparent"
+            aria-hidden="true"
+          />
 
-      {/* Non-Structural / At-Grade Principle Banner */}
+          <div className="relative mx-auto w-full max-w-[1380px] px-5 sm:px-8 lg:px-10 py-16 sm:py-22 space-y-5">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#8CD9BE]">
+              Metro Access Infrastructure Solutions
+            </p>
+            <h1 className="font-heading text-[40px] sm:text-[56px] lg:text-[72px] font-extrabold leading-[1.01] tracking-[-0.035em] text-white max-w-4xl">
+              The Right Connection for Every Urban Site.
+            </h1>
+            <p className="text-[18px] sm:text-[19.5px] leading-[1.6] text-white/86 max-w-3xl">
+              VYOMWAY does not sell one standard bridge for every plot. We
+              evaluate local road barriers, building frontages, concourse
+              levels, accessibility needs, and lifecycle upkeep before shaping
+              the right metro-access solution.
+            </p>
+            <div className="pt-4 border-t border-white/18 flex flex-wrap gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.14em] text-white/78">
+              {SOLUTIONS.map((s) => (
+                <a
+                  key={s.id}
+                  href={`#${s.id}`}
+                  className="hover:text-[#8CD9BE] transition-colors"
+                >
+                  {s.code} {s.title.split(" ")[0]}
+                </a>
+              ))}
+              <a
+                href="#compare"
+                className="text-energy-orange hover:text-white transition-colors"
+              >
+                Compare Pathways &darr;
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Non-Structural / Site-First Principle Banner */}
       <section
         id="at-grade-note"
         className="bg-white border-b border-border-grey py-10"
       >
-        <div className="mx-auto max-w-[1260px] px-5 sm:px-8">
+        <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10">
           <div className="border-l-4 border-energy-orange bg-light-grey p-6 flex flex-col md:flex-row md:items-start gap-4">
             <AlertTriangle
               className="h-6 w-6 text-energy-orange shrink-0 mt-0.5"
@@ -166,17 +211,17 @@ export default function SolutionsPage() {
                 An Elevated Structure Is Not Always the Right Answer
               </h2>
               <p className="text-[14.5px] leading-relaxed text-graphite">
-                Foot over bridges and skywalks involve meaningful structural
-                cost, landing constraints, vertical-transport maintenance, and
-                multi-agency approvals. Where pedestrian barriers can be solved
-                more effectively through{" "}
+                Foot overbridges and skywalks carry meaningful structural cost,
+                landing footprint, vertical-transport maintenance, and
+                multi-agency approvals. Where pedestrian gaps can be solved
+                better through{" "}
                 <strong className="text-navy">
-                  at-grade footpath continuity, shaded walkways, upgraded
-                  signalised crossings, or redesigned internal site circulation
+                  upgraded footpaths, shaded at-grade corridors, or safer
+                  signalised crossings
                 </strong>
-                , we say so plainly during screening and feasibility. Where
-                site conditions genuinely justify a grade-separated elevated
-                link, explore our flagship modular concept,{" "}
+                , we state that plainly during opportunity screening. Where an
+                elevated structure is justified, explore our modular engineering
+                platform,{" "}
                 <Link
                   href="/metrolink"
                   className="font-semibold text-navy underline decoration-urban-green underline-offset-4 hover:text-infra-blue transition-colors"
@@ -190,91 +235,123 @@ export default function SolutionsPage() {
         </div>
       </section>
 
-      {/* Six Solution Categories */}
-      <section className="bg-light-grey py-16 lg:py-24">
-        <div className="mx-auto max-w-[1260px] px-5 sm:px-8 space-y-12">
-          {SOLUTIONS.map((sol) => (
+      {/* Six Image-Led Solution Showcases */}
+      <section className="bg-light-grey py-18 lg:py-26">
+        <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10 space-y-14">
+          {SOLUTIONS.map((sol, idx) => (
             <article
               key={sol.id}
               id={sol.id}
               className="bg-white border border-border-grey overflow-hidden scroll-mt-24"
             >
+              {sol.legacyId && (
+                <span id={sol.legacyId} className="sr-only" aria-hidden="true" />
+              )}
               <div className="grid grid-cols-1 lg:grid-cols-12">
-                <div className="lg:col-span-5 flex flex-col bg-navy border-b lg:border-b-0 lg:border-r border-border-grey">
-                  <div className="relative aspect-[16/10] lg:aspect-auto lg:flex-1 lg:min-h-[420px] w-full overflow-hidden">
+                {/* Large Architectural Image Column (Alternating editorial rhythm) */}
+                <div
+                  className={`lg:col-span-6 flex flex-col bg-navy border-b lg:border-b-0 border-border-grey ${
+                    idx % 2 === 1
+                      ? "lg:order-2 lg:border-l"
+                      : "lg:border-r"
+                  }`}
+                >
+                  <div className="relative aspect-[16/10] lg:aspect-auto lg:flex-1 lg:min-h-[460px] w-full overflow-hidden">
                     <Image
                       src={sol.image}
-                      alt={`Illustrative preliminary concept of ${sol.title}`}
+                      alt={sol.imageAlt}
                       fill
-                      sizes="(max-width: 1024px) 100vw, 42vw"
+                      sizes="(max-width: 1024px) 100vw, 50vw"
                       className="object-cover object-center"
                     />
+                    <span className="absolute top-4 left-4 bg-navy/92 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.15em] text-white">
+                      Solution {sol.code}
+                    </span>
+                    <span className="absolute bottom-3 left-3 bg-[#051D3B]/84 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-white/90">
+                      Concept visualisation
+                    </span>
                   </div>
-                  <p className="px-4 py-2.5 text-[11px] text-graphite border-t border-border-grey bg-white shrink-0">
-                    Illustrative preliminary concept — subject to site survey,
-                    engineering assessment and statutory approvals.
+                  <p className="px-5 py-2.5 text-[11px] font-mono text-steel-grey border-t border-border-grey bg-white shrink-0">
+                    Illustrative architectural rendering &mdash; subject to site
+                    survey, licensed engineering design, and statutory
+                    approvals.
                   </p>
                 </div>
 
-                <div className="lg:col-span-7 p-6 sm:p-8 space-y-5">
+                {/* Structured 5-Factor Technical & Operational Specification Column */}
+                <div
+                  className={`lg:col-span-6 p-6 sm:p-8 lg:p-10 space-y-6 ${
+                    idx % 2 === 1 ? "lg:order-1" : ""
+                  }`}
+                >
                   <div>
-                    <span className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-infra-blue">
-                      Category {sol.code}
+                    <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-infra-blue">
+                      Typology {sol.code}
                     </span>
-                    <h2 className="mt-1 font-heading text-[24px] font-bold text-navy">
+                    <h2 className="mt-1.5 font-heading text-[28px] sm:text-[34px] font-bold leading-[1.1] tracking-[-0.025em] text-navy">
                       {sol.title}
                     </h2>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-[14px]">
-                    <div className="bg-light-grey/50 border border-border-grey p-4">
-                      <p className="font-mono text-[10.5px] uppercase tracking-wider text-navy font-semibold">
-                        Problem It May Solve
+                    <div className="bg-light-grey/60 border border-border-grey p-4">
+                      <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-navy font-semibold">
+                        Problem Addressed
                       </p>
                       <p className="mt-1.5 leading-relaxed text-graphite">
                         {sol.problem}
                       </p>
                     </div>
-                    <div className="bg-light-grey/50 border border-border-grey p-4">
-                      <p className="font-mono text-[10.5px] uppercase tracking-wider text-infra-blue font-semibold">
-                        When It May Be Appropriate
+                    <div className="bg-light-grey/60 border border-border-grey p-4">
+                      <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-infra-blue font-semibold">
+                        Where It May Be Suitable
                       </p>
                       <p className="mt-1.5 leading-relaxed text-graphite">
-                        {sol.appropriate}
+                        {sol.suitable}
                       </p>
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-1 text-[13.5px]">
-                    <div>
-                      <h3 className="font-heading font-bold text-navy">
-                        Important Site Constraints
-                      </h3>
-                      <ul className="mt-2 space-y-1.5 text-graphite list-disc pl-4">
-                        {sol.constraints.map((c) => (
-                          <li key={c}>{c}</li>
-                        ))}
-                      </ul>
+                  <dl className="divide-y divide-border-grey border-t border-border-grey text-[14px]">
+                    <div className="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-2">
+                      <dt className="sm:col-span-4 font-heading font-bold text-navy">
+                        Engineering Considerations
+                      </dt>
+                      <dd className="sm:col-span-8 text-graphite leading-relaxed">
+                        {sol.engineering}
+                      </dd>
                     </div>
-                    <div>
-                      <h3 className="font-heading font-bold text-navy">
-                        Engineering &amp; Authority Dependencies
-                      </h3>
-                      <ul className="mt-2 space-y-1.5 text-graphite list-disc pl-4">
-                        {sol.dependencies.map((d) => (
-                          <li key={d}>{d}</li>
-                        ))}
-                      </ul>
+                    <div className="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-2">
+                      <dt className="sm:col-span-4 font-heading font-bold text-navy">
+                        Accessibility Requirements
+                      </dt>
+                      <dd className="sm:col-span-8 text-graphite leading-relaxed">
+                        {sol.accessibility}
+                      </dd>
                     </div>
-                  </div>
+                    <div className="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-2">
+                      <dt className="sm:col-span-4 font-heading font-bold text-navy">
+                        Maintenance Considerations
+                      </dt>
+                      <dd className="sm:col-span-8 text-graphite leading-relaxed">
+                        {sol.maintenance}
+                      </dd>
+                    </div>
+                  </dl>
 
-                  <div className="pt-2">
+                  <div className="pt-1 flex flex-wrap items-center gap-6">
                     <Link
-                      href="/contact"
-                      className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-navy hover:text-infra-blue"
+                      href="/developers#developer-enquiry"
+                      className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-navy hover:text-energy-orange transition-colors"
                     >
-                      Discuss suitability for your development
+                      Assess suitability for your corridor
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                    <Link
+                      href="/metrolink"
+                      className="text-[13.5px] font-medium text-infra-blue hover:text-navy transition-colors"
+                    >
+                      Inspect MetroLink ML-01 platform &rarr;
                     </Link>
                   </div>
                 </div>
@@ -284,17 +361,17 @@ export default function SolutionsPage() {
         </div>
       </section>
 
-      {/* Objective Pathway Comparison (Consolidated from /compare-solutions) */}
+      {/* Objective Pathway Comparison Framework */}
       <section
         id="compare"
         className="bg-white border-t border-border-grey py-18 lg:py-24 scroll-mt-24"
       >
-        <div className="mx-auto max-w-[1260px] px-5 sm:px-8 space-y-12">
+        <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10 space-y-12">
           <Reveal>
             <SectionHeading
               eyebrow="Compare Infrastructure Pathways"
               title="Choosing the Right Connection Without Product Bias."
-              description="No single structure fits every site. Suitability depends on distance, road barriers, passenger demand, right-of-way space, station geometry, approvals, and long-term maintenance."
+              description="Suitability depends on walking distance, arterial barriers, neighbouring development density, right-of-way space, station geometry, statutory approvals, and long-term maintenance capacity."
             />
           </Reveal>
 
@@ -310,12 +387,12 @@ export default function SolutionsPage() {
 
       <CtaBand
         eyebrow="Next Step"
-        headline="Unsure Which Connectivity Option Fits Your Site?"
-        description="Start with an introductory discussion or preliminary site assessment to evaluate at-grade, covered, and elevated alternatives against real physical and statutory constraints."
+        headline="Unsure Which Metro Access Solution Fits Your Corridor?"
+        description="Start with an opportunity screening and site walkthrough to evaluate at-grade, building-linked, covered, and elevated alternatives against real site and statutory conditions."
         primaryLabel="Discuss a Project"
         primaryHref="/contact"
-        secondaryLabel="How Projects Proceed"
-        secondaryHref="/developers#process"
+        secondaryLabel="Explore Shared Developer Model"
+        secondaryHref="/developers"
       />
     </>
   );

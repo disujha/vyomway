@@ -35,20 +35,22 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
   title: {
-    default: "VYOMWAY — Better Metro Connectivity for Mumbai",
-    template: "%s | VYOMWAY — Urban Infrastructure & Mobility",
+    default: "VYOMWAY — Metro Access Infrastructure | Connecting Buildings to the Metro",
+    template: "%s | VYOMWAY — Metro Access Infrastructure",
   },
   description:
-    "The Metro is only part of the journey. VYOMWAY helps connect the places where Mumbai lives and works to the Metro network through better pedestrian infrastructure.",
+    "The Metro is only part of the journey. VYOMWAY develops and manages shared pedestrian access infrastructure, bringing property owners, developers, and public authorities together to connect buildings to urban transit.",
   applicationName: SITE_CONFIG.brand,
   keywords: [
-    "Mumbai Metro pedestrian connectivity",
-    "Metro connectivity for commercial developments",
-    "FOB development Mumbai",
-    "skywalk development",
-    "covered pedestrian walkways",
-    "Metro station access Mumbai",
-    "pedestrian infrastructure project development",
+    "Metro access infrastructure",
+    "Building-to-metro connectivity",
+    "Metro pedestrian access",
+    "Shared pedestrian infrastructure",
+    "Metro station connectivity",
+    "Metro skywalk development",
+    "Transit-oriented pedestrian infrastructure",
+    "Metro access solutions for developers",
+    "Integrated pedestrian connections",
     "VYOMWAY",
     "Rethela Technology",
   ],
@@ -76,23 +78,23 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: SITE_CONFIG.url,
     siteName: `${SITE_CONFIG.brand} — ${SITE_CONFIG.descriptor}`,
-    title: "VYOMWAY — The Metro is only part of the journey.",
+    title: "VYOMWAY — Metro Access Infrastructure | We connect buildings to the Metro.",
     description:
-      "Better connections between Metro stations and the places people need to reach. Connecting Places. Moving Cities.",
+      "The Metro is only part of the journey. VYOMWAY develops and manages shared pedestrian access infrastructure connecting developments and communities to urban transit.",
     images: [
       {
         url: SITE_CONFIG.ogImage,
-        width: 1200,
-        height: 630,
-        alt: "VYOMWAY — Urban Infrastructure & Mobility. Connecting Places. Moving Cities.",
+        width: 1344,
+        height: 756,
+        alt: "VYOMWAY — Metro Access Infrastructure. Conceptual architectural visualisation of buildings connected to an urban metro station.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "VYOMWAY — The Metro is only part of the journey.",
+    title: "VYOMWAY — Metro Access Infrastructure | We connect buildings to the Metro.",
     description:
-      "Better connections between Metro stations and the places people need to reach. Connecting Places. Moving Cities.",
+      "The Metro is only part of the journey. VYOMWAY develops and manages shared pedestrian access infrastructure connecting developments to urban transit.",
     images: [SITE_CONFIG.ogImage],
   },
   robots: {
@@ -121,7 +123,7 @@ export default function RootLayout({
     logo: `${SITE_CONFIG.url}/icon-512.png`,
     slogan: SITE_CONFIG.tagline,
     description:
-      "An urban infrastructure and mobility initiative focused on improving pedestrian connectivity between Metro stations, residential communities, commercial developments, and surrounding neighbourhoods in Mumbai.",
+      "A Metro Access Infrastructure Development and Management initiative focused on identifying, structuring, developing, and managing shared pedestrian access infrastructure connecting buildings, communities, and urban spaces to metro stations.",
     parentOrganization: {
       "@type": "Organization",
       name: SITE_CONFIG.parentCompany,

@@ -2,955 +2,817 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
-import { SITE_CONFIG } from "@/lib/site-config";
+import { SharedInfrastructureVisual } from "@/components/visuals/SharedInfrastructureVisual";
+import {
+  CommercialOperationsSupportDiagram,
+  SharedInfrastructureSimpleModel,
+} from "@/components/visuals/SharedInfrastructureModelDiagram";
 
-const STREET_OBSERVATIONS = [
+const CONNECTIVITY_PROBLEMS = [
   {
     index: "01",
-    title: "The longer way around.",
-    note: "A property two hundred metres from a station can still take ten minutes on foot.",
+    title: "Disconnected developments",
+    detail:
+      "Residential and commercial buildings sit close to metro stations on the map yet remain separated from direct pedestrian entry.",
   },
   {
     index: "02",
-    title: "The difficult crossing.",
-    note: "Arterial roads and highway carriageways turn everyday walks into daily friction.",
+    title: "Difficult pedestrian crossings and detours",
+    detail:
+      "Busy multi-lane arterial roads and fenced medians force indirect walks that deter daily public-transit use.",
   },
   {
     index: "03",
-    title: "The missing connection.",
-    note: "Stations and neighbouring developments are rarely designed as one continuous journey.",
+    title: "Inadequate direct and step-free station access",
+    detail:
+      "Broken footpaths, missing weather shelter, and unassisted level changes make station approaches difficult for commuters of all ages.",
   },
 ];
 
-const URBAN_IMPACT_MECHANISMS = [
-  {
-    index: "01",
-    text: "Reducing dependence on short feeder-vehicle journeys to Metro stations.",
-  },
-  {
-    index: "02",
-    text: "Reducing some station-area pick-up and drop-off pressure.",
-  },
-  {
-    index: "03",
-    text: "Improving pedestrian circulation and road-crossing conditions.",
-  },
-  {
-    index: "04",
-    text: "Reducing walking detours and improving station access time.",
-  },
-  {
-    index: "05",
-    text: "Making public transport more practical for surrounding communities.",
-  },
-];
-
-const FOUR_CAPABILITIES = [
+const VYOMWAY_PROCESS_STAGES = [
   {
     step: "01",
-    phase: "CONSULT",
-    title: "Understand the place",
+    phase: "IDENTIFY",
+    title: "Identify Opportunities",
     summary:
-      "Pedestrian demand, access gaps, station interfaces, traffic conditions, development context and site constraints.",
-    imageSrc: "/images/redesign/pedestrian-journey-mumbai.webp",
+      "Screen metro corridors and surrounding residential and commercial catchments to pinpoint where shared access infrastructure can bridge everyday walking gaps.",
+    imageSrc: "/images/vw-process-identify.webp",
     imageAlt:
-      "Street-level documentary view of Mumbai commuters walking toward an elevated Metro corridor",
-    imageNote: "Site & pedestrian context",
+      "Elevated aerial view of an urban metro station surrounded by residential towers, commercial buildings, and arterial avenues illustrating connectivity assessment",
+    caption: "Illustrative aerial context",
   },
   {
     step: "02",
-    phase: "DESIGN",
-    title: "Find the right solution",
+    phase: "STRUCTURE",
+    title: "Structure Collaborative Projects",
     summary:
-      "Compare at-grade, covered and elevated alternatives. Develop architectural concepts, preliminary engineering briefs, feasibility assessments and cost frameworks with qualified specialists.",
-    imageSrc: "/images/redesign/institutional-collaboration.webp",
+      "Convene neighbouring property owners, architects, and engineers to align site concepts, shared participation frameworks, and approval pathways.",
+    imageSrc: "/images/vw-process-structure.webp",
     imageAlt:
-      "Urban planners and architects evaluating Mumbai corridor maps and pedestrian infrastructure concepts",
-    imageNote: "Alternatives & feasibility",
+      "Urban planners, engineers, and property stakeholders reviewing architectural site plans and a physical connectivity model around a studio table",
+    caption: "Illustrative planning workshop",
   },
   {
     step: "03",
-    phase: "DELIVER",
-    title: "Build smarter",
+    phase: "DEVELOP",
+    title: "Develop Infrastructure",
     summary:
-      "Coordinate structural engineering, fabrication, procurement, construction and installation through qualified partners — emphasising modular and prefabricated construction where suitable, efficient installation methodology, reduced site disruption and quality control.",
-    imageSrc: "/images/redesign/engineering-craft-bridge.webp",
+      "Coordinate licensed engineering design, statutory clearances, fabrication, and qualified EPC construction with disciplined urban safety supervision.",
+    imageSrc: "/images/vw-process-develop.webp",
     imageAlt:
-      "Conceptual architectural visualization of a modular steel and glass elevated pedestrian link designed for Mumbai",
-    imageNote: "Conceptual delivery illustration",
+      "Illustrative urban construction scene showing a modular steel pedestrian walkway segment being hoisted onto concrete piers under engineering supervision beside a metro corridor",
+    caption: "Illustrative construction activity",
   },
   {
     step: "04",
-    phase: "ENABLE",
-    title: "Make infrastructure work better",
+    phase: "MANAGE",
+    title: "Manage Operations",
     summary:
-      "Design for durability, accessibility, lighting, wayfinding, security, inspection, maintenance and appropriate technology-enabled monitoring.",
-    imageSrc: "/images/redesign/solution-covered-walkway.webp",
+      "Coordinate ongoing structural inspections, lift uptime monitoring, lighting, drainage, and housekeeping so completed connections stay dependable.",
+    imageSrc: "/images/metrolink/smart-monitoring.webp",
     imageAlt:
-      "Conceptual architectural view of a sunlit, well-maintained covered pedestrian walkway",
-    imageNote: "Conceptual lifecycle illustration",
+      "Field-mounted weatherproof structural monitoring enclosure, conduit, recessed soffit LED lighting, and security camera installed along an operational pedestrian walkway girder",
+    caption: "Illustrative operational monitoring hardware",
   },
 ];
 
-const SOLUTION_GROUPS = [
+const SOLUTION_CATEGORIES = [
   {
     number: "01",
-    title: "Better pedestrian streets",
+    title: "Pedestrian Foot Overbridges",
     description:
-      "Wide, shaded, barrier-free footpaths and clear crossings where surface streets can carry the walk safely.",
-    imageSrc: "/images/redesign/solution-better-streets.webp",
+      "Grade-separated arterial crossings with glazed lifts and covered stair cores where busy roads divide neighbourhoods from stations.",
+    imageSrc: "/images/metrolink/model-urban.webp",
     imageAlt:
-      "Conceptual architectural view of a contemporary Mumbai street with wide shaded footpaths, tactile paving, and clear zebra crossings",
-    href: "/solutions#at-grade-note",
-    caption: "Conceptual streetscape illustration",
+      "Concept visualisation of a contemporary pedestrian foot overbridge crossing a multi-lane urban arterial road with glazed lift cores",
+    href: "/solutions#fobs",
+    caption: "Concept visualisation",
   },
   {
     number: "02",
-    title: "Covered walkways",
+    title: "Building-Integrated Connections",
     description:
-      "Weather-protected walking corridors integrated cleanly into residential and commercial frontages for heat and monsoon comfort.",
-    imageSrc: "/images/redesign/solution-covered-walkway.webp",
+      "Direct elevated corridors linking residential podiums and commercial towers cleanly into metro station concourses.",
+    imageSrc: "/images/vw-solutions-building-link.webp",
     imageAlt:
-      "Conceptual architectural view of a shaded steel-and-timber covered pedestrian walkway integrated alongside a Mumbai commercial plaza",
-    href: "/solutions#skywalks",
-    caption: "Conceptual architectural visualization",
+      "Concept visualisation of a residential and commercial building podium linked directly to an elevated metro station through a covered walkway",
+    href: "/solutions#building-links",
+    caption: "Concept visualisation",
   },
   {
     number: "03",
-    title: "Direct Metro connections",
+    title: "Covered Pedestrian Walkways",
     description:
-      "Dedicated pedestrian links connecting commercial towers, mixed-use podiums, and townships directly to station concourses.",
-    imageSrc: "/images/redesign/connectivity-possibilities.webp",
+      "Monsoon-ready, naturally ventilated walkways offering continuous rain shelter, shade, and clear evening illumination.",
+    imageSrc: "/images/metrolink/interior-perspective.webp",
     imageAlt:
-      "Conceptual architectural visualization of a direct elevated pedestrian link connecting a commercial podium to a Mumbai Metro station",
-    href: "/solutions#direct-metro",
-    caption: "Conceptual architectural visualization — not an approved project",
+      "Concept visualisation of a bright, naturally ventilated covered pedestrian walkway with open-sided perforated screens and tactile paving",
+    href: "/solutions#covered-walkways",
+    caption: "Concept visualisation",
   },
   {
     number: "04",
-    title: "Foot overbridges and skywalks",
+    title: "Integrated Urban Pedestrian Connections",
     description:
-      "Grade-separated pedestrian structures evaluated objectively only where arterial roads or urban barriers rule out safe crossings.",
-    imageSrc: "/images/redesign/solution-direct-metro-link.webp",
+      "Coordinated street plazas, step-free vertical access cores, and elevated links uniting multiple plots with public transit.",
+    imageSrc: "/images/vw-solutions-pedestrian-corridor.webp",
     imageAlt:
-      "Conceptual architectural visualization of an elevated foot overbridge and skywalk with accessible lift core spanning a Mumbai arterial road",
-    href: "/solutions#fobs",
-    caption: "Conceptual architectural visualization — subject to site feasibility",
+      "Illustrative architectural rendering of an integrated urban pedestrian corridor connecting tree-lined plazas, mixed-use towers, and elevated metro transit",
+    href: "/solutions#urban-corridors",
+    caption: "Illustrative architectural rendering",
   },
 ];
 
-const ENGINEERING_PRINCIPLES = [
-  {
-    code: "01",
-    title: "Mumbai-ready materials & corrosion protection",
-    detail:
-      "Material selection and protective coatings specified for coastal humidity, heavy monsoon exposure, and high daily footfall.",
-  },
-  {
-    code: "02",
-    title: "Structural optimisation & long-life design",
-    detail:
-      "Efficient structural framing developed with licensed engineers for slender visual profiles and durable multi-decade service life.",
-  },
-  {
-    code: "03",
-    title: "Modular fabrication where site conditions permit",
-    detail:
-      "Off-site prefabricated steel and architectural assemblies prioritised where geometry and logistics support controlled factory quality.",
-  },
-  {
-    code: "04",
-    title: "Reduced on-site assembly & disruption where feasible",
-    detail:
-      "Installation methodologies planned to minimise arterial lane closures and neighbourhood disruption during erection.",
-  },
-  {
-    code: "05",
-    title: "Safe & accessible pedestrian circulation",
-    detail:
-      "Barrier-free lifts, ramps, comfortable walkway widths, weather shelter, and clear sightlines for commuters of all ages.",
-  },
-  {
-    code: "06",
-    title: "Appropriate lighting, CCTV provisions & wayfinding",
-    detail:
-      "Well-lit evening visibility, integrated security provisions, and legible navigation between station exits and destinations.",
-  },
-  {
-    code: "07",
-    title: "Planned inspection & lifecycle maintenance",
-    detail:
-      "Maintainable drainage, glazing, mechanical access, and structured inspection regimes embedded from concept stage.",
-  },
-  {
-    code: "08",
-    title: "Technology-enabled asset monitoring where justified",
-    detail:
-      "Practical condition, footfall, and maintenance monitoring deployed selectively where operational value is clear.",
-  },
+const OPERATIONS_CAPABILITIES = [
+  "Infrastructure inspections",
+  "Housekeeping and cleaning",
+  "Lighting and electrical maintenance",
+  "Lift availability",
+  "Drainage and monsoon preparedness",
+  "Structural condition monitoring",
 ];
 
-const DEVELOPER_SEQUENCE = [
-  { step: "01", label: "Property and access assessment." },
-  { step: "02", label: "Connectivity alternatives." },
-  { step: "03", label: "Preliminary design and feasibility." },
-  { step: "04", label: "Engineering and authority coordination." },
-  { step: "05", label: "Delivery planning and implementation coordination." },
-];
-
-export function HumanStorySection() {
+/**
+ * SECTION 2 — THE MISSING LINK IN URBAN MOBILITY (White)
+ */
+export function ConnectivityProblemSection() {
   return (
-    <section className="bg-white py-24 lg:py-32">
-      <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10">
-        <Reveal>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-end">
-            <div className="lg:col-span-7">
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-infra-blue">
-                01 &middot; The Human Story
-              </p>
-              <h2 className="mt-4 font-heading text-[36px] sm:text-[50px] lg:text-[64px] font-bold leading-[1.04] tracking-[-0.03em] text-navy">
-                A station can be close. Getting there can still be difficult.
-              </h2>
-            </div>
-            <div className="lg:col-span-5 lg:pb-2">
-              <p className="text-[18px] sm:text-[20px] leading-[1.55] text-graphite">
-                A short distance on the map can become a difficult journey on
-                the street.
-              </p>
-            </div>
-          </div>
-        </Reveal>
-
-        <Reveal delayMs={80}>
-          <figure className="mt-12 lg:mt-16">
-            <div className="relative aspect-[16/9] sm:aspect-[21/10] w-full overflow-hidden bg-light-grey">
-              <Image
-                src="/images/redesign/pedestrian-journey-mumbai.webp"
-                alt="Mumbai commuters walking along a busy city footpath and road crossing toward an elevated Metro station ahead"
-                fill
-                sizes="(max-width: 1380px) 100vw, 1380px"
-                className="object-cover object-center"
-              />
-            </div>
-            <figcaption className="mt-3 font-mono text-[11px] tracking-[0.04em] text-graphite/75">
-              Illustrative street-level documentary scene — everyday pedestrian
-              movement toward an elevated Metro corridor in Mumbai.
-            </figcaption>
-          </figure>
-        </Reveal>
-
-        <Reveal delayMs={120}>
-          <div className="mt-14 lg:mt-16 grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-14 pt-10 border-t border-border-grey">
-            {STREET_OBSERVATIONS.map((item) => (
-              <div key={item.index} className="space-y-3">
-                <span className="font-mono text-[12px] font-semibold tracking-[0.12em] text-energy-orange">
-                  {item.index}
-                </span>
-                <h3 className="font-heading text-[26px] sm:text-[30px] font-bold leading-[1.12] tracking-[-0.025em] text-navy">
-                  {item.title}
-                </h3>
-                <p className="text-[16px] leading-[1.6] text-graphite">
-                  {item.note}
-                </p>
-              </div>
-            ))}
-          </div>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-export function UrbanImpactSection() {
-  return (
-    <section className="bg-navy text-white py-24 lg:py-32">
-      <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          <Reveal className="lg:col-span-6 space-y-6">
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#79C4EC]">
-              02 &middot; Broader Urban Impact
-            </p>
-            <h2 className="font-heading text-[36px] sm:text-[50px] lg:text-[62px] font-bold leading-[1.03] tracking-[-0.03em] text-white">
-              Better connections. Less dependence on short vehicle trips.
-            </h2>
-            <p className="text-[18px] sm:text-[19.5px] leading-[1.6] text-white/85 max-w-[560px]">
-              When people can reach Metro safely and directly on foot, some
-              short feeder journeys by private vehicles and auto-rickshaws may
-              no longer be necessary.
-            </p>
-
-            <figure className="pt-4">
-              <div className="relative aspect-[16/10] w-full overflow-hidden border border-white/15">
-                <Image
-                  src="/images/redesign/urban-impact-mumbai-feeder.webp"
-                  alt="Mumbai Metro station-area street showing kerbside feeder auto-rickshaws and drop-off vehicles alongside commuters walking toward the station"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover object-center"
-                />
-              </div>
-              <figcaption className="mt-3 font-mono text-[11px] text-white/60">
-                Illustrative urban street scene — station-area feeder traffic
-                and pedestrian access conditions.
-              </figcaption>
-            </figure>
-          </Reveal>
-
-          <Reveal delayMs={90} className="lg:col-span-6 lg:pt-12 space-y-8">
-            <div className="space-y-2">
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-energy-orange">
-                How Better Pedestrian Access Can Contribute
-              </p>
-              <p className="text-[15.5px] leading-relaxed text-white/75">
-                Pedestrian infrastructure alone does not solve city-wide traffic
-                congestion, and actual outcomes vary by station. Where walking
-                becomes direct, safe, and sheltered, better connections can
-                contribute to:
-              </p>
-            </div>
-
-            <ul className="divide-y divide-white/15 border-y border-white/15">
-              {URBAN_IMPACT_MECHANISMS.map((item) => (
-                <li
-                  key={item.index}
-                  className="py-5 flex items-baseline gap-5"
-                >
-                  <span className="font-mono text-[12px] font-semibold text-energy-orange shrink-0">
-                    {item.index}
-                  </span>
-                  <span className="font-heading text-[20px] sm:text-[22px] font-semibold leading-[1.3] text-white/95">
-                    {item.text}
-                  </span>
-                </li>
-              ))}
-            </ul>
-
-            <p className="font-mono text-[11.5px] leading-relaxed text-white/60">
-              Potential urban outcomes shown above are distinguished from
-              measured results. Station-specific traffic, feeder-trip, and
-              pedestrian assessments are documented individually as field data
-              is collected.
-            </p>
-          </Reveal>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function FourCapabilitiesSection() {
-  return (
-    <section className="bg-light-grey py-24 lg:py-32 border-y border-border-grey">
-      <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10">
+    <section className="bg-white py-20 lg:py-28 border-b border-border-grey">
+      <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10 space-y-12">
         <Reveal>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-end">
-            <div className="lg:col-span-7">
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-infra-blue">
-                05 &middot; End-to-End Project Development &amp; Delivery
+            <div className="lg:col-span-6">
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-infra-blue font-semibold">
+                The Urban Accessibility Gap
               </p>
-              <h2 className="mt-4 font-heading text-[36px] sm:text-[50px] lg:text-[64px] font-bold leading-[1.03] tracking-[-0.03em] text-navy">
-                From a missing connection to a working solution.
+              <h2 className="mt-3 font-heading text-[34px] sm:text-[48px] lg:text-[58px] font-bold leading-[1.04] tracking-[-0.03em] text-navy">
+                The Missing Link in Urban Mobility.
               </h2>
             </div>
-            <div className="lg:col-span-5 lg:pb-1 space-y-2">
-              <p className="font-heading text-[20px] font-bold text-navy">
-                We build the missing walk.
-              </p>
-              <p className="text-[16px] leading-[1.6] text-graphite">
-                Four disciplined stages coordinating site planning, concept
-                design, engineering delivery, and long-term usability with
-                qualified specialists and partners.
+            <div className="lg:col-span-6 lg:pb-1">
+              <p className="text-[17px] sm:text-[18.5px] leading-[1.62] text-graphite max-w-[600px]">
+                Metro networks are expanding, but the connection between
+                stations and surrounding buildings is often incomplete.
+                Pedestrians still face busy roads, detours and inadequate access
+                infrastructure.
               </p>
             </div>
           </div>
         </Reveal>
 
-        {/* Image-Led 4-Stage Editorial Architecture */}
-        <div className="mt-14 lg:mt-18 grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
-          {FOUR_CAPABILITIES.map((cap, idx) => (
-            <Reveal key={cap.phase} delayMs={idx * 55}>
-              <article className="bg-white border border-border-grey h-full flex flex-col justify-between">
-                <div>
-                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-navy">
-                    <Image
-                      src={cap.imageSrc}
-                      alt={cap.imageAlt}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                      className="object-cover"
-                    />
-                    <div className="absolute inset-x-0 top-0 p-4 flex items-center justify-between">
-                      <span className="bg-navy px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-white">
-                        {cap.step} &middot; {cap.phase}
-                      </span>
-                      <span className="bg-white/92 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-navy">
-                        {cap.imageNote}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="p-7 sm:p-9 space-y-3.5">
-                    <h3 className="font-heading text-[28px] sm:text-[32px] font-bold leading-[1.1] tracking-[-0.025em] text-navy">
-                      {cap.title}
-                    </h3>
-                    <p className="text-[16px] leading-[1.68] text-graphite">
-                      {cap.summary}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="px-7 sm:px-9 py-4 border-t border-border-grey font-mono text-[11px] uppercase tracking-[0.12em] text-infra-blue">
-                  Stage {cap.step} &mdash; {cap.phase}
-                </div>
-              </article>
-            </Reveal>
-          ))}
-        </div>
-
-        <p className="mt-10 text-[13.5px] leading-relaxed text-graphite/85 max-w-4xl">
-          VYOMWAY acts as an urban connectivity project-development and delivery
-          coordination partner. Formal structural design sign-offs, statutory
-          clearances, and civil construction are executed with licensed
-          engineering consultants, qualified EPC partners, and relevant public
-          authorities.
-        </p>
-      </div>
-    </section>
-  );
-}
-
-export function SolutionsEditorialSection() {
-  return (
-    <section className="bg-white py-24 lg:py-32">
-      <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10">
-        <Reveal>
-          <div className="max-w-[820px]">
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-infra-blue">
-              06 &middot; Pedestrian Infrastructure Typologies
-            </p>
-            <h2 className="mt-4 font-heading text-[36px] sm:text-[52px] lg:text-[66px] font-bold leading-[1.03] tracking-[-0.03em] text-navy">
-              Different places. Different connections.
-            </h2>
-          </div>
-        </Reveal>
-
-        <div className="mt-14 lg:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-14">
-          {SOLUTION_GROUPS.map((sol, idx) => {
-            const spanClass =
-              idx === 0 || idx === 3 ? "lg:col-span-7" : "lg:col-span-5";
-            const aspectClass =
-              idx === 0 || idx === 3
-                ? "aspect-[16/10]"
-                : "aspect-[16/10] lg:aspect-[4/3]";
-
-            return (
-              <Reveal key={sol.number} delayMs={idx * 50} className={spanClass}>
-                <Link href={sol.href} className="group block">
-                  <figure>
-                    <div
-                      className={`relative ${aspectClass} w-full overflow-hidden bg-light-grey`}
-                    >
-                      <Image
-                        src={sol.imageSrc}
-                        alt={sol.imageAlt}
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 58vw"
-                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.025]"
-                      />
-                      <span className="absolute bottom-3 left-3 bg-[#082B55]/82 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-white/90">
-                        {sol.caption}
-                      </span>
-                    </div>
-
-                    <div className="mt-5 flex items-baseline justify-between gap-4">
-                      <h3 className="font-heading text-[28px] sm:text-[34px] font-bold leading-[1.1] tracking-[-0.025em] text-navy group-hover:text-infra-blue transition-colors">
-                        {sol.title}
-                      </h3>
-                      <span className="font-mono text-[12px] text-graphite/60 shrink-0">
-                        {sol.number}
-                      </span>
-                    </div>
-                    <p className="mt-2.5 text-[16px] leading-[1.6] text-graphite max-w-xl">
-                      {sol.description}
-                    </p>
-                  </figure>
-                </Link>
-              </Reveal>
-            );
-          })}
-        </div>
-
-        <Reveal delayMs={100}>
-          <div className="mt-20 lg:mt-24 pt-12 border-t border-navy/15 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-            <blockquote className="font-heading text-[26px] sm:text-[36px] lg:text-[42px] font-semibold leading-[1.15] tracking-[-0.025em] text-navy max-w-[900px]">
-              &ldquo;Not every problem needs a bridge. The right solution starts
-              with understanding the place.&rdquo;
-            </blockquote>
-            <Link
-              href="/solutions"
-              className="inline-flex items-center gap-2 text-[15px] font-semibold text-navy hover:text-energy-orange transition-colors shrink-0"
-            >
-              Compare solution types
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-export function EngineeringDifferenceSection() {
-  return (
-    <section className="bg-light-grey py-24 lg:py-32 border-t border-border-grey">
-      <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10">
-        <Reveal>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-end">
-            <div className="lg:col-span-7">
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-infra-blue">
-                07 &middot; Design &amp; Delivery Principles
-              </p>
-              <h2 className="mt-4 font-heading text-[36px] sm:text-[52px] lg:text-[64px] font-bold leading-[1.03] tracking-[-0.03em] text-navy">
-                Engineered for the city. Designed for the long run.
-              </h2>
-            </div>
-            <div className="lg:col-span-5 lg:pb-1">
-              <p className="text-[17px] sm:text-[18px] leading-[1.62] text-graphite">
-                Every pedestrian connection is scoped around Mumbai&apos;s
-                climate, site constructability, accessibility, and multi-decade
-                maintainability — coordinated with qualified structural
-                engineers and fabrication partners.
-              </p>
-            </div>
-          </div>
-        </Reveal>
-
-        {/* Full-Width Architectural Engineering Visual */}
-        <Reveal delayMs={70}>
-          <figure className="mt-12 lg:mt-14">
-            <div className="relative aspect-[16/9] sm:aspect-[21/10] w-full overflow-hidden bg-navy border border-border-grey">
-              <Image
-                src="/images/redesign/engineering-craft-bridge.webp"
-                alt="Conceptual architectural visualization of a weather-protected, corrosion-resistant modular steel pedestrian bridge and accessible lift core in Mumbai"
-                fill
-                sizes="(max-width: 1380px) 100vw, 1380px"
-                className="object-cover object-center"
-              />
-            </div>
-            <figcaption className="mt-3 font-mono text-[11px] text-graphite/75">
-              Conceptual architectural visualization illustrating VYOMWAY&apos;s
-              design and delivery principles — not a constructed or approved
-              project.
-            </figcaption>
-          </figure>
-        </Reveal>
-
-        {/* 8 Design & Delivery Principles (Clean Editorial Spec Grid) */}
-        <Reveal delayMs={110}>
-          <div className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-t border-navy/20">
-            {ENGINEERING_PRINCIPLES.map((item) => (
-              <div
-                key={item.code}
-                className="py-7 md:pr-7 border-b border-border-grey space-y-2.5"
-              >
-                <span className="font-mono text-[11.5px] font-semibold text-energy-orange">
-                  {item.code}
+        {/* Documentary Photograph + Adjoining Editable Route Diagram */}
+        <Reveal delayMs={60}>
+          <div className="border border-border-grey bg-light-grey/40 overflow-hidden">
+            <figure>
+              <div className="relative aspect-[16/9] sm:aspect-[21/10] w-full overflow-hidden bg-light-grey">
+                <Image
+                  src="/images/vw-home-urban-connectivity.webp"
+                  alt="Documentary-style Indian metropolitan street view showing commuters on narrow conventional footpaths separated from an elevated metro station by a wide busy arterial road"
+                  fill
+                  sizes="(max-width: 1380px) 100vw, 1380px"
+                  className="object-cover object-center"
+                />
+                <span className="absolute bottom-3 left-3 bg-[#051D3B]/84 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-white/90">
+                  Illustrative metropolitan street context
                 </span>
-                <h3 className="font-heading text-[19px] font-bold leading-[1.22] text-navy">
+              </div>
+            </figure>
+
+            {/* Editable HTML/SVG Explanatory Route Diagram (External to the photo) */}
+            <div className="bg-white border-t border-border-grey px-5 sm:px-8 py-5">
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <span className="font-mono text-[10.5px] uppercase tracking-[0.15em] text-steel-grey shrink-0">
+                  Typical Everyday Friction
+                </span>
+                <ol className="flex flex-wrap items-center gap-2 sm:gap-3 text-[13px] sm:text-[13.5px]">
+                  <li className="border border-navy/25 bg-light-grey px-3 py-1.5 font-heading font-bold text-navy">
+                    Building
+                  </li>
+                  <li className="text-steel-grey font-mono" aria-hidden="true">
+                    &rarr;
+                  </li>
+                  <li className="border border-border-grey bg-white px-3 py-1.5 text-graphite font-medium">
+                    Existing pedestrian route
+                  </li>
+                  <li className="text-energy-orange font-mono font-bold" aria-hidden="true">
+                    &rarr;
+                  </li>
+                  <li className="border border-energy-orange/60 bg-[#FFF8F1] px-3 py-1.5 font-semibold text-navy">
+                    Road or access obstruction
+                  </li>
+                  <li className="text-steel-grey font-mono" aria-hidden="true">
+                    &rarr;
+                  </li>
+                  <li className="bg-navy px-3 py-1.5 font-heading font-bold text-white">
+                    Metro station
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* Three Clear, Concise Problem Statements */}
+        <Reveal delayMs={95}>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 pt-8 border-t border-border-grey">
+            {CONNECTIVITY_PROBLEMS.map((item) => (
+              <div key={item.index} className="space-y-2.5">
+                <span className="font-mono text-[11.5px] font-semibold text-energy-orange">
+                  {item.index}
+                </span>
+                <h3 className="font-heading text-[21px] sm:text-[23px] font-bold leading-[1.2] text-navy">
                   {item.title}
                 </h3>
-                <p className="text-[14.5px] leading-[1.6] text-graphite">
+                <p className="text-[15px] leading-[1.62] text-graphite">
                   {item.detail}
                 </p>
               </div>
             ))}
           </div>
         </Reveal>
-
-        <p className="mt-8 font-mono text-[11.5px] leading-relaxed text-graphite/80 max-w-4xl">
-          Principles above represent VYOMWAY&apos;s design and delivery
-          objectives. Modular fabrication, installation timelines, and
-          monitoring provisions remain project-dependent and subject to
-          site-specific structural engineering and statutory approvals.
-        </p>
       </div>
     </section>
   );
 }
 
-export function DevelopersEditorialSection() {
+/**
+ * SECTION 3 — BETTER METRO ACCESS. BUILT TOGETHER. (Light Grey)
+ */
+export function SharedInfrastructureSection() {
   return (
-    <section className="bg-navy text-white py-24 lg:py-32">
-      <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          <Reveal className="lg:col-span-6 space-y-8">
-            <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#79C4EC]">
-                08 &middot; For Developers, Builders &amp; Property Owners
+    <section className="bg-light-grey py-20 lg:py-28 border-b border-border-grey">
+      <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10 space-y-12">
+        <Reveal>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-end">
+            <div className="lg:col-span-6">
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-urban-green font-semibold">
+                Shared Metro Access Infrastructure
               </p>
-              <h2 className="mt-4 font-heading text-[38px] sm:text-[52px] lg:text-[64px] font-bold leading-[1.03] tracking-[-0.03em] text-white">
-                Your development can be part of the Metro journey.
+              <h2 className="mt-3 font-heading text-[34px] sm:text-[48px] lg:text-[58px] font-bold leading-[1.04] tracking-[-0.03em] text-navy">
+                Better Metro Access. Built Together.
               </h2>
-              <p className="mt-6 text-[18px] sm:text-[19px] leading-[1.6] text-white/85 max-w-[580px]">
-                VYOMWAY works with developers and property owners to identify,
-                assess and develop suitable pedestrian connections to Metro
-                infrastructure.
+            </div>
+            <div className="lg:col-span-6 lg:pb-1 space-y-3">
+              <p className="text-[17px] leading-[1.62] text-graphite max-w-[600px]">
+                A single pedestrian connection can serve multiple neighbouring
+                developments — allowing property owners to distribute investment
+                and deliver wider public transit access.
               </p>
-            </div>
-
-            <ol className="divide-y divide-white/15 border-y border-white/15">
-              {DEVELOPER_SEQUENCE.map((item) => (
-                <li
-                  key={item.step}
-                  className="py-3.5 flex items-baseline gap-4"
-                >
-                  <span className="font-mono text-[12px] font-semibold text-energy-orange shrink-0">
-                    {item.step}
-                  </span>
-                  <span className="text-[17px] font-medium text-white/95">
-                    {item.label}
-                  </span>
-                </li>
-              ))}
-            </ol>
-
-            <div className="pt-2 flex flex-wrap items-center gap-4">
               <Link
-                href="/contact"
-                className="inline-flex items-center gap-2.5 bg-energy-orange px-7 py-4 text-[15px] font-semibold text-white transition-colors hover:bg-[#DC6F12]"
+                href="/developers#shared-model"
+                className="inline-flex items-center gap-2 text-[14.5px] font-semibold text-navy hover:text-energy-orange transition-colors"
               >
-                Discuss a Connectivity Opportunity
+                Explore the developer participation model
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-              <Link
-                href="/developers"
-                className="inline-flex items-center gap-2 border border-white/35 px-6 py-4 text-[15px] font-semibold text-white transition-colors hover:bg-white hover:text-navy"
-              >
-                How We Work With Developers
-              </Link>
             </div>
-          </Reveal>
+          </div>
+        </Reveal>
 
-          <Reveal delayMs={90} className="lg:col-span-6">
-            <figure>
-              <div className="relative aspect-[16/11] w-full overflow-hidden border border-white/15">
-                <Image
-                  src="/images/redesign/connectivity-possibilities.webp"
-                  alt="Conceptual architectural visualization of a contemporary mixed-use commercial development directly connected to an elevated Metro station"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
-                />
-              </div>
-              <figcaption className="mt-3 font-mono text-[11px] text-white/60">
-                Conceptual architectural visualization — all connections are
-                subject to site survey, licensed engineering feasibility, and
-                statutory authority approvals.
-              </figcaption>
-            </figure>
-          </Reveal>
-        </div>
+        {/* Signature Large Isometric Architectural Visual */}
+        <Reveal delayMs={60}>
+          <SharedInfrastructureVisual />
+        </Reveal>
+
+        {/* Streamlined 3-Step Process + Two Distinct Financial Stages */}
+        <Reveal delayMs={95}>
+          <SharedInfrastructureSimpleModel />
+        </Reveal>
       </div>
     </section>
   );
 }
 
-export function ResidentsEditorialSection() {
+/**
+ * SECTION 4 — FROM CONNECTIVITY OPPORTUNITY TO MANAGED INFRASTRUCTURE (White)
+ */
+export function VyomwayProcessSection() {
   return (
-    <section className="bg-light-grey py-24 lg:py-32 border-b border-border-grey">
-      <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          <Reveal className="lg:col-span-7 order-2 lg:order-1">
-            <figure>
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-white">
-                <Image
-                  src="/images/redesign/human-participation-mumbai.webp"
-                  alt="Mumbai commuters, families, and senior citizens walking comfortably along a shaded urban pedestrian walkway near a Metro corridor"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 58vw"
-                  className="object-cover"
-                />
-              </div>
-              <figcaption className="mt-3 font-mono text-[11px] text-graphite/70">
-                Illustrative urban pedestrian scene — every community submission
-                is reviewed privately before any public update.
-              </figcaption>
-            </figure>
-          </Reveal>
-
-          <Reveal
-            delayMs={80}
-            className="lg:col-span-5 order-1 lg:order-2 space-y-6"
-          >
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-infra-blue">
-              09 &middot; For Residents &amp; Commuters
-            </p>
-            <h2 className="font-heading text-[36px] sm:text-[48px] lg:text-[56px] font-bold leading-[1.05] tracking-[-0.03em] text-navy">
-              Know a difficult route? Help us identify it.
-            </h2>
-            <p className="text-[18px] leading-[1.6] text-graphite">
-              Tell us where the journey to your Metro station could be better.
-            </p>
-            <div className="pt-2">
-              <Link
-                href="/participate"
-                className="inline-flex items-center gap-2.5 bg-navy px-7 py-4 text-[15px] font-semibold text-white transition-colors hover:bg-infra-blue"
-              >
-                Report a Connectivity Issue
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
-            <p className="text-[13.5px] text-graphite/80">
-              Select a Metro station, describe the walking barrier, and attach
-              an optional photograph. All reports enter a moderated review
-              process.
-            </p>
-          </Reveal>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function AuthoritiesEditorialSection() {
-  return (
-    <section className="bg-white py-24 lg:py-32 border-b border-border-grey">
-      <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          <Reveal className="lg:col-span-5 space-y-6">
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-infra-blue">
-              10 &middot; For Public Authorities
-            </p>
-            <h2 className="font-heading text-[34px] sm:text-[46px] lg:text-[54px] font-bold leading-[1.06] tracking-[-0.03em] text-navy">
-              Better pedestrian connectivity needs collaboration.
-            </h2>
-            <p className="text-[17px] sm:text-[18px] leading-[1.65] text-graphite">
-              VYOMWAY seeks to support evidence-led identification and
-              development of urban connectivity opportunities through
-              collaboration with developers, communities, technical specialists
-              and public authorities.
-            </p>
-            <div className="pt-2">
-              <Link
-                href="/participate?category=public_authority_metro"
-                className="inline-flex items-center gap-2.5 border border-navy px-7 py-4 text-[15px] font-semibold text-navy transition-colors hover:bg-navy hover:text-white"
-              >
-                Institutional Collaboration
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
-            <p className="font-mono text-[11px] leading-relaxed text-graphite/75 pt-2 border-t border-border-grey">
-              VYOMWAY is an independent private initiative of{" "}
-              {SITE_CONFIG.parentCompany} and does not represent or hold
-              endorsement from MMRDA, BMC, or any public authority.
-            </p>
-          </Reveal>
-
-          <Reveal delayMs={80} className="lg:col-span-7">
-            <figure>
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-light-grey">
-                <Image
-                  src="/images/redesign/institutional-collaboration.webp"
-                  alt="Urban planners and architects reviewing printed Mumbai transit corridor maps and site drawings around a studio table"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 58vw"
-                  className="object-cover"
-                />
-              </div>
-              <figcaption className="mt-3 font-mono text-[11px] text-graphite/70">
-                Editorial studio scene — structured station-area observations
-                and preliminary feasibility coordination.
-              </figcaption>
-            </figure>
-          </Reveal>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function HomepageParticipationSection({
-  liveEngagement,
-}: {
-  liveEngagement?: {
-    totalSupport: number;
-    totalApprovedSuggestions: number;
-    activeProjects: number;
-  } | null;
-}) {
-  return (
-    <section className="bg-white py-24 lg:py-28 border-b border-border-grey">
+    <section
+      id="vyomway-process"
+      className="bg-white py-20 lg:py-28 border-b border-border-grey scroll-mt-20"
+    >
       <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10 space-y-12">
         <Reveal>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-end">
             <div className="lg:col-span-7">
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-infra-blue">
-                Public Participation
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-infra-blue font-semibold">
+                The VYOMWAY Approach
               </p>
-              <h2 className="mt-4 font-heading text-[36px] sm:text-[50px] lg:text-[62px] font-bold leading-[1.03] tracking-[-0.03em] text-navy">
-                Mumbai&apos;s connectivity. Shaped together.
+              <h2 className="mt-3 font-heading text-[34px] sm:text-[48px] lg:text-[58px] font-bold leading-[1.04] tracking-[-0.03em] text-navy">
+                From Connectivity Opportunity to Managed Infrastructure.
               </h2>
             </div>
-            <div className="lg:col-span-5 lg:pb-1 space-y-4">
-              <p className="text-[18px] leading-[1.6] text-graphite">
-                Know a difficult route? See an opportunity? Help us understand
-                how Metro access can be improved.
+            <div className="lg:col-span-5 lg:pb-1">
+              <p className="text-[16.5px] leading-[1.62] text-graphite">
+                VYOMWAY coordinates each stage of a metro-access project — from
+                identifying high-value gaps to structuring stakeholder
+                agreements, delivering the link, and managing operations.
               </p>
-              <Link
-                href="/atlas#station-studies"
-                className="inline-flex items-center gap-2.5 bg-energy-orange px-7 py-4 text-[15px] font-semibold text-white hover:bg-[#DC6F12] transition-colors"
-              >
-                Explore and Participate
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
             </div>
           </div>
         </Reveal>
 
-        <Reveal delayMs={80}>
-          <div className="grid grid-cols-1 md:grid-cols-3 border-t border-navy/20">
-            <Link
-              href="/atlas#station-studies"
-              className="group py-8 md:pr-8 border-b md:border-b-0 md:border-r border-border-grey space-y-3 block"
-            >
-              <span className="font-mono text-[11.5px] font-semibold text-energy-orange">
-                01
-              </span>
-              <h3 className="font-heading text-[26px] font-bold text-navy group-hover:text-infra-blue transition-colors">
-                Explore projects
-              </h3>
-              <p className="text-[15.5px] leading-[1.6] text-graphite">
-                Discover connectivity opportunities around selected Metro
-                stations and express support where better walking access matters
-                most.
-              </p>
-            </Link>
+        {/* Coherent 4-Stage Architectural Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {VYOMWAY_PROCESS_STAGES.map((stage, idx) => (
+            <Reveal key={stage.phase} delayMs={idx * 45}>
+              <article className="border border-border-grey bg-light-grey/35 h-full flex flex-col overflow-hidden">
+                <div className="relative aspect-[16/9] w-full overflow-hidden bg-navy">
+                  <Image
+                    src={stage.imageSrc}
+                    alt={stage.imageAlt}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover object-center"
+                  />
+                  <span className="absolute top-3.5 left-3.5 bg-navy px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.15em] text-white">
+                    {stage.step} &middot; {stage.phase}
+                  </span>
+                  <span className="absolute bottom-3 left-3 bg-[#051D3B]/80 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-white/90">
+                    {stage.caption}
+                  </span>
+                </div>
 
-            <Link
-              href="/atlas"
-              className="group py-8 md:px-8 border-b md:border-b-0 md:border-r border-border-grey space-y-3 block"
-            >
-              <span className="font-mono text-[11.5px] font-semibold text-energy-orange">
-                02
-              </span>
-              <h3 className="font-heading text-[26px] font-bold text-navy group-hover:text-infra-blue transition-colors">
-                Share your experience
-              </h3>
-              <p className="text-[15.5px] leading-[1.6] text-graphite">
-                Report a pedestrian access problem with an optional map pin or
-                photograph, or suggest how a station connection could work
-                better.
-              </p>
-            </Link>
-
-            <Link
-              href="/developers"
-              className="group py-8 md:pl-8 space-y-3 block"
-            >
-              <span className="font-mono text-[11.5px] font-semibold text-energy-orange">
-                03
-              </span>
-              <h3 className="font-heading text-[26px] font-bold text-navy group-hover:text-infra-blue transition-colors">
-                Partner with us
-              </h3>
-              <p className="text-[15.5px] leading-[1.6] text-graphite">
-                Developers, housing societies, and organisations can register
-                interest to explore or support a Metro connectivity project.
-              </p>
-            </Link>
-          </div>
-        </Reveal>
-
-        {liveEngagement &&
-          (liveEngagement.totalSupport > 0 ||
-            liveEngagement.totalApprovedSuggestions > 0) && (
-            <div className="bg-light-grey border border-border-grey px-6 py-4 flex flex-wrap items-center justify-between gap-4 font-mono text-[12px] text-navy">
-              <span>
-                Live public engagement across{" "}
-                <strong>{liveEngagement.activeProjects}</strong> station studies:
-              </span>
-              <div className="flex flex-wrap items-center gap-6">
-                <span>
-                  <strong>{liveEngagement.totalSupport}</strong> support
-                  expressions
-                </span>
-                <span>
-                  <strong>{liveEngagement.totalApprovedSuggestions}</strong>{" "}
-                  approved suggestions
-                </span>
-              </div>
-            </div>
-          )}
+                <div className="p-6 sm:p-7 space-y-2 flex-1">
+                  <h3 className="font-heading text-[24px] font-bold leading-snug tracking-[-0.02em] text-navy">
+                    {stage.title}
+                  </h3>
+                  <p className="text-[15px] leading-[1.65] text-graphite">
+                    {stage.summary}
+                  </p>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );
 }
 
+/**
+ * SECTION 5 — DIFFERENT PLACES. DIFFERENT CONNECTIONS. (Light Grey)
+ * Includes the compact site-first engineering spotlight linking to MetroLink.
+ */
+export function SolutionsEditorialSection() {
+  return (
+    <section className="bg-light-grey py-20 lg:py-28 border-b border-border-grey">
+      <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10 space-y-12">
+        <Reveal>
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div className="max-w-[780px]">
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-infra-blue font-semibold">
+                Metro Access Solutions
+              </p>
+              <h2 className="mt-3 font-heading text-[34px] sm:text-[48px] lg:text-[58px] font-bold leading-[1.04] tracking-[-0.03em] text-navy">
+                Different Places. Different Connections.
+              </h2>
+              <p className="mt-3.5 text-[16.5px] leading-[1.62] text-graphite max-w-[620px]">
+                Every site has distinct road barriers, building frontages, and
+                pedestrian flows. We evaluate multiple physical typologies
+                before recommending a structure.
+              </p>
+            </div>
+            <Link
+              href="/solutions"
+              className="inline-flex items-center gap-2 text-[14.5px] font-semibold text-navy hover:text-energy-orange transition-colors shrink-0"
+            >
+              View all solutions
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </Reveal>
+
+        {/* Four Consistent 16:10 Architectural Solution Panels */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {SOLUTION_CATEGORIES.map((sol, idx) => (
+            <Reveal key={sol.number} delayMs={idx * 45}>
+              <article className="bg-white border border-border-grey h-full flex flex-col overflow-hidden group">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-navy">
+                  <Image
+                    src={sol.imageSrc}
+                    alt={sol.imageAlt}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                  />
+                  <span className="absolute bottom-3 left-3 bg-[#051D3B]/84 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-white/90">
+                    {sol.caption}
+                  </span>
+                </div>
+                <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between gap-4">
+                  <div className="space-y-2">
+                    <div className="flex items-baseline justify-between gap-3">
+                      <h3 className="font-heading text-[23px] font-bold leading-snug text-navy">
+                        {sol.title}
+                      </h3>
+                      <span className="font-mono text-[11.5px] text-steel-grey shrink-0">
+                        {sol.number}
+                      </span>
+                    </div>
+                    <p className="text-[15px] leading-[1.62] text-graphite">
+                      {sol.description}
+                    </p>
+                  </div>
+                  <Link
+                    href={sol.href}
+                    className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-navy hover:text-infra-blue transition-colors"
+                  >
+                    Learn more
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+
+        {/* Compact Engineering Capability Spotlight (Relocates detailed modular content to /metrolink) */}
+        <Reveal delayMs={80}>
+          <div className="bg-white border border-border-grey border-l-4 border-l-navy p-6 sm:p-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+              <div className="lg:col-span-4 relative aspect-[16/10] w-full overflow-hidden bg-navy">
+                <Image
+                  src="/images/metrolink/hero-exterior.webp"
+                  alt="Concept visualisation of VYOMWAY MetroLink elevated pedestrian reference architecture connecting a metro station and adjacent development"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 33vw"
+                  className="object-cover"
+                />
+                <span className="absolute bottom-2.5 left-2.5 bg-[#051D3B]/84 px-2 py-0.5 font-mono text-[9.5px] uppercase tracking-[0.08em] text-white/90">
+                  Reference concept ML-01
+                </span>
+              </div>
+
+              <div className="lg:col-span-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                <div className="space-y-2 max-w-xl">
+                  <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-urban-green font-semibold">
+                    Engineering Capability Spotlight
+                  </p>
+                  <h3 className="font-heading text-[24px] sm:text-[28px] font-bold leading-[1.15] text-navy">
+                    Engineered Around the Site. Designed for Long-Term Use.
+                  </h3>
+                  <p className="text-[15px] leading-[1.62] text-graphite">
+                    Each connection is developed around its location, structural
+                    requirements, pedestrian demand, accessibility and operating
+                    conditions.
+                  </p>
+                </div>
+
+                <Link
+                  href="/metrolink"
+                  className="inline-flex items-center gap-2 bg-navy px-6 py-3.5 text-[14.5px] font-semibold text-white hover:bg-infra-blue transition-colors shrink-0 self-start sm:self-center"
+                >
+                  Explore MetroLink
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * SECTION 6 — COMMERCIAL OPPORTUNITIES AND LONG-TERM OPERATIONS (Dark Navy)
+ * Consolidates commercial revenue potential and lifecycle operations into one
+ * coherent section: "Built to Connect. Planned to Sustain."
+ */
+export function CommercialAndOperationsSection() {
+  return (
+    <section className="bg-navy text-white py-20 lg:py-28 border-b border-white/10">
+      <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10 space-y-12">
+        <Reveal>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-end">
+            <div className="lg:col-span-6">
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8CD9BE]">
+                Commercial Potential &amp; Lifecycle Care
+              </p>
+              <h2 className="mt-3 font-heading text-[34px] sm:text-[48px] lg:text-[58px] font-bold leading-[1.04] tracking-[-0.03em] text-white">
+                Built to Connect. Planned to Sustain.
+              </h2>
+            </div>
+            <div className="lg:col-span-6 lg:pb-1">
+              <p className="text-[17px] leading-[1.62] text-white/84 max-w-[600px]">
+                Good infrastructure must work beyond the day of commissioning.
+                VYOMWAY considers commercial opportunities, operating costs and
+                long-term maintenance as part of the project from the beginning.
+              </p>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* A. Advertising & B. Retail Opportunities */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <Reveal delayMs={45}>
+            <article className="border border-white/15 bg-navy-dark h-full flex flex-col overflow-hidden">
+              <div className="relative aspect-[16/10] w-full overflow-hidden">
+                <Image
+                  src="/images/vw-commercial-advertising.webp"
+                  alt="Concept visualisation of an elevated covered pedestrian walkway with professionally recessed advertising panels and a clean digital display frame keeping pedestrian flow unobstructed"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
+                />
+                <span className="absolute bottom-3 left-3 bg-[#051D3B]/84 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-white/90">
+                  Concept visualisation
+                </span>
+              </div>
+              <div className="p-6 sm:p-7 space-y-2 flex-1">
+                <h3 className="font-heading text-[23px] font-bold text-white">
+                  Advertising Opportunities
+                </h3>
+                <p className="text-[15px] leading-[1.65] text-white/80">
+                  Suitable advertising inventory may generate supplementary
+                  income to support infrastructure operations, subject to
+                  applicable permissions.
+                </p>
+              </div>
+            </article>
+          </Reveal>
+
+          <Reveal delayMs={80}>
+            <article className="border border-white/15 bg-navy-dark h-full flex flex-col overflow-hidden">
+              <div className="relative aspect-[16/10] w-full overflow-hidden">
+                <Image
+                  src="/images/integrated-access-terminal.webp"
+                  alt="Concept visualisation of a spacious covered metro pedestrian landing interface with unobstructed movement and perimeter space suited to permitted retail units"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
+                />
+                <span className="absolute bottom-3 left-3 bg-[#051D3B]/84 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-white/90">
+                  Concept visualisation
+                </span>
+              </div>
+              <div className="p-6 sm:p-7 space-y-2 flex-1">
+                <h3 className="font-heading text-[23px] font-bold text-white">
+                  Retail Opportunities
+                </h3>
+                <p className="text-[15px] leading-[1.65] text-white/80">
+                  Where permitted and spatially suitable, commercial spaces may
+                  provide an additional source of operating revenue without
+                  obstructing accessible movement.
+                </p>
+              </div>
+            </article>
+          </Reveal>
+        </div>
+
+        {/* C. Long-Term Operations Split Visual + Capabilities */}
+        <Reveal delayMs={95}>
+          <div className="border border-white/15 bg-navy-dark p-6 sm:p-8 space-y-6">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-12 gap-4">
+                <div className="sm:col-span-7 relative aspect-[16/10] sm:aspect-auto sm:min-h-[250px] overflow-hidden border border-white/12">
+                  <Image
+                    src="/images/vw-operations-maintained-asset.webp"
+                    alt="Illustrative architectural rendering of a spotless, well-maintained elevated covered pedestrian walkway with glazed passenger lift core, clean tactile paving, and integrated lighting"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 35vw"
+                    className="object-cover"
+                  />
+                  <span className="absolute bottom-2.5 left-2.5 bg-[#051D3B]/86 px-2 py-0.5 font-mono text-[9.5px] uppercase tracking-[0.08em] text-white/90">
+                    Walkway &amp; lift upkeep
+                  </span>
+                </div>
+                <div className="sm:col-span-5 relative aspect-[16/10] sm:aspect-auto sm:min-h-[250px] overflow-hidden border border-white/12">
+                  <Image
+                    src="/images/metrolink/coastal-durability.webp"
+                    alt="Close-up engineering view of protective-coated structural steel girders, bolted splice plates, and elastomeric bearings designed for inspection and coastal durability"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 25vw"
+                    className="object-cover"
+                  />
+                  <span className="absolute bottom-2.5 left-2.5 bg-[#051D3B]/86 px-2 py-0.5 font-mono text-[9.5px] uppercase tracking-[0.08em] text-white/90">
+                    Structural inspection
+                  </span>
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 space-y-5">
+                <div className="space-y-2">
+                  <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#8CD9BE]">
+                    Long-Term Operations &amp; VYOMWAY INSIGHT
+                  </p>
+                  <h3 className="font-heading text-[24px] sm:text-[28px] font-bold text-white leading-snug">
+                    Planned for reliable daily operation.
+                  </h3>
+                </div>
+
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-2.5 text-[14px] text-white/85">
+                  {OPERATIONS_CAPABILITIES.map((cap) => (
+                    <li key={cap} className="flex items-start gap-2">
+                      <span
+                        className="mt-2 h-1.5 w-1.5 bg-[#4FB592] shrink-0"
+                        aria-hidden="true"
+                      />
+                      <span>{cap}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <Link
+                  href="/metrolink#vyomway-insight"
+                  className="inline-flex items-center gap-2 text-[14px] font-semibold text-[#8CD9BE] hover:text-white transition-colors"
+                >
+                  Inspect VYOMWAY INSIGHT monitoring concept
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* D. Simple Financial Relationship Diagram */}
+        <Reveal delayMs={110}>
+          <CommercialOperationsSupportDiagram variant="dark" />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * SECTION 7 — WHO WE WORK WITH (White)
+ * Consolidates Developers and Public Authorities into one balanced section.
+ */
+export function WhoWeWorkWithSection() {
+  return (
+    <section className="bg-white py-20 lg:py-28 border-b border-border-grey">
+      <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10 space-y-12">
+        <Reveal>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-end">
+            <div className="lg:col-span-7">
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-infra-blue font-semibold">
+                Who We Work With
+              </p>
+              <h2 className="mt-3 font-heading text-[34px] sm:text-[48px] lg:text-[58px] font-bold leading-[1.04] tracking-[-0.03em] text-navy">
+                Built Together. Connecting the Urban Ecosystem.
+              </h2>
+            </div>
+            <div className="lg:col-span-5 lg:pb-1">
+              <p className="text-[16.5px] leading-[1.62] text-graphite">
+                VYOMWAY brings together the property owners, developers and
+                public infrastructure stakeholders needed to create better metro
+                access.
+              </p>
+            </div>
+          </div>
+        </Reveal>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {/* Panel 1 — For Developers */}
+          <Reveal delayMs={45}>
+            <article className="border border-border-grey bg-light-grey/40 h-full flex flex-col overflow-hidden">
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-navy">
+                <Image
+                  src="/images/vw-developers-building-access.webp"
+                  alt="Concept visualisation of a residential and commercial tower connected directly via an elevated pedestrian walkway to an urban metro station"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
+                />
+                <span className="absolute top-4 left-4 bg-navy px-3 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-white">
+                  Property Owners &amp; Developers
+                </span>
+                <span className="absolute bottom-3 left-3 bg-[#051D3B]/84 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-white/90">
+                  Concept visualisation
+                </span>
+              </div>
+
+              <div className="p-7 sm:p-8 flex-1 flex flex-col justify-between gap-6">
+                <div className="space-y-3">
+                  <h3 className="font-heading text-[26px] sm:text-[30px] font-bold leading-tight text-navy">
+                    For Developers
+                  </h3>
+                  <p className="text-[15.5px] leading-[1.65] text-graphite">
+                    Explore how your development could participate in a shared
+                    metro-access project, benefiting from improved pedestrian
+                    connectivity without necessarily bearing the entire
+                    infrastructure investment alone.
+                  </p>
+                </div>
+
+                <div>
+                  <Link
+                    href="/developers"
+                    className="inline-flex items-center gap-2 bg-navy px-6 py-3.5 text-[14.5px] font-semibold text-white hover:bg-infra-blue transition-colors"
+                  >
+                    For Developers
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
+            </article>
+          </Reveal>
+
+          {/* Panel 2 — For Public Authorities */}
+          <Reveal delayMs={80}>
+            <article className="border border-border-grey bg-light-grey/40 h-full flex flex-col overflow-hidden">
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-navy">
+                <Image
+                  src="/images/metrolink/aerial-view.webp"
+                  alt="Aerial architectural visualisation of a metro station integrated with surrounding developments and road corridors through coordinated elevated pedestrian links"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
+                />
+                <span className="absolute top-4 left-4 bg-urban-green px-3 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-white">
+                  Metro Agencies &amp; Municipal Bodies
+                </span>
+                <span className="absolute bottom-3 left-3 bg-[#051D3B]/84 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-white/90">
+                  Illustrative architectural rendering
+                </span>
+              </div>
+
+              <div className="p-7 sm:p-8 flex-1 flex flex-col justify-between gap-6">
+                <div className="space-y-3">
+                  <h3 className="font-heading text-[26px] sm:text-[30px] font-bold leading-tight text-navy">
+                    For Public Authorities
+                  </h3>
+                  <p className="text-[15.5px] leading-[1.65] text-graphite">
+                    Explore collaborative approaches to pedestrian
+                    infrastructure that connect surrounding developments to
+                    public transit through coordinated planning and long-term
+                    management.
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <Link
+                    href="/public-authorities"
+                    className="inline-flex items-center gap-2 border border-navy px-6 py-3.5 text-[14.5px] font-semibold text-navy hover:bg-navy hover:text-white transition-colors"
+                  >
+                    For Public Authorities
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                  <p className="font-mono text-[10.5px] text-steel-grey">
+                    Independent private initiative — all proposals remain
+                    subject to statutory review and approval.
+                  </p>
+                </div>
+              </div>
+            </article>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * SECTION 9 — FINAL CTA (Dark Navy)
+ */
 export function FinalClosingSection() {
   return (
-    <section className="relative bg-navy text-white overflow-hidden">
-      <div className="relative py-28 sm:py-36 lg:py-44">
+    <section className="relative bg-navy-dark text-white overflow-hidden">
+      <div className="relative py-20 lg:py-26">
         <Image
-          src="/images/redesign/solution-direct-metro-link.webp"
-          alt="Conceptual architectural visualization of an elevated pedestrian foot overbridge connecting a Mumbai Metro station across an arterial road"
+          src="/images/vw-solutions-pedestrian-corridor.webp"
+          alt="Illustrative architectural rendering of an integrated urban pedestrian corridor linking developments and metro transit"
           fill
           sizes="100vw"
-          className="object-cover object-center"
+          className="object-cover object-center opacity-20"
         />
         <div
-          className="absolute inset-0 bg-[#051B38]/82"
+          className="absolute inset-0 bg-gradient-to-r from-[#051D3B]/95 via-[#051D3B]/88 to-[#051D3B]/78"
           aria-hidden="true"
         />
 
         <div className="relative mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10">
-          <div className="max-w-[920px]">
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#79C4EC]">
-              Better connections are built together.
+          <Reveal className="max-w-[780px] space-y-6">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#8CD9BE]">
+              VYOMWAY &mdash; METRO ACCESS INFRASTRUCTURE
             </p>
-            <h2 className="mt-5 font-heading text-[42px] sm:text-[62px] lg:text-[78px] font-extrabold leading-[1.0] tracking-[-0.035em] text-white">
-              Let&apos;s make the journey better.
+            <h2 className="font-heading text-[36px] sm:text-[52px] lg:text-[64px] font-extrabold leading-[1.02] tracking-[-0.035em] text-white">
+              Let&apos;s Explore a Better Connection to the Metro.
             </h2>
+            <p className="text-[17.5px] sm:text-[18.5px] leading-[1.6] text-white/85 max-w-[620px]">
+              Whether you represent a development, a group of neighbouring
+              properties or a public infrastructure agency, VYOMWAY can help
+              explore the opportunity.
+            </p>
 
-            <div className="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-6 pt-10 border-t border-white/20">
-              <Link
-                href="/atlas"
-                className="group flex items-center justify-between gap-3 py-2 text-[17px] font-semibold text-white hover:text-energy-orange transition-colors"
-              >
-                <span>Explore connectivity opportunities</span>
-                <ArrowRight
-                  className="h-5 w-5 shrink-0 transition-transform duration-200 group-hover:translate-x-1"
-                  aria-hidden="true"
-                />
-              </Link>
+            <div className="pt-2 flex flex-wrap items-center gap-4">
               <Link
                 href="/contact"
-                className="group flex items-center justify-between gap-3 py-2 text-[17px] font-semibold text-white hover:text-energy-orange transition-colors"
+                className="inline-flex items-center gap-2.5 bg-energy-orange px-8 py-4 text-[15px] font-semibold text-white hover:bg-[#DC6F12] transition-colors"
               >
-                <span>Discuss a connectivity opportunity</span>
-                <ArrowRight
-                  className="h-5 w-5 shrink-0 transition-transform duration-200 group-hover:translate-x-1"
-                  aria-hidden="true"
-                />
+                Discuss a Project
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
-                href="/participate"
-                className="group flex items-center justify-between gap-3 py-2 text-[17px] font-semibold text-white hover:text-energy-orange transition-colors"
+                href="/atlas"
+                className="inline-flex items-center gap-2.5 border border-white/50 px-7 py-4 text-[15px] font-semibold text-white hover:bg-white hover:text-navy transition-colors"
               >
-                <span>Report an access problem</span>
-                <ArrowRight
-                  className="h-5 w-5 shrink-0 transition-transform duration-200 group-hover:translate-x-1"
-                  aria-hidden="true"
-                />
+                Explore Opportunities
               </Link>
             </div>
-
-            <div className="mt-14 flex flex-wrap items-center justify-between gap-4 font-mono text-[11.5px] uppercase tracking-[0.16em] text-white/65">
-              <span>
-                {SITE_CONFIG.brand} &mdash; {SITE_CONFIG.tagline}
-              </span>
-              <span>Conceptual architectural background visual</span>
-            </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

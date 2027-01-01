@@ -39,23 +39,23 @@ export function MetroLinkShowcase() {
                   aria-hidden="true"
                 />
                 <p className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-[#8CD9BE]">
-                  INTRODUCING VYOMWAY METROLINK
+                  ENGINEERING PLATFORM &middot; VYOMWAY METROLINK
                 </p>
               </div>
               <h2
                 id="metrolink-home-heading"
                 className="mt-4 font-heading text-[36px] sm:text-[50px] lg:text-[62px] font-bold leading-[1.03] tracking-[-0.03em] text-white"
               >
-                Engineering the Connection Between Transit and Destination.
+                Modular Engineering Built for Urban Metro Connections.
               </h2>
             </div>
 
             <div className="lg:col-span-5 lg:pb-1 space-y-5">
               <p className="text-[16.5px] sm:text-[17.5px] leading-[1.62] text-white/80">
-                An integrated approach to elevated pedestrian connectivity —
-                bringing together architectural design, modular engineering,
-                accessible movement and intelligent infrastructure to connect
-                metro stations with the places people need to reach.
+                Where an elevated pedestrian connection is right for a site,
+                VYOMWAY MetroLink provides our modular architectural and
+                engineering reference platform — integrating weather protection,
+                step-free access, commercial readiness, and digital monitoring.
               </p>
               <Link
                 href="/metrolink"

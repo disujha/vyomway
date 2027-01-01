@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { describe, it, expect } from "vitest";
 import {
   EDITORIAL_MUMBAI_STATIONS,
@@ -8,6 +10,8 @@ import { publicStationSchema } from "@/lib/public-api/schemas";
 import { NAV_ITEMS } from "@/lib/site-config";
 import { participationSubmissionSchema } from "@/lib/participation-schema";
 import { getStationCaseStudyBySlug } from "@/lib/public-catalog";
+import { VISUAL_ASSET_MANIFEST } from "@/lib/visual-assets";
+import { enquirySchema } from "@/lib/enquiry-schema";
 
 describe("VYOMWAY Editorial Redesign — Catalog Governance, Navigation & Moderation", () => {
   it("exposes only founder-approved stations (`published: true`) and withholds unpublished stations", async () => {
@@ -35,17 +39,58 @@ describe("VYOMWAY Editorial Redesign — Catalog Governance, Navigation & Modera
     }
   });
 
-  it("enforces simplified 5-item public navigation with MetroLink and Solutions without internal UCI terminology", () => {
+  it("enforces simplified 4-item primary navigation with grouped Solutions, Opportunities, Who We Work With, and About", () => {
     expect(NAV_ITEMS.map((i) => i.label)).toEqual([
-      "MetroLink",
       "Solutions",
-      "Connectivity Atlas",
-      "For Developers",
+      "Opportunities",
+      "Who We Work With",
       "About",
     ]);
+
+    const allSubLabels = NAV_ITEMS.flatMap(
+      (item) => item.children?.map((c) => c.label) ?? []
+    );
+    expect(allSubLabels).toContain("MetroLink");
+    expect(allSubLabels).toContain("Connectivity Atlas");
+    expect(allSubLabels).toContain("For Developers");
+    expect(allSubLabels).toContain("For Public Authorities");
+
     for (const item of NAV_ITEMS) {
       expect(item.label.toLowerCase()).not.toContain("uci");
     }
+  });
+
+  it("verifies every visual asset in VISUAL_ASSET_MANIFEST exists in public/ and has descriptive alt text", () => {
+    expect(VISUAL_ASSET_MANIFEST.length).toBeGreaterThanOrEqual(15);
+    for (const entry of VISUAL_ASSET_MANIFEST) {
+      const diskPath = path.join(process.cwd(), "public", entry.src);
+      expect(fs.existsSync(diskPath), `Missing image asset: ${entry.src}`).toBe(
+        true
+      );
+      expect(entry.alt.length).toBeGreaterThan(25);
+    }
+  });
+
+  it("validates shared-infrastructure developer enquiry fields while remaining backward-compatible", () => {
+    const res = enquirySchema.safeParse({
+      fullName: "Rohan Deshmukh",
+      organisation: "Apex Urban Developments",
+      designation: "Director — Projects",
+      workEmail: "rohan@apexurban.example",
+      contactNumber: "+91 98200 77889",
+      organisationType: "real_estate_developer",
+      projectLocation: "Goregaon East, Mumbai",
+      projectName: "Apex Enclave",
+      metroStation: "Aarey Metro",
+      developmentType: "mixed_use",
+      projectStage: "development_planning",
+      neighbouringPropertiesBenefit: "yes_multiple",
+      sharedFundingInterest: "open_to_shared",
+      requirementNature: "metro_connectivity",
+      description:
+        "Exploring a shared elevated metro link benefiting three adjoining plots.",
+    });
+    expect(res.success).toBe(true);
   });
 
   it("accepts optional moderated photo metadata on community reports and rejects disallowed MIME types", () => {

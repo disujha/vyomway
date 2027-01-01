@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
 import { Building2, Landmark, Handshake, ShieldCheck, Mail } from "lucide-react";
 import { DeveloperMeetingForm } from "@/components/DeveloperMeetingForm";
+import {
+  ORGANISATION_TYPES,
+  type OrganisationTypeValue,
+} from "@/lib/enquiry-schema";
 import { SITE_CONFIG } from "@/lib/site-config";
 
 export const metadata: Metadata = {
-  title: "Contact — Discuss a Development & Request a Meeting",
+  title: "Discuss a Project — Metro Access Infrastructure Enquiries",
   description:
-    "Request a developer discussion, site walkthrough, preliminary Metro connectivity assessment, or paid feasibility proposal with VYOMWAY.",
+    "Explore a shared metro-access infrastructure project, developer discussion, public-authority briefing, or engineering collaboration with VYOMWAY.",
   alternates: { canonical: "/contact" },
 };
 
@@ -31,7 +35,14 @@ const ENQUIRY_AUDIENCES = [
   },
 ];
 
-export default function ContactPage() {
+export default async function ContactPage(props: {
+  searchParams: Promise<{ orgType?: string }>;
+}) {
+  const sp = await props.searchParams;
+  const matchedOrgType = ORGANISATION_TYPES.find(
+    (o) => o.value === sp.orgType
+  )?.value as OrganisationTypeValue | undefined;
+
   return (
     <>
       {/* Header Strip */}
@@ -61,11 +72,12 @@ export default function ContactPage() {
       <section className="bg-light-grey py-16 lg:py-24">
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-            {/* Developer Meeting Enquiry Workflow */}
+            {/* Developer & Project Enquiry Workflow */}
             <div className="lg:col-span-7 xl:col-span-8">
               <DeveloperMeetingForm
-                heading="Discuss a Development With VYOMWAY"
-                subheading="Share your property, location, and nearest Metro station to request an initial discussion, site walkthrough, preliminary connectivity assessment, or paid feasibility proposal."
+                defaultOrganisationType={matchedOrgType ?? "real_estate_developer"}
+                heading="Discuss a Metro Access Project With VYOMWAY"
+                subheading="Share your development or institutional context, nearest metro station, and shared-infrastructure interest to arrange an initial conversation or preliminary assessment."
               />
             </div>
 
