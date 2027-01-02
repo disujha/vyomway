@@ -23,6 +23,7 @@ import { VyomwayInsightDashboard } from "@/components/metrolink/VyomwayInsightDa
 import { FabricationSequenceDiagram } from "@/components/metrolink/FabricationSequenceDiagram";
 import { ImplementationWorkflow } from "@/components/metrolink/ImplementationWorkflow";
 import { EngineeringDocumentCentre } from "@/components/metrolink/EngineeringDocumentCentre";
+import { DownloadableResources } from "@/components/DownloadableResources";
 import { SITE_CONFIG } from "@/lib/site-config";
 
 export const metadata: Metadata = {
@@ -424,13 +425,31 @@ export default function MetroLinkPage() {
                   </a>
                 ))}
               </div>
-              <span className="font-mono text-[10.5px] text-white/55">
-                Proposed architectural &amp; preliminary engineering reference &mdash; not certified for construction
+              <span className="font-mono text-[10.5px] text-[#FFE0BF] font-semibold">
+                Conceptual reference platform. Not a certified, construction-ready or site-specific design.
               </span>
             </div>
           </div>
         </div>
       </section>
+
+      {/* Prominent Conceptual Reference Platform Disclosure Strip */}
+      <div className="bg-[#FFF8F1] border-b border-energy-orange/35">
+        <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[13.5px] text-navy">
+          <p>
+            <strong>Conceptual reference platform.</strong> Not a certified,
+            construction-ready or site-specific design. All monitoring values
+            below are sample data and do not imply live monitored assets.
+          </p>
+          <a
+            href="/downloads/VyomWay-MetroLink-ML01-Reference-Overview-v2.0.pdf"
+            download
+            className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-navy underline decoration-energy-orange underline-offset-4 hover:text-infra-blue shrink-0"
+          >
+            Download ML-01 Overview (PDF)
+          </a>
+        </div>
+      </div>
 
           {/* =====================================================================
           01B — ARCHITECTURAL PERSPECTIVES (EXTERIOR · PEDESTRIAN · AERIAL)
@@ -1315,6 +1334,15 @@ export default function MetroLinkPage() {
           <Reveal delayMs={60}>
             <EngineeringDocumentCentre />
           </Reveal>
+
+          <div className="pt-8 border-t border-border-grey">
+            <DownloadableResources
+              variant="light"
+              filterIds={["metrolink-reference-overview"]}
+              heading="Downloadable MetroLink ML-01 Overview"
+              subheading="Print-ready versioned summary of the conceptual MetroLink ML-01 reference platform."
+            />
+          </div>
         </div>
       </section>
 

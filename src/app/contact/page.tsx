@@ -1,149 +1,191 @@
 import type { Metadata } from "next";
-import { Building2, Landmark, Handshake, ShieldCheck, Mail } from "lucide-react";
-import { DeveloperMeetingForm } from "@/components/DeveloperMeetingForm";
+import { Mail, Phone, ShieldCheck } from "lucide-react";
+import { ContactHubForm } from "@/components/ContactHubForm";
+import { WhatsAppContactButton } from "@/components/WhatsAppContactButton";
+import { DownloadableResources } from "@/components/DownloadableResources";
 import {
-  ORGANISATION_TYPES,
-  type OrganisationTypeValue,
+  AUTHORITY_ENGAGEMENT_TOPICS,
+  type AuthorityEngagementTopicValue,
+  type EnquiryRouteValue,
 } from "@/lib/enquiry-schema";
 import { SITE_CONFIG } from "@/lib/site-config";
 
 export const metadata: Metadata = {
-  title: "Discuss a Project — Metro Access Infrastructure Enquiries",
+  title: "Discuss a Project — Project Enquiry, Authority & Partner Desk",
   description:
-    "Explore a shared metro-access infrastructure project, developer discussion, public-authority briefing, or engineering collaboration with VYOMWAY.",
+    "Connect with VyomWay through three structured routes: Project Enquiry for developers and societies, Public Authority Engagement, or Technical Partnership.",
   alternates: { canonical: "/contact" },
 };
 
-const ENQUIRY_AUDIENCES = [
-  {
-    icon: Building2,
-    title: "Real Estate & Township Developers",
-    detail:
-      "Evaluating metro station access, elevated pedestrian connections, or integrated access terminals for planned or existing developments.",
-  },
-  {
-    icon: Landmark,
-    title: "Public Authorities & Transit Agencies",
-    detail:
-      "Initiating preliminary technical conversations around station-area pedestrian connectivity, multimodal access, or private-interface models.",
-  },
-  {
-    icon: Handshake,
-    title: "Engineering, Consulting & EPC Partners",
-    detail:
-      "Introducing structural, civil, architectural, MEP, automated mobility, or safety capabilities for future project collaboration.",
-  },
-];
+function resolveInitialRoute(sp: {
+  route?: string;
+  orgType?: string;
+  category?: string;
+}): EnquiryRouteValue {
+  if (
+    sp.route === "project_enquiry" ||
+    sp.route === "public_authority" ||
+    sp.route === "technical_partnership"
+  ) {
+    return sp.route;
+  }
+  if (
+    sp.orgType === "government_public_authority" ||
+    sp.orgType === "metro_transport_organisation" ||
+    sp.category === "government"
+  ) {
+    return "public_authority";
+  }
+  if (
+    sp.orgType === "epc_contractor" ||
+    sp.orgType === "engineering_consultant" ||
+    sp.category === "partnership"
+  ) {
+    return "technical_partnership";
+  }
+  return "project_enquiry";
+}
 
 export default async function ContactPage(props: {
-  searchParams: Promise<{ orgType?: string }>;
+  searchParams: Promise<{
+    route?: string;
+    orgType?: string;
+    category?: string;
+    topic?: string;
+    station?: string;
+  }>;
 }) {
   const sp = await props.searchParams;
-  const matchedOrgType = ORGANISATION_TYPES.find(
-    (o) => o.value === sp.orgType
-  )?.value as OrganisationTypeValue | undefined;
+  const initialRoute = resolveInitialRoute(sp);
+  const initialTopic =
+    (AUTHORITY_ENGAGEMENT_TOPICS.find((t) => t.value === sp.topic)?.value as
+      | AuthorityEngagementTopicValue
+      | undefined) ?? "introductory_meeting";
 
   return (
     <>
       {/* Header Strip */}
-      <section className="bg-navy text-white py-20 sm:py-24">
+      <section className="bg-navy text-white py-18 sm:py-22">
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2.5 text-[12px] font-bold uppercase tracking-[0.16em] text-[#79C4EC]">
+            <div className="inline-flex items-center gap-2.5 font-mono text-[11.5px] uppercase tracking-[0.18em] text-[#8CD9BE]">
               <span
                 className="h-[2px] w-7 bg-energy-orange"
                 aria-hidden="true"
               />
-              <span>Contact VYOMWAY</span>
+              <span>Contact VyomWay</span>
             </div>
-            <h1 className="mt-5 font-heading text-[34px] sm:text-[46px] lg:text-[54px] font-bold leading-[1.1] tracking-[-0.025em] text-white">
-              Let&apos;s Explore the Connectivity Opportunity.
+            <h1 className="mt-5 font-heading text-[36px] sm:text-[50px] lg:text-[58px] font-extrabold leading-[1.06] tracking-[-0.03em] text-white">
+              Let&apos;s Identify the Next Connectivity Opportunity.
             </h1>
-            <p className="mt-5 text-[17px] sm:text-[18.5px] leading-[1.7] text-white/82 max-w-2xl">
-              Share your development context, transit proximity, or partnership
-              discipline below. Every enquiry is reviewed through a structured
-              site-and-connectivity perspective.
+            <p className="mt-4 text-[17px] sm:text-[18.5px] leading-[1.65] text-white/84 max-w-2xl">
+              Choose the entry route that fits your organisation below. Initial
+              conversations are lightweight—detailed feasibility studies are
+              scoped separately only when site conditions warrant it.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Form + Structured Discussion Guide */}
-      <section className="bg-light-grey py-16 lg:py-24">
+      {/* Main 3-Route Enquiry Hub + Direct Contact Sidebar */}
+      <section className="bg-light-grey py-16 lg:py-22 border-b border-border-grey">
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-            {/* Developer & Project Enquiry Workflow */}
-            <div className="lg:col-span-7 xl:col-span-8">
-              <DeveloperMeetingForm
-                defaultOrganisationType={matchedOrgType ?? "real_estate_developer"}
-                heading="Discuss a Metro Access Project With VYOMWAY"
-                subheading="Share your development or institutional context, nearest metro station, and shared-infrastructure interest to arrange an initial conversation or preliminary assessment."
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div className="lg:col-span-8">
+              <ContactHubForm
+                defaultRoute={initialRoute}
+                defaultAuthorityTopic={initialTopic}
+                defaultMetroStation={sp.station ?? ""}
               />
             </div>
 
-            {/* Institutional Discussion Guide */}
-            <aside className="lg:col-span-5 xl:col-span-4 space-y-6">
-              <div className="bg-white border border-border-grey border-t-2 border-t-navy p-7 sm:p-8">
-                <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-infra-blue">
-                  Direct Email
-                </p>
-                <a
-                  href={`mailto:${SITE_CONFIG.contactEmail}`}
-                  className="mt-2 inline-flex items-center gap-2.5 font-heading text-[21px] font-bold text-navy hover:text-infra-blue transition-colors break-all"
-                >
-                  <Mail className="h-5 w-5 text-infra-blue shrink-0" aria-hidden="true" />
-                  <span>{SITE_CONFIG.contactEmail}</span>
-                </a>
-                <p className="mt-2.5 text-[14.5px] leading-relaxed text-graphite">
-                  Write directly for development connectivity enquiries,
-                  public-sector discussions, or engineering and EPC partnership
-                  introductions.
-                </p>
-              </div>
+            <aside className="lg:col-span-4 space-y-6">
+              {/* Prominent Direct Contact Details */}
+              <div className="bg-white border border-border-grey border-t-3 border-t-navy p-7 space-y-5">
+                <div>
+                  <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-infra-blue font-semibold">
+                    Direct Contact
+                  </p>
+                  <h2 className="mt-1 font-heading text-[21px] font-bold text-navy">
+                    Reach VyomWay Directly
+                  </h2>
+                </div>
 
-              <div className="bg-white border border-border-grey p-7 sm:p-8">
-                <p className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-infra-blue">
-                  Who Should Connect
-                </p>
-                <h2 className="mt-1 font-heading text-[22px] font-bold text-navy">
-                  Structured Project Conversations
-                </h2>
+                <div className="space-y-3.5 text-[14.5px]">
+                  <div className="space-y-0.5">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel-grey block">
+                      Founder &amp; CEO ({SITE_CONFIG.founderName})
+                    </span>
+                    <a
+                      href={`mailto:${SITE_CONFIG.founderEmail}`}
+                      className="inline-flex items-center gap-2 font-semibold text-navy hover:text-infra-blue transition-colors break-all"
+                    >
+                      <Mail
+                        className="h-4 w-4 text-infra-blue shrink-0"
+                        aria-hidden="true"
+                      />
+                      <span>{SITE_CONFIG.founderEmail}</span>
+                    </a>
+                  </div>
 
-                <div className="mt-6 divide-y divide-border-grey">
-                  {ENQUIRY_AUDIENCES.map((item) => {
-                    const Icon = item.icon;
-                    return (
-                      <div key={item.title} className="py-5 first:pt-2 last:pb-0">
-                        <div className="flex items-center gap-2.5">
-                          <Icon
-                            className="h-4 w-4 text-infra-blue shrink-0"
-                            aria-hidden="true"
-                          />
-                          <h3 className="font-heading text-[15.5px] font-bold text-navy">
-                            {item.title}
-                          </h3>
-                        </div>
-                        <p className="mt-2 text-[13.5px] leading-relaxed text-graphite">
-                          {item.detail}
-                        </p>
-                      </div>
-                    );
-                  })}
+                  <div className="space-y-0.5">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel-grey block">
+                      General &amp; Project Enquiries
+                    </span>
+                    <a
+                      href={`mailto:${SITE_CONFIG.contactEmail}`}
+                      className="inline-flex items-center gap-2 font-semibold text-navy hover:text-infra-blue transition-colors break-all"
+                    >
+                      <Mail
+                        className="h-4 w-4 text-infra-blue shrink-0"
+                        aria-hidden="true"
+                      />
+                      <span>{SITE_CONFIG.contactEmail}</span>
+                    </a>
+                  </div>
+
+                  <div className="space-y-0.5">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel-grey block">
+                      Telephone
+                    </span>
+                    <a
+                      href={SITE_CONFIG.contactPhoneHref}
+                      className="inline-flex items-center gap-2 font-mono text-[15px] font-semibold text-navy hover:text-infra-blue transition-colors"
+                    >
+                      <Phone
+                        className="h-4 w-4 text-urban-green shrink-0"
+                        aria-hidden="true"
+                      />
+                      <span>{SITE_CONFIG.contactPhone}</span>
+                    </a>
+                  </div>
+                </div>
+
+                <div className="pt-4 border-t border-border-grey space-y-2.5">
+                  <WhatsAppContactButton
+                    variant="light"
+                    label="Contact via WhatsApp"
+                  />
+                  <p className="text-[12px] leading-relaxed text-steel-grey">
+                    WhatsApp requires explicit consent before opening and is
+                    intended for introductory coordination only.
+                  </p>
                 </div>
               </div>
 
-              <div className="bg-navy text-white p-7 sm:p-8">
-                <p className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#79C4EC]">
-                  Initial Review Process
+              {/* Staged Engagement Expectations */}
+              <div className="bg-navy text-white p-7 space-y-4">
+                <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#8CD9BE] font-semibold">
+                  Staged Engagement Process
                 </p>
-                <ol className="mt-4 space-y-3.5 text-[14px] leading-relaxed text-white/85">
+                <ol className="space-y-3.5 text-[14px] leading-relaxed text-white/85">
                   <li className="flex gap-3">
                     <span className="font-mono text-energy-orange font-bold">
                       01
                     </span>
                     <span>
-                      Your enquiry is logged with your project location, stage,
-                      and connectivity requirement.
+                      Initial enquiry logged with your route, location, and
+                      access objective.
                     </span>
                   </li>
                   <li className="flex gap-3">
@@ -151,8 +193,8 @@ export default async function ContactPage(props: {
                       02
                     </span>
                     <span>
-                      Our team reviews the surrounding transit context and
-                      preliminary corridor characteristics.
+                      Brief introductory call to review the station catchment
+                      and neighbouring beneficiary context.
                     </span>
                   </li>
                   <li className="flex gap-3">
@@ -160,26 +202,34 @@ export default async function ContactPage(props: {
                       03
                     </span>
                     <span>
-                      We coordinate an introductory discussion to assess whether
-                      a formal site and feasibility evaluation makes sense.
+                      Detailed site walkthrough and formal feasibility scoping
+                      occur as a separate second stage only if warranted.
                     </span>
                   </li>
                 </ol>
 
-                <div className="mt-6 pt-5 border-t border-white/15 flex items-start gap-2.5 text-[12.5px] text-white/70">
+                <div className="pt-4 border-t border-white/15 flex items-start gap-2.5 text-[12px] text-white/72">
                   <ShieldCheck
-                    className="h-4 w-4 text-[#79C4EC] shrink-0 mt-0.5"
+                    className="h-4 w-4 text-[#8CD9BE] shrink-0 mt-0.5"
                     aria-hidden="true"
                   />
                   <span>
-                    {SITE_CONFIG.brand} &middot; {SITE_CONFIG.parentAttribution}{" "}
-                    Submissions are persisted to our encrypted project register
-                    in Firebase Cloud Firestore when activated.
+                    VyomWay ({SITE_CONFIG.parentAttribution}). Submissions are
+                    stored in an access-controlled Cloud Firestore project
+                    register via server-side APIs with public read access
+                    disabled.
                   </span>
                 </div>
               </div>
             </aside>
           </div>
+        </div>
+      </section>
+
+      {/* Downloadable Brochures Section */}
+      <section className="bg-white py-16 lg:py-20">
+        <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10">
+          <DownloadableResources variant="light" />
         </div>
       </section>
     </>

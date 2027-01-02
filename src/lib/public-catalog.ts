@@ -10,14 +10,16 @@ import {
   EDITORIAL_MUMBAI_STATIONS,
   editorialRecordToPublicStation,
   getApprovedEditorialStations,
+  normalizeAtlasStationStatus,
+  type AtlasStationStatus,
+  type ConnectivityAssessmentStatus,
   type EditorialStationRecord,
   type PublicAssessmentStatus,
 } from "@/lib/editorial-stations";
 
 /**
  * Schematic Mumbai Metro corridor alignments derived exclusively from verified
- * station coordinates tracked in VYOMWAY UCI — used as clean geographic context
- * on the public Metro Connectivity Atlas.
+ * station coordinates — used as geographic context on the Metro Connectivity Atlas.
  */
 export interface AtlasCorridorLine {
   id: string;
@@ -111,17 +113,25 @@ export const MUMBAI_METRO_CORRIDOR_LINES: AtlasCorridorLine[] = [
 export interface ShowcaseStationItem {
   slug: string;
   stationName: string;
+  officialStationName: string;
   metroLine: string;
+  transitOperator: string;
   lineBadge: string;
   lineAccent: string;
   locality: string;
   operationalStatus: PublicStation["operationalStatus"];
+  /** Explicit Station Status classification */
+  stationStatus: AtlasStationStatus;
+  /** Explicit VyomWay Connectivity Assessment Status — separate from Station Status */
+  connectivityAssessmentStatus: ConnectivityAssessmentStatus;
+  /** Legacy alias kept in sync */
   publicAssessmentStatus: PublicAssessmentStatus;
   observation: string;
   currentAccessSituation: string;
   connectivityIssueAssessed: string;
   whoCouldBenefit: string;
   interventionWorthExploring: string;
+  lastReviewedAt: string;
   coordinates: { lat: number; lng: number };
   imageSrc: string;
   imageCaption: string;
@@ -138,33 +148,31 @@ export interface UnifiedAtlasData {
   showcaseStations: ShowcaseStationItem[];
 }
 
-function mapProjectStatusToPublicAssessment(
+function mapProjectStatusToAssessmentStatus(
   projectStatus: PublicOpportunity["projectStatus"]
-): PublicAssessmentStatus {
+): ConnectivityAssessmentStatus {
   switch (projectStatus) {
     case "Preliminary proposal":
-      return "Preliminary concept";
+      return "Preliminary assessment";
     case "Under technical assessment":
-      return "Feasibility in progress";
+      return "Preliminary assessment";
     case "In stakeholder consultation":
-      return "Opportunity identified";
+      return "Field observation";
     case "Formal approvals in progress":
-      return "Feasibility in progress";
+      return "Authority reviewed";
     case "Approved for implementation":
-      return "Approved";
     case "Under implementation":
-      return "In progress";
     case "Completed":
-      return "Completed";
+      return "Approved / delivered";
   }
 }
 
 /**
- * Loads the unified public catalog for the Homepage Showcase and Atlas:
+ * Loads the unified public catalog for the Homepage and Connectivity Atlas:
  * - Always attempts the live UCI Public Publication API (`/api/public/v1/atlas`) first.
  * - Merges live UCI-published stations (highest precedence) with founder-approved
- *   editorial station records derived from UCI's Mumbai Metro corridors.
- * - Never exposes internal UCI scores, private developer details, or unpublished records.
+ *   editorial station records.
+ * - Separates Station Status strictly from Connectivity Assessment Status.
  */
 export async function getUnifiedPublicAtlasData(): Promise<UnifiedAtlasData> {
   const uciRes = await getPublishedAtlasData();
@@ -185,7 +193,6 @@ export async function getUnifiedPublicAtlasData(): Promise<UnifiedAtlasData> {
     }
   }
 
-  // Merge stations: live UCI stations first, then founder-approved editorial stations not already in live UCI
   const mergedStationsMap = new Map<string, PublicStation>();
   for (const st of liveStations) {
     mergedStationsMap.set(st.slug, st);
@@ -196,24 +203,29 @@ export async function getUnifiedPublicAtlasData(): Promise<UnifiedAtlasData> {
     }
   }
 
-  // Build showcase items prioritizing live UCI stations, then founder-curated showcase order
   const showcaseStations: ShowcaseStationItem[] = [];
   const seenShowcaseSlugs = new Set<string>();
 
   for (const st of liveStations) {
     const ed = editorialBySlug.get(st.slug);
     const linkedOpp = oppByStationSlug.get(st.slug);
+    const assessmentStatus: ConnectivityAssessmentStatus = linkedOpp
+      ? mapProjectStatusToAssessmentStatus(linkedOpp.projectStatus)
+      : ed?.connectivityAssessmentStatus ?? "Desktop screening";
+
     showcaseStations.push({
       slug: st.slug,
       stationName: st.stationName,
+      officialStationName: ed?.officialStationName ?? st.stationName,
       metroLine: st.metroLine,
+      transitOperator: st.transitOperator,
       lineBadge: ed?.lineBadge ?? st.metroLine.split("(")[0].trim(),
       lineAccent: ed?.lineAccent ?? "#0879B9",
       locality: ed?.locality ?? st.regionName,
       operationalStatus: st.operationalStatus,
-      publicAssessmentStatus: linkedOpp
-        ? mapProjectStatusToPublicAssessment(linkedOpp.projectStatus)
-        : "Under assessment",
+      stationStatus: normalizeAtlasStationStatus(st.operationalStatus),
+      connectivityAssessmentStatus: assessmentStatus,
+      publicAssessmentStatus: assessmentStatus,
       observation:
         linkedOpp?.connectivityProblem ??
         ed?.cardObservation ??
@@ -223,7 +235,7 @@ export async function getUnifiedPublicAtlasData(): Promise<UnifiedAtlasData> {
       connectivityIssueAssessed:
         linkedOpp?.connectivityProblem ??
         ed?.connectivityIssueAssessed ??
-        "Pedestrian access continuity under assessment.",
+        "Pedestrian access continuity under screening.",
       whoCouldBenefit:
         linkedOpp?.beneficiaryCategories?.slice(0, 2).join(", ") ||
         ed?.whoCouldBenefit ||
@@ -232,6 +244,7 @@ export async function getUnifiedPublicAtlasData(): Promise<UnifiedAtlasData> {
         linkedOpp?.proposedPreliminarySolution?.solutionType ??
         ed?.interventionWorthExploring ??
         "Site-appropriate pedestrian improvements.",
+      lastReviewedAt: st.lastReviewedAt.slice(0, 10),
       coordinates: st.location,
       imageSrc: ed?.editorialVisualSrc ?? "/images/redesign/hero-mumbai-metro.webp",
       imageCaption:
@@ -247,17 +260,23 @@ export async function getUnifiedPublicAtlasData(): Promise<UnifiedAtlasData> {
   for (const ed of approvedEditorial) {
     if (seenShowcaseSlugs.has(ed.slug)) continue;
     const linkedOpp = oppByStationSlug.get(ed.slug);
+    const assessmentStatus: ConnectivityAssessmentStatus = linkedOpp
+      ? mapProjectStatusToAssessmentStatus(linkedOpp.projectStatus)
+      : ed.connectivityAssessmentStatus;
+
     showcaseStations.push({
       slug: ed.slug,
       stationName: ed.stationName,
+      officialStationName: ed.officialStationName,
       metroLine: ed.metroLine,
+      transitOperator: ed.transitOperator,
       lineBadge: ed.lineBadge,
       lineAccent: ed.lineAccent,
       locality: ed.locality,
       operationalStatus: ed.operationalStatus,
-      publicAssessmentStatus: linkedOpp
-        ? mapProjectStatusToPublicAssessment(linkedOpp.projectStatus)
-        : ed.publicAssessmentStatus,
+      stationStatus: ed.stationStatus,
+      connectivityAssessmentStatus: assessmentStatus,
+      publicAssessmentStatus: assessmentStatus,
       observation: linkedOpp?.connectivityProblem ?? ed.cardObservation,
       currentAccessSituation: ed.currentAccessSituation,
       connectivityIssueAssessed:
@@ -268,6 +287,7 @@ export async function getUnifiedPublicAtlasData(): Promise<UnifiedAtlasData> {
       interventionWorthExploring:
         linkedOpp?.proposedPreliminarySolution?.solutionType ??
         ed.interventionWorthExploring,
+      lastReviewedAt: ed.lastReviewedAt,
       coordinates: ed.coordinates,
       imageSrc: ed.editorialVisualSrc,
       imageCaption: ed.editorialVisualCaption,
@@ -298,12 +318,6 @@ export interface ResolvedStationCaseStudy {
   relatedCorridors: PublicCorridor[];
 }
 
-/**
- * Resolves a station detail page by slug:
- * 1. Checks live UCI Public API first.
- * 2. Falls back to founder-approved editorial station catalog (`published === true`).
- * 3. Returns `null` if the slug is unknown or unpublished.
- */
 export async function getStationCaseStudyBySlug(
   slug: string
 ): Promise<ResolvedStationCaseStudy | null> {

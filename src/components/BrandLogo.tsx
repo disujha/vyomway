@@ -8,8 +8,8 @@ interface BrandLogoProps {
 }
 
 /**
- * Renders the approved VYOMWAY brand mark directly from /favicon.svg
- * without recreating or modifying the approved logo geometry or colours.
+ * Renders the approved VyomWay brand mark directly from /favicon.svg
+ * without recreating or modifying the supplied logo geometry or colours.
  */
 export function BrandLogo({
   variant = "light",
@@ -32,7 +32,7 @@ export function BrandLogo({
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/favicon.svg"
-          alt="VYOMWAY logo mark"
+          alt="VyomWay logo mark"
           width={isHeader ? 40 : 36}
           height={isHeader ? 40 : 36}
           className={
@@ -54,11 +54,11 @@ export function BrandLogo({
           <span
             className={`${
               isHeader ? "hidden sm:block" : "block"
-            } mt-1 font-mono text-[9.5px] font-medium tracking-[0.12em] uppercase ${
+            } mt-1 font-mono text-[9px] font-medium tracking-[0.11em] uppercase ${
               isDark ? "text-[#A7CBE4]" : "text-graphite/80"
             }`}
           >
-            Metro Access Infrastructure
+            Urban Connectivity Partner
           </span>
         )}
       </span>
@@ -72,7 +72,7 @@ export function BrandLogo({
   return (
     <Link
       href={href}
-      aria-label="VYOMWAY — Metro Access Infrastructure Home"
+      aria-label="VyomWay — Urban Connectivity Development Partner Home"
       className="inline-flex items-center focus-visible:outline-2 focus-visible:outline-infra-blue focus-visible:outline-offset-4"
     >
       {content}

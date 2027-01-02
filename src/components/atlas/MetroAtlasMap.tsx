@@ -403,11 +403,15 @@ export function MetroAtlasMap({
           <div className="border-t border-border-grey bg-white px-4 py-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-[12px] text-graphite">
             <span className="inline-flex items-center gap-2">
               <span className="h-2.5 w-2.5 rounded-full bg-navy inline-block" />
-              Operational station
+              Station: Operational
             </span>
             <span className="inline-flex items-center gap-2">
               <span className="h-2.5 w-2.5 rounded-full bg-infra-blue inline-block" />
-              Under construction
+              Station: Under construction
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <span className="h-2.5 w-2.5 rounded-full bg-[#64748B] inline-block" />
+              Station: Planned / approved
             </span>
             <span className="inline-flex items-center gap-2">
               <span className="h-2.5 w-2.5 rotate-45 bg-energy-orange border border-navy inline-block" />
@@ -415,7 +419,7 @@ export function MetroAtlasMap({
             </span>
             <span className="inline-flex items-center gap-2">
               <span className="h-[2px] w-4 bg-[#0F766E] inline-block" />
-              Verified connection
+              Evidence-verified link
             </span>
           </div>
         </div>
@@ -580,9 +584,9 @@ export function MetroAtlasMap({
 
             <div className="border-t border-border-grey pt-4 space-y-2 text-[12px] text-graphite">
               <p className="leading-relaxed">
-                Corridor alignments are schematic references derived from
-                verified station locations. Concepts are preliminary unless
-                marked approved.
+                Station status reflects verified transit operations and is
+                separate from VyomWay&apos;s preliminary connectivity
+                assessment stage. Entries do not imply government approval.
               </p>
               <Link
                 href="/participate"

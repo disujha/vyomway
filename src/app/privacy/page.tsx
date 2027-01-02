@@ -53,12 +53,20 @@ export default function PrivacyPolicyPage() {
               </li>
               <li>
                 <strong>
-                  Housing Society, Developer, Commercial &amp; Partner
-                  Submissions (`/participate` &amp; `/contact`):
+                  Project Enquiry, Public Authority Engagement &amp; Technical
+                  Partnership Submissions (`/contact`, `/developers` &amp;
+                  `/participate`):
                 </strong>{" "}
-                Representative name, society or organisation name, designation,
-                work/official email, phone number, development/location context,
-                and connectivity requirement description.
+                Contact name, organisation or society name, role/designation,
+                email, phone number, property/corridor location, nearest metro
+                station, enquiry context, and optional reference file metadata
+                (file name, format, and size).
+              </li>
+              <li>
+                <strong>Optional WhatsApp Contact:</strong> Opening WhatsApp
+                from our website is strictly opt-in and requires explicit user
+                confirmation. WhatsApp messages are processed under
+                WhatsApp&apos;s own privacy terms outside {SITE_CONFIG.domain}.
               </li>
               <li>
                 <strong>Abuse Prevention Metadata:</strong> One-way cryptographic
@@ -126,7 +134,21 @@ export default function PrivacyPolicyPage() {
               >
                 {SITE_CONFIG.contactEmail}
               </a>{" "}
-              quoting your submission Reference ID (e.g., `VW-PART-...` or
+              (or{" "}
+              <a
+                href={`mailto:${SITE_CONFIG.founderEmail}`}
+                className="text-navy font-semibold underline decoration-infra-blue underline-offset-4 hover:text-infra-blue"
+              >
+                {SITE_CONFIG.founderEmail}
+              </a>
+              , telephone{" "}
+              <a
+                href={SITE_CONFIG.contactPhoneHref}
+                className="font-mono text-navy font-semibold hover:text-infra-blue"
+              >
+                {SITE_CONFIG.contactPhone}
+              </a>
+              ) quoting your submission Reference ID (e.g., `VW-PART-...` or
               `VW-...`), or via our{" "}
               <Link
                 href="/contact"

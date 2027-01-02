@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Info } from "lucide-react";
 import { DeveloperMeetingForm } from "@/components/DeveloperMeetingForm";
+import { DownloadableResources } from "@/components/DownloadableResources";
 import { SharedInfrastructureVisual } from "@/components/visuals/SharedInfrastructureVisual";
 import {
   CommercialOperationsSupportDiagram,
@@ -463,6 +464,23 @@ export default async function DevelopersPage(props: {
       </section>
 
       {/* =====================================================================
+          DOWNLOADABLE DEVELOPER BROCHURE & ENQUIRY SECTION
+      ===================================================================== */}
+      <section className="bg-white py-16 lg:py-20 border-b border-border-grey">
+        <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-10">
+          <DownloadableResources
+            variant="light"
+            filterIds={[
+              "developer-society-brochure",
+              "metrolink-reference-overview",
+            ]}
+            heading="Developer & Society Reference Materials"
+            subheading="Shareable PDF brochures explaining shared participation, funding separation, and the MetroLink ML-01 engineering reference."
+          />
+        </div>
+      </section>
+
+      {/* =====================================================================
           CLOSING SECTION & DEVELOPER ENQUIRY FORM
       ===================================================================== */}
       <section
@@ -478,9 +496,15 @@ export default async function DevelopersPage(props: {
               Could Your Development Benefit from a Direct Metro Connection?
             </h2>
             <p className="text-[16px] leading-relaxed text-graphite">
-              Share your property details, nearest metro station, and whether
-              neighbouring developments may also benefit. Detailed
-              property-specific assessments are shared privately.
+              Prefer a shorter first enquiry? Use our lightweight{" "}
+              <Link
+                href="/contact?route=project_enquiry"
+                className="font-semibold text-navy underline decoration-energy-orange underline-offset-4 hover:text-infra-blue"
+              >
+                Project Enquiry route
+              </Link>
+              , or share detailed development context below. Detailed
+              property-specific assessments are conducted as a separate stage.
             </p>
           </div>
 

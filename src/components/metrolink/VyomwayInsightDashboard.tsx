@@ -93,8 +93,8 @@ export function VyomwayInsightDashboard() {
                 VYOMWAY INSIGHT &middot; Asset Operations Interface
               </span>
             </div>
-            <span className="font-mono text-[10px] uppercase tracking-[0.12em] border border-[#8CD9BE]/40 bg-[#1E6B52]/30 px-2.5 py-1 text-[#8CD9BE]">
-              Proposed System Capability &middot; Illustrative Data
+            <span className="font-mono text-[10px] uppercase tracking-[0.12em] border border-energy-orange/60 bg-energy-orange/15 px-2.5 py-1 text-[#FFD6AE]">
+              Sample Data Only &middot; Proposed Capability (Not Live Monitored Assets)
             </span>
           </div>
 
@@ -122,7 +122,7 @@ export function VyomwayInsightDashboard() {
             ))}
           </div>
 
-          {/* KPI Summary Strip (Always Visible Across All 7 Categories) */}
+          {/* KPI Summary Strip (Explicitly Labelled Sample Data) */}
           <div className="grid grid-cols-2 sm:grid-cols-4 divide-x divide-y sm:divide-y-0 divide-white/10 border-b border-white/10 bg-[#071B36]">
             <div className="p-4">
               <div className="flex items-center gap-1.5 text-white/60 font-mono text-[10px] uppercase tracking-[0.1em]">
@@ -130,9 +130,9 @@ export function VyomwayInsightDashboard() {
                 Structural Trend
               </div>
               <p className="mt-1.5 font-mono text-[15px] font-semibold text-white">
-                Nominal Band
+                Nominal (Sample)
               </p>
-              <p className="text-[11px] text-white/55">Vibration &amp; joint drift</p>
+              <p className="text-[11px] text-white/55">Illustrative sample data</p>
             </div>
             <div className="p-4">
               <div className="flex items-center gap-1.5 text-white/60 font-mono text-[10px] uppercase tracking-[0.1em]">
@@ -140,9 +140,9 @@ export function VyomwayInsightDashboard() {
                 Lighting Availability
               </div>
               <p className="mt-1.5 font-mono text-[15px] font-semibold text-white">
-                Zone Circuit OK
+                Zone OK (Sample)
               </p>
-              <p className="text-[11px] text-white/55">Auto dusk-to-dawn</p>
+              <p className="text-[11px] text-white/55">Illustrative sample data</p>
             </div>
             <div className="p-4">
               <div className="flex items-center gap-1.5 text-white/60 font-mono text-[10px] uppercase tracking-[0.1em]">
@@ -150,9 +150,9 @@ export function VyomwayInsightDashboard() {
                 Lift Status
               </div>
               <p className="mt-1.5 font-mono text-[15px] font-semibold text-white">
-                In Service
+                In Service (Sample)
               </p>
-              <p className="text-[11px] text-white/55">Telemetry monitored</p>
+              <p className="text-[11px] text-white/55">Illustrative sample data</p>
             </div>
             <div className="p-4">
               <div className="flex items-center gap-1.5 text-white/60 font-mono text-[10px] uppercase tracking-[0.1em]">
@@ -160,9 +160,9 @@ export function VyomwayInsightDashboard() {
                 Drainage Alerts
               </div>
               <p className="mt-1.5 font-mono text-[15px] font-semibold text-white">
-                Clear Flow
+                Clear Flow (Sample)
               </p>
-              <p className="text-[11px] text-white/55">Gutter &amp; sump sensors</p>
+              <p className="text-[11px] text-white/55">Illustrative sample data</p>
             </div>
           </div>
 
@@ -429,11 +429,14 @@ export function VyomwayInsightDashboard() {
       </div>
 
       {/* Mandatory Operational Qualification */}
-      <div className="border-l-3 border-urban-green bg-light-grey px-5 py-4 text-[14px] leading-relaxed text-graphite">
-        <strong className="text-navy">Proposed system capability:</strong>{" "}
-        Digital monitoring supports preventive maintenance and operational
-        visibility. It complements, and never replaces, statutory inspections
-        and professional structural assessments.
+      <div className="border-l-3 border-energy-orange bg-[#FFF8F1] border border-energy-orange/30 px-5 py-4 text-[14px] leading-relaxed text-graphite">
+        <strong className="text-navy">Sample data &amp; proposed capability:</strong>{" "}
+        All telemetry indicators, charts, and inspection log entries above are{" "}
+        <strong className="text-navy">illustrative sample data</strong> showing
+        a proposed lifecycle monitoring concept and do not represent live
+        monitored infrastructure assets. Digital monitoring complements, and
+        never replaces, statutory inspections and professional structural
+        assessments.
       </div>
     </div>
   );

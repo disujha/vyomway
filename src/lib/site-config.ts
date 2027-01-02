@@ -1,29 +1,100 @@
 export const SITE_CONFIG = {
-  brand: "VYOMWAY",
-  descriptor: "METRO ACCESS INFRASTRUCTURE",
-  tagline: "The Metro is only part of the journey.",
-  supportingHeadline: "We connect buildings to the Metro.",
+  brand: "VyomWay",
+  wordmark: "VYOMWAY",
+  descriptor: "URBAN CONNECTIVITY DEVELOPMENT PARTNER",
+  tagline: "Better Metro Access. Built Together.",
+  heroHeadline: "Making the Last Connection Work.",
+  heroSubheading:
+    "Shared infrastructure connecting metro stations, developments and communities through coordinated private participation.",
+  supportingHeadline: "Better Metro Access. Built Together.",
   positioning:
-    "VYOMWAY develops shared pedestrian access infrastructure, bringing property owners, developers and public authorities together to create better connections to urban transit.",
+    "VyomWay identifies metro-area connectivity gaps, brings developers, communities and public authorities together, structures shared participation and coordinates pedestrian infrastructure from feasibility to long-term operations.",
   parentCompany: "Rethela Technology",
   parentAttribution: "A venture of Rethela Technology.",
+  founderName: "Sunil Jha",
+  founderTitle: "Founder & CEO",
+  founderEmail: "sunil@vyomway.com",
+  contactEmail: "enquiry@vyomway.com",
+  contactPhone: "+91 85858 10708",
+  contactPhoneHref: "tel:+918585810708",
+  whatsappDigits: "918585810708",
   domain: "vyomway.com",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://vyomway.com",
-  contactEmail: "enquiry@vyomway.com",
   ogImage: "/images/vw-home-metro-access-hero.webp",
 } as const;
 
+export interface DownloadableResource {
+  id: string;
+  docCode: string;
+  version: string;
+  releaseDate: string;
+  title: string;
+  audience: string;
+  summary: string;
+  href: string;
+  pages: string;
+}
+
+export const DOWNLOADABLE_RESOURCES: DownloadableResource[] = [
+  {
+    id: "institutional-concept-brief",
+    docCode: "VW-INST-01",
+    version: "v2.0",
+    releaseDate: "January 2027",
+    title: "VyomWay Institutional Concept Brief",
+    audience: "Public Authorities & Metro Agencies",
+    summary:
+      "Multi-beneficiary metro-access structuring, policy distinctions, separate authority concession framework, and statutory role boundaries.",
+    href: "/downloads/VyomWay-Institutional-Concept-Brief-v2.0.pdf",
+    pages: "4-page A4 PDF",
+  },
+  {
+    id: "developer-society-brochure",
+    docCode: "VW-DEV-02",
+    version: "v2.0",
+    releaseDate: "January 2027",
+    title: "VyomWay Developer & Society Brochure",
+    audience: "Developers, Property Owners & Housing Societies",
+    summary:
+      "How neighbouring developments, societies, and campuses share pedestrian access capital, engineering coordination, and ongoing maintenance.",
+    href: "/downloads/VyomWay-Developer-Society-Brochure-v2.0.pdf",
+    pages: "4-page A4 PDF",
+  },
+  {
+    id: "metrolink-reference-overview",
+    docCode: "VW-ML01-03",
+    version: "v2.0",
+    releaseDate: "January 2027",
+    title: "VyomWay MetroLink ML-01 Reference Overview",
+    audience: "Engineers, Architects & Project Stakeholders",
+    summary:
+      "Conceptual elevated pedestrian reference platform covering structural alternatives, monsoon/coastal durability, accessibility, and proposed monitoring.",
+    href: "/downloads/VyomWay-MetroLink-ML01-Reference-Overview-v2.0.pdf",
+    pages: "4-page A4 PDF",
+  },
+];
+
 export type NavIconKey =
+  | "home"
   | "solutions"
-  | "metrolink"
-  | "engineering"
+  | "fobs"
+  | "building"
+  | "walkway"
+  | "corridor"
+  | "process"
+  | "shared"
+  | "funding"
   | "atlas"
+  | "stations"
   | "opportunities"
   | "developers"
   | "authorities"
+  | "communities"
   | "partners"
   | "about"
-  | "approach";
+  | "company"
+  | "metrolink"
+  | "governance";
 
 export interface NavSubItem {
   label: string;
@@ -32,44 +103,66 @@ export interface NavSubItem {
   icon: NavIconKey;
 }
 
-export interface NavFeaturedPanel {
-  eyebrow: string;
-  title: string;
-  summary: string;
-  imageSrc: string;
-  imageAlt: string;
-  ctaLabel: string;
-  ctaHref: string;
-}
-
 export interface NavItem {
   label: string;
   href: string;
-  eyebrow: string;
+  eyebrow?: string;
   align?: "left" | "right";
   matchPrefixes?: string[];
   children?: NavSubItem[];
-  featuredPanel?: NavFeaturedPanel;
 }
 
 export const SOLUTIONS_SUBNAV: NavSubItem[] = [
   {
-    label: "Access Solutions",
+    label: "Metro Access Solutions",
     href: "/solutions",
-    note: "Site-appropriate FOBs, building links, covered walkways, and corridors",
+    note: "Site-first selection across all pedestrian access typologies",
     icon: "solutions",
   },
   {
-    label: "MetroLink",
-    href: "/metrolink",
-    note: "Modular elevated pedestrian platform with interactive 3D architecture",
-    icon: "metrolink",
+    label: "Pedestrian FOBs",
+    href: "/solutions#fobs",
+    note: "Grade-separated crossings with lifts and covered stairs",
+    icon: "fobs",
   },
   {
-    label: "Engineering Capabilities",
-    href: "/metrolink#technical-drawings",
-    note: "CAD general arrangements, material schedules, and lifecycle design",
-    icon: "engineering",
+    label: "Building-Integrated Connections",
+    href: "/solutions#building-links",
+    note: "Direct podium and concourse-level interfaces",
+    icon: "building",
+  },
+  {
+    label: "Covered Pedestrian Walkways",
+    href: "/solutions#covered-walkways",
+    note: "Monsoon-ready, naturally ventilated sheltered corridors",
+    icon: "walkway",
+  },
+  {
+    label: "Integrated Urban Connections",
+    href: "/solutions#urban-corridors",
+    note: "Coordinated street plazas, step-free cores, and links",
+    icon: "corridor",
+  },
+];
+
+export const HOW_IT_WORKS_SUBNAV: NavSubItem[] = [
+  {
+    label: "Project Development Process",
+    href: "/#how-it-works",
+    note: "Six-stage pathway from catchment screening to lifecycle O&M",
+    icon: "process",
+  },
+  {
+    label: "Shared Beneficiary Model",
+    href: "/#shared-model",
+    note: "One shared connection structured across multiple beneficiaries",
+    icon: "shared",
+  },
+  {
+    label: "Funding & Lifecycle Management",
+    href: "/#funding-sustainability",
+    note: "Capital participation, contracted O&M, and separate authority frameworks",
+    icon: "funding",
   },
 ];
 
@@ -77,129 +170,126 @@ export const OPPORTUNITIES_SUBNAV: NavSubItem[] = [
   {
     label: "Connectivity Atlas",
     href: "/atlas",
-    note: "Interactive geographic screening across metro stations and catchments",
+    note: "Interactive screening map separating station and assessment status",
     icon: "atlas",
   },
   {
-    label: "Project Opportunities",
+    label: "Station Assessments",
     href: "/atlas#station-studies",
-    note: "Station-level pedestrian access studies and corridor observations",
+    note: "Station-level access observations and items pending verification",
+    icon: "stations",
+  },
+  {
+    label: "Project Opportunities",
+    href: "/atlas#opportunities",
+    note: "Published connectivity gaps open for stakeholder dialogue",
     icon: "opportunities",
   },
 ];
 
 export const WHO_WE_WORK_WITH_SUBNAV: NavSubItem[] = [
   {
-    label: "For Developers",
+    label: "Developers & Property Owners",
     href: "/developers",
-    note: "Shared capital participation and direct podium-to-metro connectivity",
+    note: "Shared capital participation and coordinated project development",
     icon: "developers",
   },
   {
-    label: "For Public Authorities",
+    label: "Public Authorities",
     href: "/public-authorities",
-    note: "Coordinated station-area access and private-sector collaboration",
+    note: "Coordinated catchment pipeline, private capital mobilisation & O&M",
     icon: "authorities",
   },
   {
-    label: "Infrastructure Partners",
+    label: "Housing Societies & Communities",
+    href: "/participate",
+    note: "Safer, sheltered, step-free routes and community gap reporting",
+    icon: "communities",
+  },
+  {
+    label: "Engineering & EPC Partners",
     href: "/about#partnerships",
-    note: "Licensed engineering, EPC, commercial media, and O&M specialists",
+    note: "Licensed engineers, architects, EPC contractors, lifts, and O&M",
     icon: "partners",
   },
 ];
 
 export const ABOUT_SUBNAV: NavSubItem[] = [
   {
-    label: "About VYOMWAY",
+    label: "About VyomWay",
     href: "/about",
-    note: "Company mandate, institutional governance, and clear role boundaries",
+    note: "Urban connectivity development partner mandate and capabilities",
     icon: "about",
   },
   {
-    label: "Our Approach",
-    href: "/about#approach",
-    note: "How we identify, structure, develop, and manage shared transit links",
-    icon: "approach",
+    label: "Company & Governance",
+    href: "/about#organisation",
+    note: "Rethela Technology venture, leadership, and organisational stage",
+    icon: "company",
+  },
+  {
+    label: "MetroLink Engineering Reference",
+    href: "/metrolink",
+    note: "Conceptual ML-01 interactive 3D model, CAD drawings & configurator",
+    icon: "metrolink",
+  },
+  {
+    label: "Role Boundaries",
+    href: "/about#governance",
+    note: "Clear separation across VyomWay, specialists, EPC, and authorities",
+    icon: "governance",
   },
 ];
 
 /**
- * Simplified primary navigation:
- * VYOMWAY Logo (links to /) | Solutions | Opportunities | Who We Work With | About | Discuss a Project (CTA)
+ * Reorganised Version 2.0 Primary Navigation:
+ * Home | Solutions | How It Works | Opportunities | Who We Work With | About | Discuss a Project (CTA)
  */
 export const NAV_ITEMS: NavItem[] = [
   {
+    label: "Home",
+    href: "/",
+    matchPrefixes: ["/"],
+  },
+  {
     label: "Solutions",
     href: "/solutions",
-    eyebrow: "Infrastructure & Engineering",
+    eyebrow: "Metro Access Typologies",
     align: "left",
-    matchPrefixes: ["/solutions", "/metrolink", "/compare-solutions"],
+    matchPrefixes: ["/solutions", "/compare-solutions"],
     children: SOLUTIONS_SUBNAV,
-    featuredPanel: {
-      eyebrow: "Reference Platform",
-      title: "VYOMWAY MetroLink ML-01",
-      summary:
-        "Inspect the interactive 3D structural model, CAD drawings, and lifecycle monitoring framework.",
-      imageSrc: "/images/metrolink/hero-exterior.webp",
-      imageAlt: "Conceptual rendering of VYOMWAY MetroLink elevated walkway",
-      ctaLabel: "Explore MetroLink",
-      ctaHref: "/metrolink",
-    },
+  },
+  {
+    label: "How It Works",
+    href: "/#how-it-works",
+    eyebrow: "Development & Structuring",
+    align: "left",
+    matchPrefixes: ["/approach", "/project-development"],
+    children: HOW_IT_WORKS_SUBNAV,
   },
   {
     label: "Opportunities",
     href: "/atlas",
-    eyebrow: "Corridor Intelligence",
+    eyebrow: "Connectivity Intelligence",
     align: "left",
     matchPrefixes: ["/atlas", "/opportunities", "/stations", "/corridors"],
     children: OPPORTUNITIES_SUBNAV,
-    featuredPanel: {
-      eyebrow: "Network Screening",
-      title: "Metro Connectivity Atlas",
-      summary:
-        "Map stations, surrounding developments, and candidate shared pedestrian access corridors.",
-      imageSrc: "/images/vw-process-identify.webp",
-      imageAlt: "Aerial view of urban metro corridor and adjacent developments",
-      ctaLabel: "Open Connectivity Atlas",
-      ctaHref: "/atlas",
-    },
   },
   {
     label: "Who We Work With",
     href: "/developers",
-    eyebrow: "Urban Ecosystem",
+    eyebrow: "Stakeholders & Partners",
     align: "right",
     matchPrefixes: ["/developers", "/public-authorities", "/participate"],
     children: WHO_WE_WORK_WITH_SUBNAV,
-    featuredPanel: {
-      eyebrow: "Shared Infrastructure",
-      title: "Built Together Across Properties",
-      summary:
-        "Multiple neighbouring developments sharing one connection to distribute investment and widen access.",
-      imageSrc: "/images/vw-developers-building-access.webp",
-      imageAlt: "Conceptual rendering of residential tower linked to metro",
-      ctaLabel: "See Shared Model",
-      ctaHref: "/developers#shared-model",
-    },
   },
   {
     label: "About",
     href: "/about",
-    eyebrow: "Company & Governance",
+    eyebrow: "Organisation & Reference",
     align: "right",
-    matchPrefixes: ["/about"],
+    matchPrefixes: ["/about", "/metrolink"],
     children: ABOUT_SUBNAV,
-    featuredPanel: {
-      eyebrow: "Institutional Clarity",
-      title: "Metro Access Infrastructure",
-      summary:
-        "Independent development and management coordinator bridging urban transit and surrounding buildings.",
-      imageSrc: "/images/vw-solutions-pedestrian-corridor.webp",
-      imageAlt: "Illustrative urban pedestrian corridor integrated with transit",
-      ctaLabel: "Read About VYOMWAY",
-      ctaHref: "/about",
-    },
   },
 ];
 

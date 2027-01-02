@@ -5,64 +5,109 @@ rules_version = '2';
 // ===============================================================
 //
 // This security rules file assumes the following data structures
-// for the VYOMWAY corporate website (vyomway.com):
+// for the VYOMWAY corporate website (vyomway.com).
 //
+// Architectural Security Model:
+//   - All public form writes (/api/enquiries, /api/participate, /api/engagement/*)
+//     and private proposal lookups (/api/proposals/*) execute STRICTLY through
+//     server-side Next.js API routes using the Firebase Admin SDK
+//     (`getFirebaseAdminDb()`), which enforces request size limits, honeypot
+//     filtering, Cloudflare Turnstile verification, distributed rate limiting,
+//     duplicate-submission suppression, and strict Zod schema validation.
+//   - No code in `src/` uses the client-side Firestore SDK (`getFirebaseClientDb`)
+//     to read or write Firestore documents directly.
+//   - Direct unauthenticated or non-admin client access is denied across the
+//     entire database to protect submitter PII and prevent bypassing server-side
+//     anti-abuse controls.
+//
+// ---------------------------------------------------------------
 // Collection: enquiries
-// Document ID: Auto-generated ID or referenceId ({enquiryId}, 1..128 chars)
+// Document ID: Server-generated referenceId (`VW-YYYYMMDD-XXXXXX`, {enquiryId})
 // Access Model:
-//   - Public/unauthenticated visitors: CREATE only (strictly validated).
-//     No read, list, update, or delete access (protects submitter PII).
-//   - Authenticated non-admin users: CREATE only (strictly validated).
-//     No read, list, update, or delete access.
-//   - Admin users (custom claim `request.auth.token.admin == true`) or
-//     server-side Firebase Admin SDK: read, update (validated, immutable
-//     fields preserved), and delete.
+//   - Public / unauthenticated visitors: NO direct client access (DENIED).
+//     Submissions MUST go through POST /api/enquiries (Firebase Admin SDK).
+//   - Authenticated non-admin users: NO direct client access (DENIED).
+//   - Admin users (server-minted custom claim `request.auth.token.admin == true`)
+//     or server-side Firebase Admin SDK: read, validated update (immutable fields
+//     locked), and delete. Direct client creates are denied (`allow create: if false`).
 //
 // Index Alignment (firestore.indexes.json):
 //   - Composite index 1: organisationType (ASC) + createdAt (DESC)
 //   - Composite index 2: status (ASC) + createdAt (DESC)
 //   Both indexes support admin-only listing/filtering queries under `allow read: if isAdmin();`.
 //
-// Fields (12 enquiry fields + 4 system metadata fields = 16 allowed keys):
-//   - referenceId: string (required, immutable, 6..40 chars) - unique enquiry reference ID
-//   - fullName: string (required, 2..120 chars) - submitter full name (PII)
-//   - organisation: string (required, 2..160 chars) - company, developer, or authority name
-//   - designation: string (required, 2..120 chars) - submitter role or title
+// Fields (28 allowed keys — aligned with src/app/api/enquiries/route.ts &
+// src/lib/enquiry-schema.ts; newer route/developer fields remain optional on
+// update for backwards compatibility with legacy enquiry records):
+//   - referenceId: string (required, immutable, trimmed 6..40 chars) - unique enquiry reference ID
+//   - enquiryRoute: string (optional for legacy compat; enum:
+//       'project_enquiry' | 'public_authority' | 'technical_partnership')
+//   - fullName: string (required, trimmed 2..120 chars) - submitter full name (PII)
+//   - organisation: string (required, trimmed 2..160 chars) - company, developer, society, or authority name
+//   - designation: string (required, trimmed 2..120 chars) - submitter role or title
 //   - workEmail: string (required, 5..254 chars, matches ^[^@\s]+@[^@\s]+\.[^@\s]+$) - work email (PII)
-//   - contactNumber: string (required, 6..30 chars) - contact phone number (PII)
+//   - contactNumber: string (required, trimmed 6..30 chars, matches ^[0-9+\-\s()]+$) - contact phone (PII)
 //   - organisationType: string (required, enum:
 //       'real_estate_developer' | 'township_commercial' | 'government_public_authority' |
 //       'metro_transport_organisation' | 'engineering_consultant' | 'epc_contractor' |
 //       'technology_provider' | 'other')
-//   - projectLocation: string (required, 2..160 chars) - city, region, or corridor
-//   - projectName: string (required, 2..160 chars) - development or project name
+//   - projectLocation: string (required, trimmed 2..160 chars) - city, region, or corridor
+//   - projectName: string (required, trimmed 2..160 chars) - development or project name
+//   - metroStation: string (optional, 0..160 chars) - nearest metro station
+//   - authorityEngagementType: string (optional; enum:
+//       '' | 'introductory_meeting' | 'technical_discussion' |
+//       'pilot_catchment_assessment' | 'policy_framework_discussion')
+//   - partnerCapability: string (optional, 0..160 chars) - technical partner discipline
+//   - geographicalCoverage: string (optional, 0..160 chars) - partner service geography
+//   - attachmentMetadata: null | map (optional; when map, strictly 3 keys:
+//       fileName: string trimmed 1..200,
+//       mimeType: enum 'application/pdf' | 'image/jpeg' | 'image/png' | 'image/webp',
+//       sizeBytes: int 1..10485760)
 //   - requirementNature: string (required, enum:
 //       'metro_connectivity' | 'elevated_walkway_skywalk' | 'integrated_access_infrastructure' |
 //       'automated_passenger_system' | 'custom_infrastructure' | 'engineering_epc_partnership' |
 //       'other')
-//   - approxDistance: string (optional, 0..100 chars; may be omitted or empty string) - approximate distance to metro/hub
+//   - requestIntent: string (optional for legacy compat; enum:
+//       'initial_discussion' | 'site_walkthrough' |
+//       'preliminary_connectivity_assessment' | 'paid_feasibility_proposal')
+//   - preferredContactMethod: string (optional for legacy compat; enum:
+//       'email' | 'phone' | 'video_meeting' | 'in_person')
+//   - proposalReferenceId: string (optional, 0..120 chars) - optional linked proposal reference
+//   - developmentType: string (optional for legacy compat; enum:
+//       'residential' | 'commercial_office' | 'mixed_use' | 'township' |
+//       'retail_hospitality' | 'institutional' | 'other')
+//   - neighbouringPropertiesBenefit: string (optional for legacy compat; enum:
+//       'yes_multiple' | 'possibly' | 'single_property' | 'unsure')
+//   - sharedFundingInterest: string (optional for legacy compat; enum:
+//       'open_to_shared' | 'anchor_participant' | 'exploring_models' | 'not_applicable')
+//   - approxDistance: string (optional, 0..100 chars) - approximate distance to metro/hub
 //   - projectStage: string (required, enum:
 //       'concept_early_planning' | 'development_planning' | 'design_stage' |
 //       'existing_development' | 'tender_implementation' | 'general_enquiry')
-//   - description: string (required, 10..4000 chars) - detailed project scope / connectivity requirement
-//   - status: string (required; must equal 'new' on create;
-//       allowed values on admin update: 'new' | 'in_review' | 'contacted' | 'responded' | 'closed' | 'archived')
+//   - description: string (required, trimmed 10..4000 chars) - project scope / connectivity requirement
+//   - status: string (required; enum:
+//       'new' | 'in_review' | 'contacted' | 'responded' | 'closed' | 'archived')
 //   - source: string (required, immutable; must equal 'vyomway.com')
-//   - createdAt: timestamp (required, immutable; must equal request.time on create)
+//   - createdAt: timestamp (required, immutable)
 //
-// Community Participation & Project Engagement Collections (SERVER-SIDE ADMIN SDK ONLY):
-// All public reads and writes for the 6 engagement collections below occur exclusively
-// through server-side Next.js API routes (/api/engagement/*) using the Firebase Admin SDK,
-// and moderation is governed by the authoritative UCI ruleset in VyomWay_UCI. Direct
-// client-side Firestore access from vyomway.com is strictly denied to protect submitter
-// PII (privateContact, reporterContact, contactDetails, reporterHash) and prevent
-// client-side counter or reaction tampering:
-//   - publicProjectReactions/{reactionId}         — DENIED for all client SDKs
-//   - publicProjectComments/{commentId}           — DENIED for all client SDKs (contains privateContact PII)
-//   - publicConnectivityReports/{reportId}        — DENIED for all client SDKs (contains reporterContact PII)
-//   - publicParticipationLeads/{leadId}           — DENIED for all client SDKs (contains contactDetails PII)
-//   - publicEngagementSummaries/{projectId}       — DENIED for all client SDKs (Admin SDK transactional counters)
-//   - publicEngagementAbuseReports/{abuseReportId} — DENIED for all client SDKs (contains reporterHash)
+// ---------------------------------------------------------------
+// Server-Side Admin SDK ONLY Collections (ALL direct client SDK access DENIED):
+//   - publicSubmissions/{submissionId}             — written by POST /api/participate
+//       (contains contactName, contactEmail, contactPhone, society/org PII & moderation queue fields)
+//   - rateLimitBuckets/{bucketId}                  — read/written transactionally by src/lib/rate-limit.ts
+//       (distributed IP rate-limit buckets `rl:*` and duplicate-suppression windows `rl:dup:*`)
+//   - workbenchDeveloperProposals/{proposalId}     — read/updated by /api/proposals/[token] & /photo
+//       (contains private accessToken, scrypt/SHA-256 passcodeHash, expiry/revocation & Storage paths)
+//   - publicProjectReactions/{reactionId}          — written by /api/engagement/[projectId]/support
+//   - publicProjectComments/{commentId}            — written by /api/engagement/[projectId]/suggestions
+//       (contains privateContact PII; sanitized server-side on GET /api/engagement/[projectId])
+//   - publicConnectivityReports/{reportId}         — written by /api/engagement/reports
+//       (contains reporterContact PII)
+//   - publicParticipationLeads/{leadId}            — written by /api/engagement/[projectId]/leads
+//       (contains contactDetails PII)
+//   - publicEngagementSummaries/{projectId}        — Admin SDK transactional counters
+//   - publicEngagementAbuseReports/{abuseReportId} — written by /api/engagement/comments/[commentId]/report-abuse
+//       (contains reporterHash)
 //
 // All other collections and subcollections are denied by default.
 //
@@ -85,23 +130,6 @@ service cloud.firestore {
       return isAuthenticated() &&
              ('admin' in request.auth.token) &&
              request.auth.token.admin == true;
-    }
-
-    // Check if the authenticated user owns a user-scoped resource
-    function isOwner(userId) {
-      return isAuthenticated() && request.auth.uid == userId;
-    }
-
-    // Verify uid field has not been spoofed on create
-    function uidUnchanged() {
-      return !('uid' in request.resource.data) ||
-             (isAuthenticated() && request.resource.data.uid == request.auth.uid);
-    }
-
-    // Verify uid field is not modified on update
-    function uidNotModified() {
-      return !('uid' in request.resource.data) ||
-             request.resource.data.uid == resource.data.uid;
     }
 
     // Validate that the document contains only allowed fields
@@ -134,12 +162,26 @@ service cloud.firestore {
               data[field].size() <= maxLen);
     }
 
+    // Validate an optional enum string field (if present, must be in allowedValues)
+    function isValidOptionalEnum(data, field, allowedValues) {
+      return !(field in data) ||
+             (data[field] is string && data[field] in allowedValues);
+    }
+
     // Validate work email string length and basic email format
     function isValidEmail(email) {
       return email is string &&
              email.size() >= 5 &&
              email.size() <= 254 &&
              email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$');
+    }
+
+    // Validate contact phone number length and permitted characters
+    function isValidContactNumber(phone) {
+      return phone is string &&
+             phone.trim().size() >= 6 &&
+             phone.size() <= 30 &&
+             phone.matches('^[0-9+\\-\\s()]+$');
     }
 
     // Validate allowed organisation types
@@ -190,13 +232,36 @@ service cloud.firestore {
              status in ['new', 'in_review', 'contacted', 'responded', 'closed', 'archived'];
     }
 
+    // Validate optional attachmentMetadata (omitted, null, or strict 3-key map)
+    function isValidOptionalAttachmentMetadata(data) {
+      return !('attachmentMetadata' in data) ||
+             data.attachmentMetadata == null ||
+             (data.attachmentMetadata is map &&
+              data.attachmentMetadata.keys().hasOnly(['fileName', 'mimeType', 'sizeBytes']) &&
+              data.attachmentMetadata.keys().hasAll(['fileName', 'mimeType', 'sizeBytes']) &&
+              data.attachmentMetadata.fileName is string &&
+              data.attachmentMetadata.fileName.trim().size() >= 1 &&
+              data.attachmentMetadata.fileName.size() <= 200 &&
+              data.attachmentMetadata.mimeType is string &&
+              data.attachmentMetadata.mimeType in [
+                'application/pdf',
+                'image/jpeg',
+                'image/png',
+                'image/webp'
+              ] &&
+              data.attachmentMetadata.sizeBytes is int &&
+              data.attachmentMetadata.sizeBytes > 0 &&
+              data.attachmentMetadata.sizeBytes <= 10485760);
+    }
+
     // ===============================================================
-    // Domain Validators (Called in BOTH create and update rules)
+    // Domain Validators
     // ===============================================================
 
     function isValidEnquiry(data) {
       let allowedFields = [
         'referenceId',
+        'enquiryRoute',
         'fullName',
         'organisation',
         'designation',
@@ -205,7 +270,18 @@ service cloud.firestore {
         'organisationType',
         'projectLocation',
         'projectName',
+        'metroStation',
+        'authorityEngagementType',
+        'partnerCapability',
+        'geographicalCoverage',
+        'attachmentMetadata',
         'requirementNature',
+        'requestIntent',
+        'preferredContactMethod',
+        'proposalReferenceId',
+        'developmentType',
+        'neighbouringPropertiesBenefit',
+        'sharedFundingInterest',
         'approxDistance',
         'projectStage',
         'description',
@@ -234,15 +310,65 @@ service cloud.firestore {
       return hasOnlyAllowedFields(data, allowedFields) &&
              hasRequiredFields(data, requiredFields) &&
              validStringLength(data, 'referenceId', 6, 40) &&
+             isValidOptionalEnum(data, 'enquiryRoute', [
+               'project_enquiry',
+               'public_authority',
+               'technical_partnership'
+             ]) &&
              validStringLength(data, 'fullName', 2, 120) &&
              validStringLength(data, 'organisation', 2, 160) &&
              validStringLength(data, 'designation', 2, 120) &&
              isValidEmail(data.workEmail) &&
-             validStringLength(data, 'contactNumber', 6, 30) &&
+             isValidContactNumber(data.contactNumber) &&
              isValidOrganisationType(data.organisationType) &&
              validStringLength(data, 'projectLocation', 2, 160) &&
              validStringLength(data, 'projectName', 2, 160) &&
+             isValidOptionalString(data, 'metroStation', 0, 160) &&
+             isValidOptionalEnum(data, 'authorityEngagementType', [
+               '',
+               'introductory_meeting',
+               'technical_discussion',
+               'pilot_catchment_assessment',
+               'policy_framework_discussion'
+             ]) &&
+             isValidOptionalString(data, 'partnerCapability', 0, 160) &&
+             isValidOptionalString(data, 'geographicalCoverage', 0, 160) &&
+             isValidOptionalAttachmentMetadata(data) &&
              isValidRequirementNature(data.requirementNature) &&
+             isValidOptionalEnum(data, 'requestIntent', [
+               'initial_discussion',
+               'site_walkthrough',
+               'preliminary_connectivity_assessment',
+               'paid_feasibility_proposal'
+             ]) &&
+             isValidOptionalEnum(data, 'preferredContactMethod', [
+               'email',
+               'phone',
+               'video_meeting',
+               'in_person'
+             ]) &&
+             isValidOptionalString(data, 'proposalReferenceId', 0, 120) &&
+             isValidOptionalEnum(data, 'developmentType', [
+               'residential',
+               'commercial_office',
+               'mixed_use',
+               'township',
+               'retail_hospitality',
+               'institutional',
+               'other'
+             ]) &&
+             isValidOptionalEnum(data, 'neighbouringPropertiesBenefit', [
+               'yes_multiple',
+               'possibly',
+               'single_property',
+               'unsure'
+             ]) &&
+             isValidOptionalEnum(data, 'sharedFundingInterest', [
+               'open_to_shared',
+               'anchor_participant',
+               'exploring_models',
+               'not_applicable'
+             ]) &&
              isValidOptionalString(data, 'approxDistance', 0, 100) &&
              isValidProjectStage(data.projectStage) &&
              validStringLength(data, 'description', 10, 4000) &&
@@ -256,26 +382,48 @@ service cloud.firestore {
     // Collection Rules
     // ===============================================================
 
-    // Corporate project enquiries submitted from vyomway.com
+    // Corporate project enquiries submitted via POST /api/enquiries (Admin SDK)
     match /enquiries/{enquiryId} {
       // Enquiries contain PII; only admins (or server-side Admin SDK) may read or list them.
+      // Supports composite indexes on (organisationType, createdAt) and (status, createdAt).
       allow read: if isAdmin();
 
-      // Public submission allowed only when strictly matching the 12-field enquiry schema,
-      // metadata constraints, initial status, enum allowlists, length limits, and server timestamp.
-      allow create: if enquiryId.size() >= 1 &&
-                       enquiryId.size() <= 128 &&
-                       isValidEnquiry(request.resource.data) &&
-                       request.resource.data.status == 'new' &&
-                       request.resource.data.createdAt == request.time;
+      // Direct client-side creation is DENIED. All submissions must flow through
+      // POST /api/enquiries (Firebase Admin SDK) so rate-limiting, Turnstile bot
+      // checks, honeypot filtering, and duplicate suppression cannot be bypassed.
+      allow create: if false;
 
-      // Only admins may update enquiries; full schema validation and immutable field locks apply.
+      // Only admins may update enquiries via client SDK; full schema validation
+      // and immutable field locks apply on every update.
       allow update: if isAdmin() &&
                        isValidEnquiry(request.resource.data) &&
                        areImmutableFieldsUnchanged(['referenceId', 'source', 'createdAt']);
 
       // Only admins may delete enquiries.
       allow delete: if isAdmin();
+    }
+
+    // ===============================================================
+    // Public Participation, Rate Limiting & Private Proposal Collections
+    // (Server-side Firebase Admin SDK ONLY — all direct client access DENIED)
+    // ===============================================================
+
+    // Community & stakeholder participation submissions written by POST /api/participate
+    // Contains contactName, contactEmail, contactPhone, and unmoderated feedback
+    match /publicSubmissions/{submissionId} {
+      allow read, write: if false;
+    }
+
+    // Distributed rate-limit & duplicate-submission buckets managed by src/lib/rate-limit.ts
+    // Denying all client access prevents attackers from inspecting or resetting rate limits
+    match /rateLimitBuckets/{bucketId} {
+      allow read, write: if false;
+    }
+
+    // Token- and passcode-gated private developer proposals accessed via /api/proposals/[token]
+    // Contains accessToken, passcodeHash, and raw Storage paths
+    match /workbenchDeveloperProposals/{proposalId} {
+      allow read, write: if false;
     }
 
     // ===============================================================

@@ -35,26 +35,27 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
   title: {
-    default: "VYOMWAY — Metro Access Infrastructure | Connecting Buildings to the Metro",
-    template: "%s | VYOMWAY — Metro Access Infrastructure",
+    default: "VyomWay — Urban Connectivity Development Partner | Better Metro Access. Built Together.",
+    template: "%s | VyomWay",
   },
-  description:
-    "The Metro is only part of the journey. VYOMWAY develops and manages shared pedestrian access infrastructure, bringing property owners, developers, and public authorities together to connect buildings to urban transit.",
+  description: SITE_CONFIG.positioning,
   applicationName: SITE_CONFIG.brand,
   keywords: [
+    "Urban connectivity development partner",
     "Metro access infrastructure",
-    "Building-to-metro connectivity",
-    "Metro pedestrian access",
     "Shared pedestrian infrastructure",
     "Metro station connectivity",
-    "Metro skywalk development",
+    "Building-to-metro connectivity",
+    "Pedestrian foot overbridges",
     "Transit-oriented pedestrian infrastructure",
-    "Metro access solutions for developers",
-    "Integrated pedestrian connections",
-    "VYOMWAY",
+    "Metro Connectivity Atlas",
+    "VyomWay",
     "Rethela Technology",
   ],
-  authors: [{ name: SITE_CONFIG.brand, url: SITE_CONFIG.url }],
+  authors: [
+    { name: SITE_CONFIG.founderName },
+    { name: SITE_CONFIG.brand, url: SITE_CONFIG.url },
+  ],
   creator: SITE_CONFIG.parentCompany,
   publisher: SITE_CONFIG.parentCompany,
   alternates: {
@@ -77,24 +78,22 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     url: SITE_CONFIG.url,
-    siteName: `${SITE_CONFIG.brand} — ${SITE_CONFIG.descriptor}`,
-    title: "VYOMWAY — Metro Access Infrastructure | We connect buildings to the Metro.",
-    description:
-      "The Metro is only part of the journey. VYOMWAY develops and manages shared pedestrian access infrastructure connecting developments and communities to urban transit.",
+    siteName: `${SITE_CONFIG.brand} — ${SITE_CONFIG.tagline}`,
+    title: "VyomWay — Making the Last Connection Work.",
+    description: SITE_CONFIG.positioning,
     images: [
       {
         url: SITE_CONFIG.ogImage,
         width: 1344,
         height: 756,
-        alt: "VYOMWAY — Metro Access Infrastructure. Conceptual architectural visualisation of buildings connected to an urban metro station.",
+        alt: "VyomWay — Illustrative architectural visualisation of shared pedestrian access connecting urban buildings to a metro station.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "VYOMWAY — Metro Access Infrastructure | We connect buildings to the Metro.",
-    description:
-      "The Metro is only part of the journey. VYOMWAY develops and manages shared pedestrian access infrastructure connecting developments to urban transit.",
+    title: "VyomWay — Making the Last Connection Work.",
+    description: SITE_CONFIG.positioning,
     images: [SITE_CONFIG.ogImage],
   },
   robots: {
@@ -122,17 +121,30 @@ export default function RootLayout({
     url: SITE_CONFIG.url,
     logo: `${SITE_CONFIG.url}/icon-512.png`,
     slogan: SITE_CONFIG.tagline,
-    description:
-      "A Metro Access Infrastructure Development and Management initiative focused on identifying, structuring, developing, and managing shared pedestrian access infrastructure connecting buildings, communities, and urban spaces to metro stations.",
+    description: SITE_CONFIG.positioning,
+    founder: {
+      "@type": "Person",
+      name: SITE_CONFIG.founderName,
+      jobTitle: SITE_CONFIG.founderTitle,
+    },
     parentOrganization: {
       "@type": "Organization",
       name: SITE_CONFIG.parentCompany,
     },
-    contactPoint: {
-      "@type": "ContactPoint",
-      email: SITE_CONFIG.contactEmail,
-      contactType: "project enquiries",
-    },
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        email: SITE_CONFIG.contactEmail,
+        telephone: SITE_CONFIG.contactPhone,
+        contactType: "project enquiries",
+      },
+      {
+        "@type": "ContactPoint",
+        email: SITE_CONFIG.founderEmail,
+        telephone: SITE_CONFIG.contactPhone,
+        contactType: "institutional partnerships",
+      },
+    ],
   };
 
   return (

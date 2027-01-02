@@ -3,6 +3,7 @@ import { randomBytes } from "node:crypto";
 import { FieldValue } from "firebase-admin/firestore";
 import {
   enquirySchema,
+  getEnquiryRouteLabel,
   getOrganisationTypeLabel,
   getProjectStageLabel,
   getRequirementNatureLabel,
@@ -54,23 +55,26 @@ async function dispatchConfiguredNotifications(payload: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          from: `VYOMWAY Enquiries <${fromEmail}>`,
+          from: `VyomWay Enquiries <${fromEmail}>`,
           to: [recipient],
           reply_to: payload.data.workEmail,
-          subject: `[${payload.referenceId}] ${getRequirementNatureLabel(
-            payload.data.requirementNature
+          subject: `[${payload.referenceId}] ${getEnquiryRouteLabel(
+            payload.data.enquiryRoute
           )} — ${payload.data.organisation}`,
           text: [
             `Reference ID: ${payload.referenceId}`,
+            `Enquiry Route: ${getEnquiryRouteLabel(payload.data.enquiryRoute)}`,
             `Organisation: ${payload.data.organisation}`,
             `Organisation Type: ${getOrganisationTypeLabel(payload.data.organisationType)}`,
-            `Project Location: ${payload.data.projectLocation}`,
-            `Development / Project Name: ${payload.data.projectName}`,
+            `Location / Coverage: ${payload.data.projectLocation}`,
+            `Nearest Metro Station: ${payload.data.metroStation || "Not specified"}`,
+            `Development / Project Name: ${payload.data.projectName || "Not specified"}`,
+            `Authority Engagement Topic: ${payload.data.authorityEngagementType || "N/A"}`,
+            `Technical Capability: ${payload.data.partnerCapability || "N/A"}`,
             `Nature of Requirement: ${getRequirementNatureLabel(payload.data.requirementNature)}`,
-            `Approx. Distance to Metro / Hub: ${payload.data.approxDistance || "Not specified"}`,
             `Project Stage: ${getProjectStageLabel(payload.data.projectStage)}`,
             "",
-            "Note: Full contact details are stored securely in Firestore `enquiries` for authorised UCI triage.",
+            "Note: Full contact details are stored in access-controlled Cloud Firestore `enquiries` for authorised triage.",
           ].join("\n"),
         }),
       });
@@ -265,6 +269,7 @@ export async function POST(request: Request) {
     const referenceId = generateReferenceId();
     const record = {
       referenceId,
+      enquiryRoute: data.enquiryRoute,
       fullName: data.fullName,
       organisation: data.organisation,
       designation: data.designation,
@@ -272,8 +277,12 @@ export async function POST(request: Request) {
       contactNumber: data.contactNumber,
       organisationType: data.organisationType,
       projectLocation: data.projectLocation,
-      projectName: data.projectName,
+      projectName: data.projectName || data.organisation,
       metroStation: data.metroStation || "",
+      authorityEngagementType: data.authorityEngagementType || "",
+      partnerCapability: data.partnerCapability || "",
+      geographicalCoverage: data.geographicalCoverage || "",
+      attachmentMetadata: data.attachmentMetadata ?? null,
       requirementNature: data.requirementNature,
       requestIntent: data.requestIntent || "initial_discussion",
       preferredContactMethod: data.preferredContactMethod || "email",
