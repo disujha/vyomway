@@ -8,7 +8,6 @@ import {
   HardHat,
   Landmark,
   Mail,
-  Phone,
   ShieldCheck,
   Users,
   Wrench,
@@ -17,7 +16,6 @@ import { Reveal } from "@/components/Reveal";
 import { ChallengeComparison } from "@/components/metrolink/ChallengeComparison";
 import { SharedInfrastructureVisual } from "@/components/visuals/SharedInfrastructureVisual";
 import { DownloadableResources } from "@/components/DownloadableResources";
-import { WhatsAppContactButton } from "@/components/WhatsAppContactButton";
 import { SITE_CONFIG } from "@/lib/site-config";
 
 const ACCESS_GAP_ISSUES = [
@@ -964,19 +962,9 @@ export function FinalClosingSection() {
             <Reveal delayMs={60} className="lg:col-span-5">
               <div className="border border-white/15 bg-white/[0.05] p-6 sm:p-7 space-y-5">
                 <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#79C4EC] font-semibold">
-                  Direct Contact Details
+                  Enquiry Desk
                 </p>
                 <div className="space-y-3 text-[15px]">
-                  <a
-                    href={`mailto:${SITE_CONFIG.founderEmail}`}
-                    className="flex items-center gap-3 font-semibold text-white hover:text-[#79C4EC] transition-colors"
-                  >
-                    <Mail className="h-4 w-4 text-[#79C4EC] shrink-0" aria-hidden="true" />
-                    <span>{SITE_CONFIG.founderEmail}</span>
-                    <span className="font-mono text-[10.5px] text-white/55 font-normal">
-                      ({SITE_CONFIG.founderName})
-                    </span>
-                  </a>
                   <a
                     href={`mailto:${SITE_CONFIG.contactEmail}`}
                     className="flex items-center gap-3 font-semibold text-white hover:text-[#79C4EC] transition-colors"
@@ -984,19 +972,20 @@ export function FinalClosingSection() {
                     <Mail className="h-4 w-4 text-[#79C4EC] shrink-0" aria-hidden="true" />
                     <span>{SITE_CONFIG.contactEmail}</span>
                   </a>
-                  <a
-                    href={SITE_CONFIG.contactPhoneHref}
-                    className="flex items-center gap-3 font-mono text-[15px] font-semibold text-white hover:text-[#8CD9BE] transition-colors"
-                  >
-                    <Phone className="h-4 w-4 text-[#8CD9BE] shrink-0" aria-hidden="true" />
-                    <span>{SITE_CONFIG.contactPhone}</span>
-                  </a>
+                  <p className="text-[14px] leading-relaxed text-white/78">
+                    Write to our enquiry desk or use our structured online forms
+                    for project enquiries, public authority discussions, and
+                    technical partnerships.
+                  </p>
                 </div>
                 <div className="pt-3 border-t border-white/12 flex flex-wrap items-center justify-between gap-3">
-                  <WhatsAppContactButton
-                    variant="dark"
-                    label="WhatsApp Contact"
-                  />
+                  <Link
+                    href="/contact"
+                    className="inline-flex items-center gap-2 text-[13.5px] font-semibold text-[#8CD9BE] hover:text-white transition-colors"
+                  >
+                    <span>Open Contact Forms</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
                   <span className="font-mono text-[10px] text-white/55">
                     {SITE_CONFIG.parentAttribution}
                   </span>

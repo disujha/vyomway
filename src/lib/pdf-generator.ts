@@ -261,7 +261,7 @@ export function buildStationSummaryPdf(input: StationSummaryPdfInput): Buffer {
   addSectionHeading("7. Preliminary Scope & Independence Notice");
   addParagraph(input.disclaimer, 8.6, true);
   addParagraph(
-    "Contact VyomWay (A venture of Rethela Technology): sunil@vyomway.com | enquiry@vyomway.com | +91 85858 10708 | https://vyomway.com",
+    "Contact VyomWay (A venture of Rethela Technology): enquiry@vyomway.com | https://vyomway.com/contact",
     8.6,
     false
   );

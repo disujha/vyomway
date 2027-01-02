@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { Mail, Phone, ShieldCheck } from "lucide-react";
+import { Mail, ShieldCheck } from "lucide-react";
 import { ContactHubForm } from "@/components/ContactHubForm";
-import { WhatsAppContactButton } from "@/components/WhatsAppContactButton";
 import { DownloadableResources } from "@/components/DownloadableResources";
 import {
   AUTHORITY_ENGAGEMENT_TOPICS,
@@ -100,75 +99,33 @@ export default async function ContactPage(props: {
             </div>
 
             <aside className="lg:col-span-4 space-y-6">
-              {/* Prominent Direct Contact Details */}
+              {/* Direct Enquiry Email */}
               <div className="bg-white border border-border-grey border-t-3 border-t-navy p-7 space-y-5">
                 <div>
                   <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-infra-blue font-semibold">
-                    Direct Contact
+                    Direct Email
                   </p>
                   <h2 className="mt-1 font-heading text-[21px] font-bold text-navy">
-                    Reach VyomWay Directly
+                    Enquiry Desk
                   </h2>
                 </div>
 
-                <div className="space-y-3.5 text-[14.5px]">
-                  <div className="space-y-0.5">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel-grey block">
-                      Founder &amp; CEO ({SITE_CONFIG.founderName})
-                    </span>
-                    <a
-                      href={`mailto:${SITE_CONFIG.founderEmail}`}
-                      className="inline-flex items-center gap-2 font-semibold text-navy hover:text-infra-blue transition-colors break-all"
-                    >
-                      <Mail
-                        className="h-4 w-4 text-infra-blue shrink-0"
-                        aria-hidden="true"
-                      />
-                      <span>{SITE_CONFIG.founderEmail}</span>
-                    </a>
-                  </div>
-
-                  <div className="space-y-0.5">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel-grey block">
-                      General &amp; Project Enquiries
-                    </span>
-                    <a
-                      href={`mailto:${SITE_CONFIG.contactEmail}`}
-                      className="inline-flex items-center gap-2 font-semibold text-navy hover:text-infra-blue transition-colors break-all"
-                    >
-                      <Mail
-                        className="h-4 w-4 text-infra-blue shrink-0"
-                        aria-hidden="true"
-                      />
-                      <span>{SITE_CONFIG.contactEmail}</span>
-                    </a>
-                  </div>
-
-                  <div className="space-y-0.5">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-steel-grey block">
-                      Telephone
-                    </span>
-                    <a
-                      href={SITE_CONFIG.contactPhoneHref}
-                      className="inline-flex items-center gap-2 font-mono text-[15px] font-semibold text-navy hover:text-infra-blue transition-colors"
-                    >
-                      <Phone
-                        className="h-4 w-4 text-urban-green shrink-0"
-                        aria-hidden="true"
-                      />
-                      <span>{SITE_CONFIG.contactPhone}</span>
-                    </a>
-                  </div>
-                </div>
-
-                <div className="pt-4 border-t border-border-grey space-y-2.5">
-                  <WhatsAppContactButton
-                    variant="light"
-                    label="Contact via WhatsApp"
-                  />
-                  <p className="text-[12px] leading-relaxed text-steel-grey">
-                    WhatsApp requires explicit consent before opening and is
-                    intended for introductory coordination only.
+                <div className="space-y-3 text-[14.5px]">
+                  <a
+                    href={`mailto:${SITE_CONFIG.contactEmail}`}
+                    className="inline-flex items-center gap-2.5 font-heading text-[19px] font-bold text-navy hover:text-infra-blue transition-colors break-all"
+                  >
+                    <Mail
+                      className="h-5 w-5 text-infra-blue shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>{SITE_CONFIG.contactEmail}</span>
+                  </a>
+                  <p className="text-[14px] leading-relaxed text-graphite">
+                    Write directly for development connectivity enquiries,
+                    public-authority discussions, or engineering and EPC
+                    partnership introductions, or submit one of the structured
+                    forms alongside.
                   </p>
                 </div>
               </div>

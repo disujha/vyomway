@@ -63,12 +63,6 @@ export default function PrivacyPolicyPage() {
                 (file name, format, and size).
               </li>
               <li>
-                <strong>Optional WhatsApp Contact:</strong> Opening WhatsApp
-                from our website is strictly opt-in and requires explicit user
-                confirmation. WhatsApp messages are processed under
-                WhatsApp&apos;s own privacy terms outside {SITE_CONFIG.domain}.
-              </li>
-              <li>
                 <strong>Abuse Prevention Metadata:</strong> One-way cryptographic
                 hashes of IP addresses and submission fingerprints are processed
                 temporarily (up to 15 minutes) to prevent automated spam and
@@ -134,21 +128,7 @@ export default function PrivacyPolicyPage() {
               >
                 {SITE_CONFIG.contactEmail}
               </a>{" "}
-              (or{" "}
-              <a
-                href={`mailto:${SITE_CONFIG.founderEmail}`}
-                className="text-navy font-semibold underline decoration-infra-blue underline-offset-4 hover:text-infra-blue"
-              >
-                {SITE_CONFIG.founderEmail}
-              </a>
-              , telephone{" "}
-              <a
-                href={SITE_CONFIG.contactPhoneHref}
-                className="font-mono text-navy font-semibold hover:text-infra-blue"
-              >
-                {SITE_CONFIG.contactPhone}
-              </a>
-              ) quoting your submission Reference ID (e.g., `VW-PART-...` or
+              quoting your submission Reference ID (e.g., `VW-PART-...` or
               `VW-...`), or via our{" "}
               <Link
                 href="/contact"

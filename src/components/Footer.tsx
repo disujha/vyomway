@@ -2,9 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, Mail, Phone } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
-import { WhatsAppContactButton } from "@/components/WhatsAppContactButton";
 import { DOWNLOADABLE_RESOURCES, SITE_CONFIG } from "@/lib/site-config";
 
 const SOLUTIONS_AND_HOW_LINKS = [
@@ -129,34 +128,24 @@ export function Footer() {
 
             <div className="pt-4 border-t border-white/12 space-y-2.5">
               <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-white/45">
-                Direct Contact
+                Direct Enquiries
               </p>
-              <div className="space-y-1.5 text-[14px]">
+              <div className="space-y-2 text-[14px]">
                 <a
-                  href={`mailto:${SITE_CONFIG.founderEmail}`}
+                  href={`mailto:${SITE_CONFIG.contactEmail}`}
                   className="flex items-center gap-2 font-semibold text-white hover:text-[#79C4EC] transition-colors break-all"
                 >
                   <Mail className="h-3.5 w-3.5 text-[#79C4EC] shrink-0" aria-hidden="true" />
-                  <span>{SITE_CONFIG.founderEmail}</span>
+                  <span>{SITE_CONFIG.contactEmail}</span>
                   <ArrowUpRight className="h-3 w-3 shrink-0" aria-hidden="true" />
                 </a>
-                <a
-                  href={`mailto:${SITE_CONFIG.contactEmail}`}
-                  className="flex items-center gap-2 font-semibold text-white/90 hover:text-[#79C4EC] transition-colors break-all"
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#8CD9BE] hover:text-white transition-colors"
                 >
-                  <Mail className="h-3.5 w-3.5 text-[#79C4EC] shrink-0" aria-hidden="true" />
-                  <span>{SITE_CONFIG.contactEmail}</span>
-                </a>
-                <a
-                  href={SITE_CONFIG.contactPhoneHref}
-                  className="flex items-center gap-2 font-mono text-[13.5px] font-medium text-white/90 hover:text-[#79C4EC] transition-colors"
-                >
-                  <Phone className="h-3.5 w-3.5 text-[#8CD9BE] shrink-0" aria-hidden="true" />
-                  <span>{SITE_CONFIG.contactPhone}</span>
-                </a>
-              </div>
-              <div className="pt-1">
-                <WhatsAppContactButton variant="compact" label="WhatsApp (with consent)" />
+                  <span>Online Project &amp; Partnership Forms</span>
+                  <ArrowUpRight className="h-3 w-3 shrink-0" aria-hidden="true" />
+                </Link>
               </div>
             </div>
           </div>

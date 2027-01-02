@@ -108,9 +108,9 @@ describe("VyomWay Version 2.0 — Catalog Governance, Navigation, Downloads & Co
       expect(buf.length).toBeGreaterThan(20_000);
     }
     expect(SITE_CONFIG.founderName).toBe("Sunil Jha");
-    expect(SITE_CONFIG.founderEmail).toBe("sunil@vyomway.com");
     expect(SITE_CONFIG.contactEmail).toBe("enquiry@vyomway.com");
-    expect(SITE_CONFIG.contactPhone).toBe("+91 85858 10708");
+    expect("founderEmail" in SITE_CONFIG).toBe(false);
+    expect("whatsappDigits" in SITE_CONFIG).toBe(false);
   });
 
   it("generates a valid on-demand Station Assessment Summary PDF", () => {

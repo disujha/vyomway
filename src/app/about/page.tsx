@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Mail, Phone, ShieldCheck, UserCheck } from "lucide-react";
+import { ArrowRight, Mail, ShieldCheck, UserCheck } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { ConnectivityAssessmentFlowDiagram } from "@/components/diagrams/TechnicalDiagrams";
 import { DownloadableResources } from "@/components/DownloadableResources";
-import { WhatsAppContactButton } from "@/components/WhatsAppContactButton";
 import { SITE_CONFIG } from "@/lib/site-config";
 
 export const metadata: Metadata = {
@@ -227,18 +226,11 @@ export default function AboutPage() {
                 </p>
                 <div className="pt-3 border-t border-border-grey space-y-1.5 text-[13.5px]">
                   <a
-                    href={`mailto:${SITE_CONFIG.founderEmail}`}
+                    href={`mailto:${SITE_CONFIG.contactEmail}`}
                     className="flex items-center gap-2 font-semibold text-navy hover:text-infra-blue"
                   >
                     <Mail className="h-3.5 w-3.5 text-infra-blue" aria-hidden="true" />
-                    <span>{SITE_CONFIG.founderEmail}</span>
-                  </a>
-                  <a
-                    href={SITE_CONFIG.contactPhoneHref}
-                    className="flex items-center gap-2 font-mono text-[13px] text-navy hover:text-infra-blue"
-                  >
-                    <Phone className="h-3.5 w-3.5 text-urban-green" aria-hidden="true" />
-                    <span>{SITE_CONFIG.contactPhone}</span>
+                    <span>{SITE_CONFIG.contactEmail}</span>
                   </a>
                 </div>
               </div>
@@ -282,7 +274,7 @@ export default function AboutPage() {
                   </div>
                   <div>
                     <dt className="font-mono text-[10px] uppercase tracking-[0.1em] text-steel-grey">
-                      Business Contact
+                      Enquiry Desk
                     </dt>
                     <dd className="text-navy">
                       <a
@@ -290,13 +282,18 @@ export default function AboutPage() {
                         className="font-semibold hover:text-infra-blue"
                       >
                         {SITE_CONFIG.contactEmail}
-                      </a>{" "}
-                      &middot; {SITE_CONFIG.contactPhone}
+                      </a>
                     </dd>
                   </div>
                 </dl>
                 <div className="pt-2">
-                  <WhatsAppContactButton variant="light" label="WhatsApp Contact" />
+                  <Link
+                    href="/contact"
+                    className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-navy hover:text-energy-orange transition-colors"
+                  >
+                    Contact via online enquiry forms
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
                 </div>
               </div>
             </div>

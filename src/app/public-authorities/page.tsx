@@ -523,25 +523,13 @@ export default function PublicAuthoritiesPage() {
               <p className="text-[15px] text-white/78">
                 Write to{" "}
                 <a
-                  href={`mailto:${SITE_CONFIG.founderEmail}`}
-                  className="text-white font-semibold underline decoration-[#79C4EC] underline-offset-4 hover:text-[#79C4EC]"
-                >
-                  {SITE_CONFIG.founderEmail}
-                </a>{" "}
-                or{" "}
-                <a
                   href={`mailto:${SITE_CONFIG.contactEmail}`}
                   className="text-white font-semibold underline decoration-[#79C4EC] underline-offset-4 hover:text-[#79C4EC]"
                 >
                   {SITE_CONFIG.contactEmail}
                 </a>{" "}
-                &middot;{" "}
-                <a
-                  href={SITE_CONFIG.contactPhoneHref}
-                  className="font-mono text-white hover:text-[#8CD9BE]"
-                >
-                  {SITE_CONFIG.contactPhone}
-                </a>
+                or use our Public Authority Engagement form to request an
+                introductory meeting.
               </p>
             </div>
             <Link

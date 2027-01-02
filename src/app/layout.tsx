@@ -131,20 +131,11 @@ export default function RootLayout({
       "@type": "Organization",
       name: SITE_CONFIG.parentCompany,
     },
-    contactPoint: [
-      {
-        "@type": "ContactPoint",
-        email: SITE_CONFIG.contactEmail,
-        telephone: SITE_CONFIG.contactPhone,
-        contactType: "project enquiries",
-      },
-      {
-        "@type": "ContactPoint",
-        email: SITE_CONFIG.founderEmail,
-        telephone: SITE_CONFIG.contactPhone,
-        contactType: "institutional partnerships",
-      },
-    ],
+    contactPoint: {
+      "@type": "ContactPoint",
+      email: SITE_CONFIG.contactEmail,
+      contactType: "project enquiries",
+    },
   };
 
   return (

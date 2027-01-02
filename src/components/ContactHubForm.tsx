@@ -232,7 +232,7 @@ export function ContactHubForm({
         if (json.fieldErrors) setFieldErrors(json.fieldErrors);
         setErrorMsg(
           json.error ||
-            `We could not record your enquiry right now. Please write directly to ${SITE_CONFIG.contactEmail} or ${SITE_CONFIG.founderEmail}.`
+            `We could not record your enquiry right now. Please write directly to ${SITE_CONFIG.contactEmail}.`
         );
         return;
       }
